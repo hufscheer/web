@@ -24,7 +24,7 @@ export default async function Page({ searchParams }: PageProps) {
       <ErrorBoundary fallback={<ErrorMessage />}>
         <Suspense clientOnly>
           <YearFilter selectedYear={selectedYear} />
-          <div className="column flex-1 px-5">
+          <div className="column flex-1 px-4 pt-2.5">
             <LeagueCardList year={selectedYear} />
           </div>
         </Suspense>
