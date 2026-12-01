@@ -1,6 +1,5 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
 import type { SportType } from '~/api/types';
@@ -10,8 +9,8 @@ import { Skeleton } from '~/components/skeleton';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 import { EmptyLeague } from '../../../../_components/empty-league';
+import * as LeagueCard from '../../../../_components/league-card/league-card';
 import { SPORT_TYPE } from '../../../_constants';
-import * as LeagueCard from './league-card';
 
 interface Props {
   year: number;
@@ -38,42 +37,23 @@ export const LeagueCardList = ({ year }: Props) => {
 
           <LeagueCard.Divider />
 
-          <ErrorBoundary fallback={() => <StatisticsErrorFallback />}>
-            <Suspense fallback={<StatisticsSkeleton />} clientOnly>
-              <LeagueCard.Teams />
+          <LeagueCard.Body>
+            <ErrorBoundary fallback={() => <LeagueCard.WinnersPlaceholder />}>
+              <Suspense fallback={<Skeleton className="h-[41px] rounded-xl" />} clientOnly>
+                <LeagueCard.Winners />
+              </Suspense>
+            </ErrorBoundary>
 
-              <div className="column w-full gap-4">
-                <LeagueCard.Scorers limit={3} />
+            <LeagueCard.Rank />
+
+            <ErrorBoundary fallback={null}>
+              <Suspense fallback={<Skeleton className="h-[67px] rounded-[10px]" />} clientOnly>
                 <LeagueCard.Statistics />
-              </div>
-            </Suspense>
-          </ErrorBoundary>
+              </Suspense>
+            </ErrorBoundary>
+          </LeagueCard.Body>
         </LeagueCard.Root>
       ))}
-    </div>
-  );
-};
-
-const StatisticsSkeleton = () => {
-  return (
-    <div className="column w-full gap-4">
-      <Skeleton className="h-10" />
-      <Skeleton className="h-32" />
-    </div>
-  );
-};
-
-const StatisticsErrorFallback = () => {
-  return (
-    <div>
-      <Typography
-        className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
-        fontSize={13}
-        color={colors.neutral500}
-        weight="medium"
-      >
-        아직 경기 기록이 없어요
-      </Typography>
     </div>
   );
 };
