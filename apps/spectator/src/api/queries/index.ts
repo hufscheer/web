@@ -12,6 +12,7 @@ export * from './useLeagueRecentGames';
 export * from './useLeagueStatistics';
 export * from './useLeagues';
 export * from './useLeagueTeams';
+export * from './useLeagueTopAssists';
 export * from './useLeagueTopScorers';
 export * from './usePushFollows';
 export * from './useTeam';

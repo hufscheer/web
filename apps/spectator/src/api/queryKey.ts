@@ -34,6 +34,8 @@ import type {
   LeagueTeamType,
   LeagueTopScorersPayload,
   LeagueTopScorersType,
+  LeagueTopAssistsPayload,
+  LeagueTopAssistsType,
   LeagueType,
   PushFollowsPayload,
   PushFollowsType,
@@ -185,6 +187,10 @@ const leagueQueryKeys = createQueryKeys('leagues', {
   topScorers: (payload: LeagueTopScorersPayload) => ({
     queryKey: [payload],
     queryFn: () => fetcher.get<LeagueTopScorersType[]>(`leagues/${payload.leagueId}/top-scorers`),
+  }),
+  topAssists: (payload: LeagueTopAssistsPayload) => ({
+    queryKey: [payload],
+    queryFn: () => fetcher.get<LeagueTopAssistsType[]>(`leagues/${payload.leagueId}/top-assists`),
   }),
   teams: (payload: LeagueTeamsPayload) => ({
     queryKey: [payload],
