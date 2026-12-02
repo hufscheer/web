@@ -2,6 +2,7 @@
 
 import { ChevronForwardIcon, RewardedAdsIcon } from '@hcc/icons';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { HTTPError } from 'ky';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type ComponentProps, type ReactNode, createContext, useContext, useState } from 'react';
@@ -99,7 +100,6 @@ export const Body = ({ className, ...props }: ComponentProps<'div'>) => {
  * 결승전 종료 전에는 우승·준우승 팀이 null 로 내려오므로 공개 예정 안내를 노출한다.
  * -----------------------------------------------------------------------------------------------*/
 
-/** 결승전 종료 전이거나 아직 경기 기록이 없어 통계를 불러올 수 없을 때 노출한다. */
 export const WinnersPlaceholder = ({ className, ...props }: ComponentProps<'div'>) => (
   <div
     className={cn(
@@ -112,6 +112,18 @@ export const WinnersPlaceholder = ({ className, ...props }: ComponentProps<'div'
     <p>우승 준우승 팀은 결승전 종료 후에 공개됩니다</p>
   </div>
 );
+
+export const WinnersErrorFallback = ({ error }: { error: unknown }) => {
+  if (error instanceof HTTPError && error.response.status === 404) {
+    return <WinnersPlaceholder />;
+  }
+
+  return (
+    <p className="rounded-xl bg-greyscale-25 px-4 py-3 text-xs text-greyscale-300">
+      {LOAD_ERROR_MESSAGE}
+    </p>
+  );
+};
 
 export const Winners = ({ className, ...props }: ComponentProps<'div'>) => {
   const { leagueId } = useLeagueCardContext();
@@ -155,7 +167,6 @@ export const Winners = ({ className, ...props }: ComponentProps<'div'>) => {
   );
 };
 
-/** "영어대학 HESA" 처럼 소속 뒤에 애칭이 붙은 경우 애칭만 포인트 컬러로 강조한다. */
 const WinnerTeamName = ({ teamName }: { teamName: string }) => {
   const separatorIndex = teamName.indexOf(' ');
   const affiliation = separatorIndex === -1 ? teamName : teamName.slice(0, separatorIndex);
@@ -228,11 +239,13 @@ const TopScorerRow = ({ leagueId, unit }: { leagueId: number; unit: string }) =>
   const { data } = useSuspenseLeagueTopScorers({ leagueId });
   const [first] = data;
 
+  if (!first) return <RecordMessageRow label="득점왕" message={EMPTY_RECORD_MESSAGE} />;
+
   return (
     <RecordRow
       label="득점왕"
-      name={getTopRankerLabel(data)}
-      value={first ? `${first.goalCount}${unit}` : null}
+      name={getTopRankerLabel(first, data)}
+      value={`${first.goalCount}${unit}`}
     />
   );
 };
@@ -241,17 +254,19 @@ const TopAssistRow = ({ leagueId }: { leagueId: number }) => {
   const { data } = useSuspenseLeagueTopAssists({ leagueId });
   const [first] = data;
 
+  if (!first) return <RecordMessageRow label="도움왕" message={EMPTY_RECORD_MESSAGE} />;
+
   return (
     <RecordRow
       label="도움왕"
-      name={getTopRankerLabel(data)}
-      value={first ? `${first.assistCount}골` : null}
+      name={getTopRankerLabel(first, data)}
+      value={`${first.assistCount}골`}
     />
   );
 };
 
 const RankRowBoundary = ({ label, children }: { label: string; children: ReactNode }) => (
-  <ErrorBoundary fallback={() => <RecordRow label={label} name={null} value={null} />}>
+  <ErrorBoundary fallback={() => <RecordMessageRow label={label} message={LOAD_ERROR_MESSAGE} />}>
     <Suspense fallback={<Skeleton render={<span />} className="block h-[19.5px] p-0" />} clientOnly>
       {children}
     </Suspense>
@@ -307,24 +322,38 @@ export const Divider = ({ className, ...props }: ComponentProps<'hr'>) => {
  * Shared
  * -----------------------------------------------------------------------------------------------*/
 
+const EMPTY_RECORD_MESSAGE = '아직 기록이 없어요';
+const LOAD_ERROR_MESSAGE = '기록을 불러오지 못했어요';
+
+const RecordLabel = ({ children }: { children: ReactNode }) => (
+  <span className="w-14 shrink-0 text-greyscale-300">{children}</span>
+);
+
 interface RecordRowProps {
   label: string;
-  /** null 이면 아직 기록이 없는 상태 */
-  name: string | null;
-  value: string | null;
+  name: string;
+  value: string;
 }
 
+/** 기록이 있을 때: 라벨 · 이름 · 값 */
 const RecordRow = ({ label, name, value }: RecordRowProps) => (
   <span className="center-y min-h-[19.5px] w-full text-xs">
-    <span className="w-14 shrink-0 text-greyscale-300">{label}</span>
-    {name ? (
-      <>
-        <span className="min-w-0 flex-1 truncate font-medium text-greyscale-900">{name}</span>
-        <span className="shrink-0 pl-2 font-medium text-(--color-primary-600)">{value}</span>
-      </>
-    ) : (
-      <span className="flex-1 text-greyscale-300">아직 기록이 없어요</span>
-    )}
+    <RecordLabel>{label}</RecordLabel>
+    <span className="min-w-0 flex-1 truncate font-medium text-greyscale-900">{name}</span>
+    <span className="shrink-0 pl-2 font-medium text-(--color-primary-600)">{value}</span>
+  </span>
+);
+
+interface RecordMessageRowProps {
+  label: string;
+  message: string;
+}
+
+/** 기록이 없거나 불러오지 못했을 때: 라벨 · 안내 문구 */
+const RecordMessageRow = ({ label, message }: RecordMessageRowProps) => (
+  <span className="center-y min-h-[19.5px] w-full text-xs">
+    <RecordLabel>{label}</RecordLabel>
+    <span className="flex-1 text-greyscale-300">{message}</span>
   </span>
 );
 

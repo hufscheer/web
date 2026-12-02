@@ -38,7 +38,9 @@ export const LeagueCardList = ({ year }: Props) => {
           <LeagueCard.Divider />
 
           <LeagueCard.Body>
-            <ErrorBoundary fallback={() => <LeagueCard.WinnersPlaceholder />}>
+            <ErrorBoundary
+              fallback={({ error }) => <LeagueCard.WinnersErrorFallback error={error} />}
+            >
               <Suspense fallback={<Skeleton className="h-[41px] rounded-xl" />} clientOnly>
                 <LeagueCard.Winners />
               </Suspense>
