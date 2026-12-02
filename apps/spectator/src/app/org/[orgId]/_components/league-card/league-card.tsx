@@ -22,7 +22,7 @@ import { cn } from '~/utils/cn';
 import { getSportScoreUnit } from '~/utils/sport-route';
 
 import { LeagueRankModal } from './league-rank-modal';
-import { getLogoSrc, getTopRankerLabel } from './utils';
+import { EMPTY_RECORD_MESSAGE, getLogoSrc, getTopRankerLabel, LOAD_ERROR_MESSAGE } from './utils';
 
 interface LeagueCardContextType extends LeagueType {
   sportType: SportType;
@@ -216,7 +216,8 @@ export const Rank = ({ className, ...props }: ComponentProps<'button'>) => {
             <TopScorerRow leagueId={leagueId} unit={getSportScoreUnit(sportType)} />
           </RankRowBoundary>
         </span>
-        <hr className="my-2 h-px w-full border-none bg-greyscale-50" />
+        {/* button 안에는 인라인 요소만 둘 수 있어 hr 대신 span 으로 구분선을 그린다 */}
+        <span className="my-2 block h-px w-full bg-greyscale-50" aria-hidden />
         <span className="w-full">
           <RankRowBoundary label="도움왕">
             <TopAssistRow leagueId={leagueId} />
@@ -321,9 +322,6 @@ export const Divider = ({ className, ...props }: ComponentProps<'hr'>) => {
 /* -------------------------------------------------------------------------------------------------
  * Shared
  * -----------------------------------------------------------------------------------------------*/
-
-const EMPTY_RECORD_MESSAGE = '아직 기록이 없어요';
-const LOAD_ERROR_MESSAGE = '기록을 불러오지 못했어요';
 
 const RecordLabel = ({ children }: { children: ReactNode }) => (
   <span className="w-14 shrink-0 text-greyscale-300">{children}</span>

@@ -1,3 +1,9 @@
+/** 기록이 정상적으로 비어 있을 때 (서버가 빈 배열을 준 경우) */
+export const EMPTY_RECORD_MESSAGE = '아직 기록이 없어요';
+
+/** 기록 조회 요청이 실패했을 때 */
+export const LOAD_ERROR_MESSAGE = '기록을 불러오지 못했어요';
+
 interface Ranker {
   playerName: string;
   ranking: number;

@@ -11,7 +11,7 @@ import { Skeleton } from '~/components/skeleton';
 import { cn } from '~/utils/cn';
 import { getSportEmoji } from '~/utils/sport-route';
 
-import { formatAdmissionYear } from './utils';
+import { EMPTY_RECORD_MESSAGE, formatAdmissionYear, LOAD_ERROR_MESSAGE } from './utils';
 
 const MAX_RANK_ROWS = 5;
 const HIGHLIGHT_RANKING = 3;
@@ -156,7 +156,7 @@ const RankTable = ({ rows, valueLabel }: { rows: RankRow[]; valueLabel: string }
           {visibleRows.length === 0 ? (
             <tr className="border-t border-greyscale-50">
               <td colSpan={4} className="py-8 text-xs text-greyscale-300">
-                아직 기록이 없어요
+                {EMPTY_RECORD_MESSAGE}
               </td>
             </tr>
           ) : (
@@ -188,7 +188,7 @@ const RankTableBoundary = ({ children }: { children: React.ReactNode }) => (
   <ErrorBoundary
     fallback={() => (
       <p className="rounded-2xl border border-greyscale-50 py-8 text-center text-xs text-greyscale-300">
-        기록을 불러오지 못했어요
+        {LOAD_ERROR_MESSAGE}
       </p>
     )}
   >
