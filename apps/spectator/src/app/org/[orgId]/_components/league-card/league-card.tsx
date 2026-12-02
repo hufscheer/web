@@ -261,7 +261,7 @@ const TopAssistRow = ({ leagueId }: { leagueId: number }) => {
     <RecordRow
       label="도움왕"
       name={getTopRankerLabel(first, data)}
-      value={`${first.assistCount}골`}
+      value={`${first.assistCount}회`}
     />
   );
 };
