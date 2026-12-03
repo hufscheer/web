@@ -1,12 +1,19 @@
 'use client';
 
+import { useQueryClient } from '@hcc/api-base';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
 import type { TeamUnitType } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { useCreateTeams, useDeleteTeamLogo, useDeleteTeamPlayer, useUpdateTeams } from '~/api';
+import {
+  queryKeys,
+  useCreateTeams,
+  useDeleteTeamLogo,
+  useDeleteTeamPlayer,
+  useUpdateTeams,
+} from '~/api';
 import { CheckSmallIcon, CloseIcon, HCCBigLogo } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
@@ -61,6 +68,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
   const { uploadImage } = useImageUpload();
   const { mutateAsync: createTeam } = useCreateTeams();
   const { mutateAsync: updateTeam } = useUpdateTeams();
+  const queryClient = useQueryClient();
   const { mutateAsync: deleteTeamLogo } = useDeleteTeamLogo();
   const { mutateAsync: deleteTeamPlayer } = useDeleteTeamPlayer();
   // 일부만 지워진 채 다시 저장해도 이미 지운 선수를 또 지우려 하지 않게 기억한다
@@ -117,6 +125,8 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
         logoImageUrl && logoImageUrl !== initial?.logoImageUrl ? logoImageUrl : null;
       if (isEdit) {
         await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
+        // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
+        void queryClient.invalidateQueries({ queryKey: queryKeys.games._def });
 
         // PATCH 는 명단을 upsert 만 한다. 빠진 선수는 따로 지워야 서버에서 사라진다
         const rosterIds = new Set(roster.map((p) => p.playerId));

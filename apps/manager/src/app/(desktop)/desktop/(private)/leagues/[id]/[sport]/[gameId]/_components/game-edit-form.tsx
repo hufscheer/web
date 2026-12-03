@@ -48,7 +48,8 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
   const [thirdPlace, setThirdPlace] = useState(game.thirdPlaceMatch);
   // DateTimeInput 은 초를 뺀 'YYYY-MM-DDTHH:mm' 형태를 쓴다
   const [startTime, setStartTime] = useState(game.startTime.slice(0, 16));
-  const [videoId, setVideoId] = useState(game.videoId);
+  // 영상이 없는 경기는 서버가 null 을 준다. 그대로 두면 저장할 때 trim() 에서 멈춘다
+  const [videoId, setVideoId] = useState(game.videoId ?? '');
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
