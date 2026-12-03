@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -20,7 +21,13 @@ import {
 } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { routes } from '~/app/(desktop)/_constants/routes';
-import { roundLabel, roundsUpTo } from '~/app/(desktop)/_constants/sports';
+import {
+  parseRoundSelect,
+  roundSelectOptions,
+  roundSelectValue,
+  roundsUpTo,
+  THIRD_PLACE_OPTION,
+} from '~/app/(desktop)/_constants/sports';
 import { parseHTTPError } from '~/utils/http-error';
 
 type Props = {
@@ -41,14 +48,15 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
   const [thirdPlace, setThirdPlace] = useState(game.thirdPlaceMatch);
   // DateTimeInput 은 초를 뺀 'YYYY-MM-DDTHH:mm' 형태를 쓴다
   const [startTime, setStartTime] = useState(game.startTime.slice(0, 16));
-  const [videoId, setVideoId] = useState(game.videoId);
+  // 영상이 없는 경기는 서버가 null 을 준다. 그대로 두면 저장할 때 trim() 에서 멈춘다
+  const [videoId, setVideoId] = useState(game.videoId ?? '');
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
 
   const rounds = roundsUpTo(maxRound);
-  // 3·4위전은 준결승에서 진 두 팀의 경기라 결승과 같은 자리에 놓인다
-  const canBeThirdPlace = thirdPlaceAvailable && round === 2;
+  // 3·4위전은 준결승에서 진 두 팀의 경기라 결승과 같은 라운드(2)에 놓인다
+  const isThirdPlace = thirdPlaceAvailable && round === 2 && thirdPlace;
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -67,7 +75,7 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
         state: game.state,
         startTime: `${startTime}:00`,
         videoId: videoId.trim(),
-        thirdPlaceMatch: canBeThirdPlace && thirdPlace,
+        thirdPlaceMatch: isThirdPlace,
       });
       push('경기 정보가 수정되었어요');
       router.push(routes.league(game.leagueId));
@@ -103,24 +111,36 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
 
           <Field label="라운드">
             <div className="flex flex-col gap-2">
-              <SelectInput value={round} onChange={(e) => setRound(Number(e.target.value))}>
-                {rounds.map((r) => (
-                  <option key={r} value={r}>
-                    {roundLabel(r)}
+              <SelectInput
+                value={roundSelectValue(round, thirdPlace)}
+                onChange={(e) => {
+                  const next = parseRoundSelect(e.target.value);
+                  setRound(next.round);
+                  setThirdPlace(next.thirdPlace);
+                }}
+              >
+                {roundSelectOptions(rounds).map((option) => (
+                  <option
+                    key={option.value}
+                    value={option.value}
+                    disabled={option.value === THIRD_PLACE_OPTION && !thirdPlaceAvailable}
+                  >
+                    {option.label}
                   </option>
                 ))}
               </SelectInput>
 
-              {canBeThirdPlace && (
-                <label className="flex w-fit cursor-pointer items-center gap-2.5">
-                  <input
-                    type="checkbox"
-                    checked={thirdPlace}
-                    onChange={(e) => setThirdPlace(e.target.checked)}
-                    className="size-4.5"
-                  />
-                  <span className="text-t6">3·4위전</span>
-                </label>
+              {!thirdPlaceAvailable && rounds.includes(2) && (
+                <p className="text-t7 text-[var(--color-neutral-400)]">
+                  3·4위전은{' '}
+                  <Link
+                    href={routes.leagueManage(game.leagueId)}
+                    className="underline underline-offset-2"
+                  >
+                    대회 정보 수정
+                  </Link>
+                  에서 켜면 고를 수 있어요.
+                </p>
               )}
             </div>
           </Field>
