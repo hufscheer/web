@@ -1,6 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@hcc/api-base';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -19,7 +20,13 @@ import {
 } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { routes } from '~/app/(desktop)/_constants/routes';
-import { roundLabel, roundsUpTo } from '~/app/(desktop)/_constants/sports';
+import {
+  parseRoundSelect,
+  roundSelectOptions,
+  roundSelectValue,
+  roundsUpTo,
+  THIRD_PLACE_OPTION,
+} from '~/app/(desktop)/_constants/sports';
 import { toTeamPlayerRows } from '~/app/(desktop)/_utils/convert';
 import { TEAM_COLORS } from '~/app/(desktop)/_utils/team-color';
 import { getStarterLimit } from '~/constants/leagues';
@@ -51,7 +58,10 @@ export const CreateGameForm = ({
 
   const [name, setName] = useState('');
   const [round, setRound] = useState(presetRound);
-  const [thirdPlace, setThirdPlace] = useState(prefill?.thirdPlace ?? false);
+  // 대회 설정이 꺼져 있으면 대진표가 3·4위전을 알려 줘도 결승으로 둔다
+  const [thirdPlace, setThirdPlace] = useState(
+    (prefill?.thirdPlace ?? false) && league.thirdPlaceMatchEnabled && presetRound === 2,
+  );
   const [startTime, setStartTime] = useState('');
   const [videoId, setVideoId] = useState('');
   const [teamIds, setTeamIds] = useState<[number | '', number | '']>([
@@ -69,7 +79,7 @@ export const CreateGameForm = ({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-  const canBeThirdPlace = league.thirdPlaceMatchEnabled && round === 2;
+  const isThirdPlace = league.thirdPlaceMatchEnabled && round === 2 && thirdPlace;
   const starterLimit = getStarterLimit(league.sportType);
 
   const fetchRoster = async (
@@ -145,7 +155,7 @@ export const CreateGameForm = ({
 
   const bothPicked = teamIds[0] !== '' && teamIds[1] !== '' && teamIds[0] !== teamIds[1];
   const overCap = lineups.some(
-    (side) => side.filter((p) => p.state === 'STARTER').length > starterLimit,
+    (side) => side.filter((p) => !p.excluded && p.state === 'STARTER').length > starterLimit,
   );
   const invalid = !startTime || !bothPicked || overCap;
 
@@ -161,9 +171,9 @@ export const CreateGameForm = ({
         return {
           teamId,
           leagueTeamId: leagueTeams.find((team) => team.teamId === teamId)?.leagueTeamId ?? 0,
-          // 생성 화면의 선수는 전부 명단에서 온 것이라 teamPlayerId 가 항상 있다
+          // 생성 화면의 선수는 전부 명단에서 온 것이라 teamPlayerId 가 항상 있다. 라인업에서 뺀 선수는 보내지 않는다
           lineupPlayers: lineups[index].flatMap((p) =>
-            p.teamPlayerId === null
+            p.teamPlayerId === null || p.excluded
               ? []
               : [
                   {
@@ -183,7 +193,7 @@ export const CreateGameForm = ({
         round,
         quarter: 'PRE_GAME',
         state: 'SCHEDULED',
-        thirdPlaceMatch: canBeThirdPlace && thirdPlace,
+        thirdPlaceMatch: isThirdPlace,
         startTime: `${startTime}:00`,
         videoId: videoId.trim(),
         team1: side(0),
@@ -213,29 +223,35 @@ export const CreateGameForm = ({
           <Field label="라운드">
             <div className="flex flex-col gap-2">
               <SelectInput
-                value={round}
+                value={roundSelectValue(round, thirdPlace)}
                 onChange={(e) => {
-                  setRound(Number(e.target.value));
-                  setThirdPlace(false);
+                  const next = parseRoundSelect(e.target.value);
+                  setRound(next.round);
+                  setThirdPlace(next.thirdPlace);
                 }}
               >
-                {rounds.map((r) => (
-                  <option key={r} value={r}>
-                    {roundLabel(r)}
+                {roundSelectOptions(rounds).map((option) => (
+                  <option
+                    key={option.value}
+                    value={option.value}
+                    disabled={option.value === THIRD_PLACE_OPTION && !league.thirdPlaceMatchEnabled}
+                  >
+                    {option.label}
                   </option>
                 ))}
               </SelectInput>
 
-              {canBeThirdPlace && (
-                <label className="flex w-fit cursor-pointer items-center gap-2.5">
-                  <input
-                    type="checkbox"
-                    checked={thirdPlace}
-                    onChange={(e) => setThirdPlace(e.target.checked)}
-                    className="size-4.5"
-                  />
-                  <span className="text-t6">3·4위전</span>
-                </label>
+              {!league.thirdPlaceMatchEnabled && rounds.includes(2) && (
+                <p className="text-t7 text-[var(--color-neutral-400)]">
+                  3·4위전은{' '}
+                  <Link
+                    href={routes.leagueManage(league.leagueId)}
+                    className="underline underline-offset-2"
+                  >
+                    대회 정보 수정
+                  </Link>
+                  에서 켜면 고를 수 있어요.
+                </p>
               )}
             </div>
           </Field>
@@ -289,6 +305,7 @@ export const CreateGameForm = ({
               loading={loadingSide === side}
               failed={failedSides[side]}
               starterLimit={starterLimit}
+              allowExclude
               onLimit={() => pushError('선발 인원이 모두 찼어요')}
               onChange={(updated) =>
                 setLineups((prev) => (side === 0 ? [updated, prev[1]] : [prev[0], updated]))

@@ -11,7 +11,7 @@ export type LineupEntry = {
   teamPlayerId: number | null;
   /** 이미 서버에 등록된 라인업 선수. 수정 화면에서만 있다 */
   lineupPlayerId?: number;
-  /** 수정 화면에서 라인업 밖(미등록)으로 뺀 선수 */
+  /** 라인업 밖(미등록)으로 뺀 선수 */
   excluded?: boolean;
   playerId: number;
   playerName: string;
@@ -36,8 +36,10 @@ type Props = {
   onChange: (updated: LineupEntry[]) => void;
   /** 선발이 가득 찬 채 또 선발로 올리려 할 때 */
   onLimit?: () => void;
-  /** 수정 화면: 라인업에서 빼고 다시 넣는 미등록 그룹을 보여 준다 */
+  /** 선수를 라인업에서 빼고 다시 넣는 미등록 그룹을 보여 준다 */
   allowExclude?: boolean;
+  /** 주장은 선발만 맡을 수 있다. 후보로 내리면 주장이 풀리고 후보의 주장 버튼은 꺼진다 (수정 화면) */
+  captainMustStart?: boolean;
 };
 
 export const LineupPanel = ({
@@ -52,18 +54,19 @@ export const LineupPanel = ({
   onChange,
   onLimit,
   allowExclude = false,
+  captainMustStart = false,
 }: Props) => {
   const registered = lineup.filter((p) => !p.excluded);
   const reserve = lineup.filter((p) => p.excluded);
   const starters = registered.filter((p) => p.state === 'STARTER');
   const candidates = registered.filter((p) => p.state === 'CANDIDATE');
 
-  // 서버는 후보로 내리면 주장을 풀어 버린다. 수정 화면에서는 같은 규칙을 화면에도 건다
+  // 서버는 후보로 내리면 주장을 풀어 버린다. captainMustStart 일 때 같은 규칙을 화면에도 건다
   // 서버도 후보로 내릴 때 포지션을 지우지 않는다. 후보는 화면에 안 보일 뿐이다
   const demote = (p: LineupEntry): LineupEntry => ({
     ...p,
     state: 'CANDIDATE',
-    isCaptain: allowExclude ? false : p.isCaptain,
+    isCaptain: captainMustStart ? false : p.isCaptain,
   });
 
   const toggleState = (playerId: number) => {
@@ -85,7 +88,12 @@ export const LineupPanel = ({
   };
 
   const exclude = (playerId: number) =>
-    onChange(lineup.map((p) => (p.playerId === playerId ? { ...demote(p), excluded: true } : p)));
+    // 빠진 선수가 주장으로 남지 않게 모드와 상관없이 주장을 푼다
+    onChange(
+      lineup.map((p) =>
+        p.playerId === playerId ? { ...demote(p), isCaptain: false, excluded: true } : p,
+      ),
+    );
 
   const include = (playerId: number) =>
     onChange(
@@ -184,7 +192,7 @@ export const LineupPanel = ({
         type="button"
         title={entry.isCaptain ? '주장 해제' : '주장 지정'}
         aria-pressed={entry.isCaptain}
-        disabled={allowExclude && entry.state !== 'STARTER'}
+        disabled={captainMustStart && entry.state !== 'STARTER'}
         onClick={() => toggleCaptain(entry.playerId, entry.isCaptain)}
         className={cn(
           'flex size-6 shrink-0 items-center justify-center rounded-md transition-colors disabled:opacity-40',
