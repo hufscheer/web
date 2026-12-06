@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Fails when a file is copied byte-for-byte across sport route trees
-// (apps/spectator/src/app/org/[orgId]/<sport>/). A copied file must be fixed twice and drifts.
-// Allowed: Next.js route files (each sport route needs its own) and files that import a
-// sport-specific sibling (their behavior differs per sport even though the text is the same).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,10 +10,8 @@ const sharedDir = relative(repoRoot, join(orgRoot, '_components'));
 const ROUTE_FILE = /^(page|layout|loading|error|not-found|template|default|route)\.(tsx?|jsx?)$/;
 const EXTENSIONS = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
 
-// A sport tree is a direct child of org/[orgId] that has its own _constants.ts (SPORT_SLUG).
-const sports = readdirSync(orgRoot).filter((name) =>
-  existsSync(join(orgRoot, name, '_constants.ts')),
-);
+const hasSportConstants = (name) => existsSync(join(orgRoot, name, '_constants.ts'));
+const sports = readdirSync(orgRoot).filter(hasSportConstants);
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -40,13 +34,19 @@ const shared = [...(filesBySport.get(first) ?? [])].filter((file) =>
 );
 const isIdentical = (file) => rest.every((sport) => read(sport, file) === read(first, file));
 
-// Resolve a relative import to a tree-relative file path; null when it leaves the sport tree.
-const resolveImport = (file, specifier) => {
+const leavesSportTree = (file, specifier) => join(dirname(file), specifier).startsWith('..');
+
+const resolveInSportTree = (file, specifier) => {
   const base = join(dirname(file), specifier);
-  if (base.startsWith('..')) return null;
   return EXTENSIONS.map((ext) => base + ext).find((candidate) =>
     sports.some((sport) => filesBySport.get(sport).has(candidate)),
   );
+};
+
+const importsSportBoundFile = (file, specifier) => {
+  if (leavesSportTree(file, specifier)) return false;
+  const target = resolveInSportTree(file, specifier);
+  return target === undefined || sportBound.has(target);
 };
 
 const relativeImports = (file) =>
@@ -54,7 +54,6 @@ const relativeImports = (file) =>
     ([, specifier]) => specifier,
   );
 
-// A file is sport-bound if it differs per sport, or imports a sport-bound file (fixpoint).
 const sportBound = new Set(
   [
     ...(filesBySport.get(first) ?? []),
@@ -65,10 +64,7 @@ for (let changed = true; changed; ) {
   changed = false;
   for (const file of shared) {
     if (sportBound.has(file)) continue;
-    const imports = relativeImports(file).map((specifier) => resolveImport(file, specifier));
-    if (
-      imports.some((target) => target !== null && (target === undefined || sportBound.has(target)))
-    ) {
+    if (relativeImports(file).some((specifier) => importsSportBoundFile(file, specifier))) {
       sportBound.add(file);
       changed = true;
     }

@@ -30,7 +30,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # Same commands as local: see AGENTS.md "Local Validation Commands".
       - run: pnpm lint
       - run: pnpm lint:repo
       - run: pnpm typecheck
