@@ -13,7 +13,8 @@
     "lint": "turbo lint",
     "lint:fix": "turbo lint:fix",
     "lint:repo": "node scripts/check-sport-duplicates.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "typecheck": "turbo typecheck"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",

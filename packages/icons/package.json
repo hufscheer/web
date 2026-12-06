@@ -23,7 +23,8 @@
     "format": "oxfmt",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "prebuild": "rm -rf dist"
+    "prebuild": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@hcc/rollup-config": "workspace:*",
