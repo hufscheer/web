@@ -7,15 +7,15 @@ import type { SportType } from '~/api/types';
 import type { TeamUnitType } from '~/api/types/teams';
 
 import { useSuspenseTeamsSummary } from '~/api';
+import { MatchHistory } from '~/app/org/[orgId]/_components/teams/match-history';
+import { ScorersModal } from '~/app/org/[orgId]/_components/teams/score-modal';
+import { TeamCard } from '~/app/org/[orgId]/_components/teams/team-card';
+import { TeamFilter, useTeamUnits } from '~/app/org/[orgId]/_components/teams/team-filter';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 import { SPORT_TYPE } from '../../../_constants';
 import { EmptyTeam } from './empty-team';
-import { MatchHistory } from './match-history';
 import { ScoreList } from './score-list';
-import { ScorersModal } from './score-modal';
-import { TeamCard } from './team-card';
-import { TeamFilter, useTeamUnits } from './team-filter';
 
 type ModalPayload = {
   teamName: string;

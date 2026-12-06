@@ -10,7 +10,7 @@ import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
 import { SPORT_TYPE } from '../../_constants';
-import { TeamInfo, TeamInfoSkeleton } from './_components/team-info';
+import { TeamInfo, TeamInfoSkeleton } from '~/app/org/[orgId]/_components/team-detail/team-info';
 
 interface Props {
   params: Promise<{ orgId: string; id: string }>;

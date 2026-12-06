@@ -16,10 +16,10 @@ import { routes } from '~/constants/routes';
 import { SPORT_TYPE } from '../../_constants';
 import { Banner, BannerSkeleton } from '../_components/banner';
 import { CheerTalk } from '../_components/cheer-talk';
-import { CheerVS } from '../_components/cheer-vs';
+import { CheerVS } from '~/app/org/[orgId]/_components/game/cheer-vs';
 import { LineupTab } from '../_components/lineup-tab';
 import { TimelineTab } from '../_components/timeline-tab';
-import { VideoTab } from '../_components/video-tab';
+import { VideoTab } from '~/app/org/[orgId]/_components/game/video-tab';
 
 type Props = {
   params: Promise<{ orgId: string; id: string }>;
