@@ -26,7 +26,7 @@ $S/spectator.sh up $RUN_ID
 # READY run=<RUN_ID> url=http://localhost:<PORT> dir=<run folder>
 ```
 
-- Starts `next dev --turbopack` from `apps/spectator` on the first free port from `11213` (set `PORT` to change). Not `11113`: that is the user's own `pnpm dev:spectator` port.
+- Starts `next dev --turbopack` from `apps/spectator` on the first free port of `3000`, `11113`, `11114` (set `PORT` to override). The dev API's CORS accepts only those `localhost` origins: on any other port reads work but every cheer, cheer-talk and report POST fails with `403 Invalid CORS request`. If all three are busy (`11113` is the user's own `pnpm dev:spectator`), `up` refuses; do not kill a server you did not start.
 - Backend defaults to `API_BASE_URL=https://dev-api.hufscheer.com` and `NEXT_PUBLIC_SOCKET_URL=wss://dev-api.hufscheer.com/ws`. Shell env wins over `.env*` files. The main checkout's `apps/spectator/.env.development` points at **production** (`https://api.hufscheer.com`). Never pass that to a run that clicks cheer, cheer-talk or report buttons.
 - Ready means `/welcome` renders `시작하기` AND `/api/organizations` returns JSON through the Next rewrite. First compile takes 10-60 s. Timeout is 180 s.
 - Preconditions it checks: `packages/{api-base,icons,toolkit,ui}/dist` exist. If not: `pnpm turbo run build --filter=spectator^...`.

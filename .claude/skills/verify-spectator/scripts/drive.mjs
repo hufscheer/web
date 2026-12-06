@@ -58,7 +58,9 @@ const run = async (step) => {
   const [, kind, rest] = step.match(/^([a-z]+):(.*)$/s) ?? [];
   switch (kind) {
     case 'goto':
-      return page.goto(new URL(rest, base).href, { waitUntil: 'domcontentloaded' });
+      // networkidle: typing before React hydrates is silently lost (controlled forms reset).
+      await page.goto(new URL(rest, base).href, { waitUntil: 'domcontentloaded' });
+      return page.waitForLoadState('networkidle', { timeout: T }).catch(() => {});
     case 'click':
       return page.locator(rest).first().click({ timeout: T });
     case 'fill': {

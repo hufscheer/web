@@ -18,10 +18,14 @@ SOCKET_URL="${NEXT_PUBLIC_SOCKET_URL:-wss://dev-api.hufscheer.com/ws}"
 die() { echo "ERROR: $*" >&2; exit 1; }
 run_dir() { echo "$VERIFY_HOME/$1"; }
 
+# dev API CORS accepts only Origin http://localhost:3000, :11113 and :11114 (checked 2026-12-06);
+# any other port gets 403 "Invalid CORS request" on every POST/PUT/PATCH/DELETE.
 free_port() {
-  local p="${PORT:-11213}"
-  while lsof -nP -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1; do p=$((p + 1)); done
-  echo "$p"
+  local p
+  for p in ${PORT:-3000 11113 11114}; do
+    lsof -nP -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1 || { echo "$p"; return 0; }
+  done
+  die "ports ${PORT:-3000 11113 11114} are all busy; writes need one of them (CORS). Free one; do not kill a server you did not start"
 }
 
 kill_tree() {
@@ -48,7 +52,7 @@ cmd_up() {
     [[ -d "$REPO/packages/$p/dist" ]] || die "packages/$p/dist missing; run: pnpm turbo run build --filter=spectator^..."
   done
   mkdir -p "$dir/instance" "$dir/evidence"
-  port="$(free_port)"
+  port="$(free_port)" || exit 1
   (
     cd "$APP"
     API_BASE_URL="$API_BASE_URL" NEXT_PUBLIC_SOCKET_URL="$SOCKET_URL" NEXT_TELEMETRY_DISABLED=1 \

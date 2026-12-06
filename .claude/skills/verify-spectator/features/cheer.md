@@ -21,7 +21,8 @@ On the game's `응원` tab a fan can tap a team in the cheer VS bar to add cheer
 Preconditions:
 
 - `doctor` all `OK` and **no** `WARN backend is PRODUCTION`. Writes go to the shared dev DB.
-- Write journeys need a game that is not FINISHED. On 2026-12-06 dev had none; find one with `curl -s 'https://dev-api.hufscheer.com/games?league_id=<id>&state=PLAYING&size=5'` (also try `SCHEDULED`). If none, report `cheer-vs`, `cheer-talk-send` and `cheer-talk-live` as FAIL: "no PLAYING/SCHEDULED game on dev". Ask the user for a test game; do not fall back to the finished-game checks and call them verified.
+- Write journeys need a game that is not FINISHED. Dev usually has none. Create one with the verify-manager skill: build a `[verify]` league and game, then start it in the live timeline (verify-manager `timeline.md`). Post only on that game, and delete it through verify-manager afterwards. Without manager credentials, report `cheer-vs`, `cheer-talk-send` and `cheer-talk-live` as FAIL "no PLAYING game on dev"; do not fall back to the finished-game checks and call them verified.
+- Verified 2026-12-06 on a `[verify]` game started from manager: `POST /api/games/<id>/cheer` 200, `POST /api/cheer-talks` 200 and the talk visible in the list, the league shown on home with `Live`, and the manager-recorded goal on the timeline tab.
 
 - **Finished game guards (read-only).** `goto:/org/8/soccer/games/1001` `see:[aria-label="응원 메시지 입력"]` `click:role=button[name*="정치외교학과 로고"]` `see:text=종료된 리그에는 응원탭을 누를 수 없어요` `shot:finished-guards`. `network.jsonl` has no `POST`. `finished-guards.aria.yaml` shows the radios, chips and textbox `[disabled]`.
 - **Report cancel (read-only).** Same page: `click:role=button[name="신고"]` `see:text=정말 이 응원톡을 신고할까요?` `shot:report-modal` `click:role=button[name="그만두기"]` `gone:text=정말 이 응원톡을 신고할까요?`. No `POST` in `network.jsonl`.
