@@ -6,8 +6,8 @@ import { colors, Typography } from '@hcc/ui';
 import { ErrorBoundary } from '@suspensive/react';
 
 import { LineupNotRegisteredError } from '~/api';
+import { CandidateList } from '~/app/org/[orgId]/_components/game/lineup-tab/candidate-list';
 
-import { CandidateList } from './candidate-list';
 import { PlayerList } from './player-list';
 
 type Props = {

@@ -12,6 +12,7 @@
     "format": "turbo format",
     "lint": "turbo lint",
     "lint:fix": "turbo lint:fix",
+    "lint:repo": "node scripts/check-sport-duplicates.mjs",
     "prepare": "husky"
   },
   "devDependencies": {
@@ -31,6 +32,9 @@
     ],
     "*.{json,yml}": [
       "pnpm format --"
+    ],
+    "apps/spectator/src/app/org/**/*.{ts,tsx}": [
+      "pnpm lint:repo"
     ]
   },
   "engines": {

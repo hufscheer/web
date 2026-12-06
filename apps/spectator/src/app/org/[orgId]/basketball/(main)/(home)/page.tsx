@@ -9,7 +9,7 @@ import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
 import { InstallGuidePopup } from '~/app/org/[orgId]/_components/install-guide-popup';
 
 import { SPORT_TYPE } from '../../_constants';
-import { RecentTabSkeleton } from './_components/recent-tab-skeleton';
+import { RecentTabSkeleton } from '~/app/org/[orgId]/_components/home/recent-tab-skeleton';
 import { RecentTab } from './_components/tab';
 
 export const metadata: Metadata = { title: '홈' };
