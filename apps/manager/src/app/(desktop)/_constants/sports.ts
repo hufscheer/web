@@ -49,6 +49,28 @@ export const roundsUpTo = (maxRound: number): number[] => {
   return rounds;
 };
 
+/** 라운드 select 의 3·4위전 항목 값. 라운드 숫자와 겹치지 않게 문자열로 둔다 */
+export const THIRD_PLACE_OPTION = 'thirdPlaceMatch';
+
+/** 라운드 select 항목. 3·4위전은 결승 바로 앞에 둔다 */
+export const roundSelectOptions = (rounds: number[]) =>
+  rounds.flatMap((r) =>
+    r === 2
+      ? [
+          { value: THIRD_PLACE_OPTION, label: '3·4위전' },
+          { value: String(r), label: roundLabel(r) },
+        ]
+      : [{ value: String(r), label: roundLabel(r) }],
+  );
+
+export const roundSelectValue = (round: number, thirdPlace: boolean) =>
+  thirdPlace ? THIRD_PLACE_OPTION : String(round);
+
+export const parseRoundSelect = (value: string) =>
+  value === THIRD_PLACE_OPTION
+    ? { round: 2, thirdPlace: true }
+    : { round: Number(value), thirdPlace: false };
+
 export const matchup = (game: Game) =>
   `${game.gameTeams[0].gameTeamName} vs ${game.gameTeams[1].gameTeamName}`;
 

@@ -321,6 +321,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
             failed={failed[side]}
             starterLimit={starterLimit}
             allowExclude
+            captainMustStart
             onLimit={() => pushError('선발 인원이 모두 찼어요')}
             onChange={(updated) =>
               setEdited((prev) => (side === 0 ? [updated, prev[1]] : [prev[0], updated]))
