@@ -112,7 +112,7 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
           <Field label="라운드">
             <div className="flex flex-col gap-2">
               <SelectInput
-                value={roundSelectValue(round, thirdPlace)}
+                value={roundSelectValue(round, isThirdPlace)}
                 onChange={(e) => {
                   const next = parseRoundSelect(e.target.value);
                   setRound(next.round);
