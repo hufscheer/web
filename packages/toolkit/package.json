@@ -25,7 +25,8 @@
     "lint:fix": "oxlint --fix",
     "prebuild": "rm -rf dist",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "dayjs": "^1.11.18"

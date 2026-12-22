@@ -4,11 +4,11 @@ import { colors, Typography } from '@hcc/ui';
 import { Fragment } from 'react';
 
 import { useSuspenseGame, useSuspenseGameTimeline } from '~/api';
+import { TextRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/text-record';
+import { WinnerRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/winner-record';
 
 import { getProgressSemantics } from './_utils';
 import { EventRecord } from './event-record';
-import { TextRecord } from './text-record';
-import { WinnerRecord } from './winner-record';
 
 type Props = {
   gameId: number;

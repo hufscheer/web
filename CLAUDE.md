@@ -82,6 +82,8 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 | --- | --- |
 | 전체 빌드 | `pnpm build` |
 | 전체 린트 | `pnpm lint` |
+| 레포 규칙 검사 | `pnpm lint:repo` |
+| 타입 검사 | `pnpm typecheck` |
 | 매니저 빌드 | `pnpm build:manager` |
 | 관객 빌드 | `pnpm build:spectator` |
 | 매니저 dev 서버 | `pnpm dev:manager` |
@@ -92,6 +94,18 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - 변경된 앱 또는 패키지에 대해 build 또는 lint를 최소 1회 실행했는가.
 - 공유 패키지를 수정했다면 spectator와 manager 양쪽 영향을 확인했는가.
 - UI를 바꿨다면 모바일 레이아웃까지 눈으로 확인했는가.
+
+### 규칙과 강제 수단
+
+CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm typecheck`를 실행한다. 로컬에서도 같은 명령을 돌린다.
+
+| 규칙 | 강제 수단 |
+| --- | --- |
+| spectator 종목 트리(`apps/spectator/src/app/org/[orgId]/<sport>/`)에는 종목별 파일만 둔다. 모든 종목에서 똑같은 코드는 `apps/spectator/src/app/org/[orgId]/_components/`(또는 `_hooks/`)에 둔다. | `scripts/check-sport-duplicates.mjs` (`pnpm lint:repo`, lint-staged, CI) |
+| `src/api/types`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
+| spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 구조: `orgId`가 경로 세그먼트이고 모든 `routes.*` 헬퍼가 이를 요구한다. |
+| 401 처리는 `@hcc/api-base` fetcher와 `apps/manager/src/app/api/logout`에만 둔다. 화면별 토큰 검사를 추가하지 않는다. | 구조: `packages/api-base` 단일 소유. |
+| `src/api/types`의 필드를 바꾸기 전에 API 문서에서 응답 형태를 확인한다. 서버와 달라도 타입은 컴파일된다. | 강제 수단 없음(타입을 생성할 API 스키마가 없음). 판단. |
 
 ## 추가 참고
 
