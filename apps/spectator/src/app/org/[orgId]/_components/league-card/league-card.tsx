@@ -141,7 +141,7 @@ export const Winners = ({ className, ...props }: ComponentProps<'div'>) => {
           <RewardedAdsIcon size={12} />
           우승
         </span>
-        <div className="center-y min-w-0 gap-[7px] pl-1.5">
+        <div className="center-y w-full min-w-0 gap-[7px] pl-1.5">
           <TeamLogo src={firstWinnerTeam.logoImageUrl} name={firstWinnerTeam.teamName} size={18} />
           <WinnerTeamName teamName={firstWinnerTeam.teamName} />
         </div>
@@ -157,7 +157,7 @@ export const Winners = ({ className, ...props }: ComponentProps<'div'>) => {
               name={secondWinnerTeam.teamName}
               size={13}
             />
-            <span className="ml-[3px] truncate text-greyscale-900">
+            <span className="ml-[3px] min-w-0 wrap-break-word break-keep text-greyscale-900">
               {secondWinnerTeam.teamName}
             </span>
           </div>
@@ -173,7 +173,7 @@ const WinnerTeamName = ({ teamName }: { teamName: string }) => {
   const nickname = separatorIndex === -1 ? '' : teamName.slice(separatorIndex);
 
   return (
-    <span className="truncate text-sm font-medium text-greyscale-900">
+    <span className="min-w-0 text-sm font-medium wrap-break-word break-keep text-greyscale-900">
       {affiliation}
       {nickname && <span className="text-(--color-primary-600)">{nickname}</span>}
     </span>
