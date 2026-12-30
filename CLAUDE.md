@@ -10,7 +10,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - **Frontend**: React 19, Next.js 16 (App Router), TypeScript
 - **Styling**: 앱은 Tailwind CSS 4, `@hcc/ui`는 vanilla-extract(일부 기존 컴포넌트는 CSS Modules)
 - **Data**: TanStack Query, `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
-- **Tooling**: oxlint, oxfmt, Vitest(`packages/*`)
+- **Tooling**: oxlint, oxfmt, Vitest(`packages/toolkit`, `apps/manager`)
 - **Deploy**: Vercel
 
 > **대회(League) · 게임(Game) · 응원톡(CheerTalk) 같은 도메인 명사가 등장하면** `docs/DOMAIN.md`에서 정의를 먼저 확인한다. 영문 표기는 코드·타입·라우트에 그대로 사용된다.
@@ -24,16 +24,12 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 ### Packages (`packages/` → 패키지명 `@hcc/*`)
 
-- **`api-base`** — 공통 네트워크 레이어. 베이스 URL, 헤더, fetcher, QueryClient 설정. 앱 화면 의존 로직 금지.
-- **`icons`** — 공유 아이콘. 앱 전용 임시 아이콘 정의 금지. **아이콘 추가 시 `src/components/{brand,semantic}/index.ts` export + `pnpm build` 필수.**
-- **`style`** — 공유 CSS 변수·유틸·테마. 디자인 토큰은 하드코딩 대신 여기서 가져온다.
-- **`ui`** — 재사용 UI 프리미티브·컴포넌트. 앱별 비즈니스 카피나 도메인 의존 props 금지.
-- **`toolkit`**, **`ko-fuzzy`** — 공유 유틸리티.
+두 앱이 함께 쓰는 코드: `api-base`(네트워크), `icons`, `style`(디자인 토큰), `ui`, `toolkit`(순수 함수). 패키지를 추가·수정·삭제하거나 코드를 패키지로 옮기기 전에 [`packages/CLAUDE.md`](packages/CLAUDE.md)를 읽는다. 패키지화 기준, 패키지별 경계, 빌드 규칙, 아이콘 추가 절차가 있다.
 
 ## Working principles
 
 - 요청된 도메인 범위 안에서만 변경한다. 무관 파일은 건드리지 않는다.
-- 앱 로컬 로직은 `apps/*`에, 공유 가능한 로직은 `packages/*`에 둔다. spectator와 manager 양쪽에서 쓰이면 패키지화를 먼저 검토한다.
+- 로직은 앱의 `src/`에 둔다. spectator와 manager가 실제로 함께 쓸 때만 `packages/*`로 옮긴다.
 - API 호출은 `@hcc/api-base`와 각 앱의 `src/api/` 레이어 컨벤션을 따른다.
 - 재사용 컴포넌트는 `@hcc/ui`에 두고, 앱별 화면은 그걸 조립해 구성한다. manager 데스크톱도 같다. 데스크톱의 기존 자체 컴포넌트(`_components/ui`)는 [#663](https://github.com/hufscheer/web/issues/663)에서 옮기는 중이므로, 새 화면은 `@hcc/ui`에 있는 것을 쓰고 같은 역할의 컴포넌트를 새로 만들지 않는다.
 
