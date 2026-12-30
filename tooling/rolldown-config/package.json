@@ -1,0 +1,15 @@
+{
+  "name": "@hcc/rolldown-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared rolldown configuration for HUFSCHEER packages",
+  "type": "module",
+  "exports": "./base.js",
+  "dependencies": {
+    "rolldown": "^1.6.0",
+    "rolldown-plugin-dts": "^0.23.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

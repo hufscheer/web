@@ -1,11 +1,11 @@
 'use client';
 
-import { KoFuzzy } from '@hcc/ko-fuzzy';
 import { Button } from '@hcc/ui';
 import clsx from 'clsx';
 import { useDeferredValue, useMemo, useState } from 'react';
 
 import { useManagerTeams, useTeamUnits, type SportType } from '~/api';
+import { KoFuzzy } from '~/utils/ko-fuzzy';
 
 type RegisteredTeam = {
   affiliationName: string;
