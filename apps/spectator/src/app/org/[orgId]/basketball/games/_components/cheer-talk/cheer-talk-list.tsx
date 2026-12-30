@@ -3,13 +3,13 @@ import { Spinner } from '@hcc/ui';
 import { useMemo } from 'react';
 
 import { type GameCheerTalkWithTeamInfo, useSuspenseGame } from '~/api';
+import CheerTalkItem from '~/app/org/[orgId]/_components/game/cheer-talk/cheer-talk-item';
 import { NoticeBanner } from '~/app/org/[orgId]/_components/NoticeBanner';
 import { useChatScroll } from '~/app/org/[orgId]/_hooks/useChatScroll';
 import { useNewMessageNotifier } from '~/app/org/[orgId]/_hooks/useNewMessageNotifier';
 import { useNoticeBanner } from '~/app/org/[orgId]/_hooks/useNoticeBanner';
 
-import { CheerTalkForm } from './cheer-talk-form';
-import CheerTalkItem from './cheer-talk-item';
+import { CheerTalkForm } from '~/app/org/[orgId]/_components/game/cheer-talk/cheer-talk-form';
 
 interface CheerTalkListProps {
   gameId: number;

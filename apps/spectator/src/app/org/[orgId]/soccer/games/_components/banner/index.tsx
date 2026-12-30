@@ -1,9 +1,8 @@
 'use client';
 
 import { useSuspenseGame } from '~/api';
+import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
 import { Skeleton } from '~/components/skeleton';
-
-import { ScoreBoard } from './score-board';
 
 type Props = {
   gameId: number;
