@@ -31,7 +31,7 @@ export const PlayerList = ({ edit }: Props) => {
   });
 
   const handleIntersect = useCallback(() => {
-    if (hasNextPage && !isFetchingNextPage) fetchNextPage();
+    if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const { ref: sentinelRef } = useIntersectionObserver<HTMLDivElement>(handleIntersect, {

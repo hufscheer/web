@@ -10,7 +10,7 @@
     "dev:manager": "turbo dev --filter manager",
     "dev:spectator": "turbo dev --filter spectator",
     "format": "turbo format",
-    "lint": "turbo lint",
+    "lint": "turbo lint -- --type-aware",
     "lint:fix": "turbo lint:fix",
     "lint:repo": "node scripts/check-sport-duplicates.mjs",
     "prepare": "husky",
