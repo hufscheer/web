@@ -12,7 +12,6 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - **Data**: TanStack Query, `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
 - **Tooling**: oxlint, oxfmt, Vitest(`packages/*`)
 - **Deploy**: Vercel
-- **Monitoring**: Sentry는 패키지만 설치되어 있고 초기화되어 있지 않다. 에러가 수집된다고 가정하지 않는다.
 
 > **대회(League) · 게임(Game) · 응원톡(CheerTalk) 같은 도메인 명사가 등장하면** `docs/DOMAIN.md`에서 정의를 먼저 확인한다. 영문 표기는 코드·타입·라우트에 그대로 사용된다.
 
@@ -77,7 +76,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 ## Branch & commit
 
 - `dev`는 QA, `wip-v2`는 운영 브랜치이자 기본 브랜치다.
-- 작업 브랜치는 `dev`로 PR을 올린다. 운영 반영은 `dev` → `wip-v2` PR로 한다. `wip-v2`에 직접 올린 변경은 `.github/workflows/sync-qa.yml`이 `dev`에 자동으로 병합한다.
+- 작업 브랜치는 `dev`로 PR을 올린다. 운영 긴급 수정(`hotfix`)만 `wip-v2`로 바로 올린다. 운영 반영은 `dev` → `wip-v2` PR로 한다. `wip-v2`에 직접 올린 변경은 `.github/workflows/sync-qa.yml`이 `dev`에 자동으로 병합한다.
 - 커밋 타입은 Conventional Commits에 `release`(운영 반영)와 `hotfix`(운영 긴급 수정)를 더해 쓴다. 예: `fix(manager): ...`
 
 ## Validation
