@@ -9,7 +9,7 @@ export const useTeamUnits = () => {
   const toggle = (unit: string | null) => {
     if (unit === null) {
       startTransition(() => {
-        setUnits([], { scroll: false, history: 'replace' });
+        void setUnits([], { scroll: false, history: 'replace' });
       });
       return;
     }
@@ -18,7 +18,7 @@ export const useTeamUnits = () => {
     const updated = isActive ? selected.filter((u) => u !== unit) : [...selected, unit];
 
     startTransition(() => {
-      setUnits(updated, { scroll: false, history: 'replace' });
+      void setUnits(updated, { scroll: false, history: 'replace' });
     });
   };
 
@@ -26,7 +26,7 @@ export const useTeamUnits = () => {
 
   const filterUnits = (keep: string[]) =>
     startTransition(() => {
-      setUnits(keep, { scroll: false, history: 'replace' });
+      void setUnits(keep, { scroll: false, history: 'replace' });
     });
 
   return {

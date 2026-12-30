@@ -12,6 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - pnpm lint && pnpm lint:repo
+          - pnpm typecheck
+          - pnpm test:run
     steps:
       - uses: actions/checkout@v4
 
@@ -24,6 +31,4 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm lint
-      - run: pnpm lint:repo
-      - run: pnpm typecheck
+      - run: ${{ matrix.run }}

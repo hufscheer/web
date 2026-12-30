@@ -1,30 +1,36 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": ["**/.env.*local"],
   "globalEnv": ["NEXT_PUBLIC_*", "API_BASE_URL", "NODE_ENV", "NEXT_RUNTIME", "CI"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "lib/**", "dist/**"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "lib/**", "dist/**"]
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.oxlintrc.json"]
     },
     "lint:fix": {
-      "dependsOn": ["^lint:fix"]
+      "dependsOn": ["^lint:fix"],
+      "cache": false
     },
     "typecheck": {
       "dependsOn": ["^build"]
     },
+    "test:run": {
+      "dependsOn": ["^build"]
+    },
     "format": {
-      "dependsOn": ["^format"]
+      "dependsOn": ["^format"],
+      "cache": false
     },
     "deploy": {
       "dependsOn": ["^build", "^lint"]
     },
     "dev": {
       "dependsOn": ["^build"],
-      "cache": true,
+      "cache": false,
       "persistent": true
     }
   }

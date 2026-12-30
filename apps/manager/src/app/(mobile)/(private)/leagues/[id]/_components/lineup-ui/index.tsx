@@ -18,7 +18,7 @@ import type { RosterPlayer, TeamLineupView, TeamNum } from './types';
  * 그래서 이 조각들은 값과 콜백만 받는다.
  */
 
-export * from './types';
+export type * from './types';
 export { PlayerSearchPopover } from './player-search-popover';
 export { PositionSheet } from './position-sheet';
 
