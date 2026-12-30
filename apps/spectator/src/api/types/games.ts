@@ -38,11 +38,6 @@ export type GameType = {
 
 export type GameStateType = 'SCHEDULED' | 'PLAYING' | 'FINISHED';
 
-export type GameSearchPayload = {
-  year: number;
-  month: number;
-};
-
 export type GameListPayload = {
   league_id?: number;
   state?: GameStateType;
@@ -117,13 +112,6 @@ export type GameLineupType = {
   teamName: string;
   starterPlayers: GameTeamPlayerType[];
   candidatePlayers: GameTeamPlayerType[];
-};
-
-export type GameLineupPlayingType = {
-  gameTeamId: number;
-  teamName: string;
-  teamColor: string;
-  gameTeamPlayers: GameTeamPlayerType[];
 };
 
 export type GameVideoPayload = { gameId: number };
