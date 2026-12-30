@@ -1,5 +1,5 @@
 import { CancelIcon, CloseIcon } from '@hcc/icons';
-import { Button, colors, Input, Modal, Typography, toast } from '@hcc/ui';
+import { Button, tokens, Input, Modal, Typography, toast } from '@hcc/ui';
 import { Fragment, useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 
@@ -62,7 +62,7 @@ export const TeamPlayersStep = ({ onPrevious, isEditMode }: Props) => {
         >
           <Typography
             className="w-full cursor-pointer rounded-lg border border-neutral-100 px-3 py-2.5 text-left"
-            color={colors.neutral400}
+            color={tokens.color.neutral[400]}
             asChild
           >
             <button type="button">선수 이름을 검색하세요</button>
@@ -136,7 +136,7 @@ export const TeamPlayersStep = ({ onPrevious, isEditMode }: Props) => {
               className="text-center"
               fontSize={14}
               weight="medium"
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
             >
               등록된 선수가 없습니다
             </Typography>
@@ -149,7 +149,7 @@ export const TeamPlayersStep = ({ onPrevious, isEditMode }: Props) => {
         {fields.length > 0 && (
           <div className="shrink-0 border-t border-neutral-100 bg-white pt-3">
             <div className="center-y justify-between">
-              <Typography fontSize={13} color={colors.neutral500}>
+              <Typography fontSize={13} color={tokens.color.neutral[500]}>
                 {fields.length}/50
               </Typography>
               <button type="button" className="text-xs text-neutral-400" onClick={() => remove()}>

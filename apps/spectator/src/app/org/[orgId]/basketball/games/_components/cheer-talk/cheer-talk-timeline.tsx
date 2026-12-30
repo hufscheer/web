@@ -1,7 +1,7 @@
 'use client';
 
 import { SportsAndOutdoorsIcon, TradeIcon } from '@hcc/icons';
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import Image from 'next/image';
 import { Fragment } from 'react';
 import { twMerge } from 'tailwind-merge';
@@ -64,7 +64,7 @@ const Score = ({ record }: { record: ScoreRecord }) => {
       <div className="center-y absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 gap-2">
         <SportsAndOutdoorsIcon className="text-white" size={18} />
         <div className="column-center-x">
-          <Typography color={colors.white} fontSize={12} weight="medium">
+          <Typography color={tokens.color.white} fontSize={12} weight="medium">
             {playerName} 선수 득점
           </Typography>
         </div>
@@ -97,10 +97,10 @@ const Replacement = ({ record }: { record: AnyReplacementRecord }) => {
       <div className="center-y absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 gap-2">
         <TradeIcon size={18} />
         <div className="column-center-x">
-          <Typography color={colors.white} fontSize={12} weight="medium">
+          <Typography color={tokens.color.white} fontSize={12} weight="medium">
             {replacementRecord.replacedPlayerName} 선수 투입
           </Typography>
-          <Typography color={colors.white} fontSize={10} weight="medium">
+          <Typography color={tokens.color.white} fontSize={10} weight="medium">
             {playerName} 선수 교체
           </Typography>
         </div>

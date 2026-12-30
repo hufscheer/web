@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, colors, Typography } from '@hcc/ui';
+import { Button, tokens, Typography } from '@hcc/ui';
 import { useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
@@ -136,7 +136,7 @@ const ParseResultCard = ({
         <Typography fontSize={14} className="text-xs font-semibold text-gray-900">
           {teamName}의 선수 명단
         </Typography>
-        <Typography fontSize={12} weight="medium" color={colors.primary600}>
+        <Typography fontSize={12} weight="medium" color={tokens.color.primary[600]}>
           총 {players.length}명의 선수를 인식했어요.
         </Typography>
       </div>

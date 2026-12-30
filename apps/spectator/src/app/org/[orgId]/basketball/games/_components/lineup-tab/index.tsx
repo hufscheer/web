@@ -2,7 +2,7 @@
 
 import type { PropsWithChildren } from 'react';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { ErrorBoundary } from '@suspensive/react';
 
 import { LineupNotRegisteredError } from '~/api';
@@ -28,7 +28,12 @@ export const LineupTab = ({ gameId }: Props) => (
 
 const ErrorMessage = ({ children }: PropsWithChildren) => {
   return (
-    <Typography className="p-5 text-center" color={colors.neutral500} fontSize={14} weight="medium">
+    <Typography
+      className="p-5 text-center"
+      color={tokens.color.neutral[500]}
+      fontSize={14}
+      weight="medium"
+    >
       {children}
     </Typography>
   );

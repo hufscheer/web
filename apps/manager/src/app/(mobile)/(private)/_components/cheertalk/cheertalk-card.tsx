@@ -1,5 +1,5 @@
 import { formatTime } from '@hcc/toolkit';
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 
 import type { CheerTalkType } from '~/api';
 
@@ -15,15 +15,24 @@ const CheerTalkCard = ({ cheerTalk, lastAccessedAt }: Props) => {
   const isUnread = cheerTalkDate > lastAccessedDate;
   return (
     <div className="flex w-[80%] flex-col gap-1 rounded-lg bg-neutral-50 px-3 py-2">
-      <Typography fontSize={12} color={colors.neutral500} weight="medium" lineHeight="none" asChild>
+      <Typography
+        fontSize={12}
+        color={tokens.color.neutral[500]}
+        weight="medium"
+        lineHeight="none"
+        asChild
+      >
         <time>
           {formatTime(cheerTalk.createdAt, { format: 'YYYY년 MM월 DD일 HH:mm', locale: 'ko' })}
         </time>
       </Typography>
-      <Typography weight="medium" color={isUnread ? colors.neutral900 : colors.neutral500}>
+      <Typography
+        weight="medium"
+        color={isUnread ? tokens.color.neutral[900] : tokens.color.neutral[500]}
+      >
         {cheerTalk.content}
       </Typography>
-      <Typography fontSize={12} color={colors.neutral500} lineHeight="none">
+      <Typography fontSize={12} color={tokens.color.neutral[500]} lineHeight="none">
         {cheerTalk.leagueName} - {cheerTalk.gameName}
       </Typography>
     </div>

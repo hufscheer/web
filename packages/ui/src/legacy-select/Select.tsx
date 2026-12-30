@@ -2,8 +2,8 @@ import { clsx } from 'clsx';
 import { type ComponentProps, type CSSProperties, forwardRef, useId } from 'react';
 import { match } from 'ts-pattern';
 
+import { tokens } from '../_styles/globals.css';
 import {
-  colors,
   type FontWeight,
   fontWeight as fontWeightToken,
   type LineHeight,
@@ -43,12 +43,12 @@ export const LEGACY_Select = forwardRef<HTMLSelectElement, LEGACY_SelectProps>(
       ..._style,
       '--hcc-select-height': `${getHeight(size)}px`,
       '--hcc-select-padding-inline': `${getPadding(size)}px`,
-      '--hcc-select-placeholder-color': colors.neutral400,
+      '--hcc-select-placeholder-color': tokens.color.neutral[400],
       '--hcc-select-font-size': `${getFontSize(size)}px`,
       '--hcc-select-font-weight': fontWeightToken[weight],
       '--hcc-select-line-height': lineHeightToken[lineHeight],
       '--hcc-select-border-radius': '8px',
-      '--hcc-select-outline': `1px solid ${colors.neutral100}`,
+      '--hcc-select-outline': `1px solid ${tokens.color.neutral[100]}`,
       '--hcc-select-padding-top': isLabelVisible ? `${getSelectPaddingTop(size)}px` : '0px',
       '--hcc-select-label-top': isLabelVisible ? `${getLabelTop(size)}px` : '0px',
     } as CSSProperties;

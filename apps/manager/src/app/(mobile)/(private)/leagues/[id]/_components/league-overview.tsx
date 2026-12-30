@@ -1,7 +1,7 @@
 'use client';
 
 import { formatTime } from '@hcc/toolkit';
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import Link from 'next/link';
 
 import { useSuspenseLeague } from '~/api';
@@ -28,7 +28,7 @@ export const LeagueOverview = ({ id }: Props) => {
           <SportIcon sportType={data.sportType} size={20} />
           {data.name}
         </Typography>
-        <Typography color={colors.neutral500} weight="medium" lineHeight="none">
+        <Typography color={tokens.color.neutral[500]} weight="medium" lineHeight="none">
           <Link href={`/${routes.league_manage(id)}`}>편집</Link>
         </Typography>
       </div>
@@ -36,7 +36,7 @@ export const LeagueOverview = ({ id }: Props) => {
       <div className="column gap-2.5">
         <Typography
           className="center-y gap-2"
-          color={colors.neutral500}
+          color={tokens.color.neutral[500]}
           fontSize={14}
           weight="medium"
           lineHeight="none"
@@ -46,7 +46,7 @@ export const LeagueOverview = ({ id }: Props) => {
         </Typography>
         <Typography
           className="center-y gap-2"
-          color={colors.neutral500}
+          color={tokens.color.neutral[500]}
           fontSize={14}
           weight="medium"
           lineHeight="none"
@@ -56,7 +56,7 @@ export const LeagueOverview = ({ id }: Props) => {
         </Typography>
         <Typography
           className="center-y gap-2"
-          color={colors.neutral500}
+          color={tokens.color.neutral[500]}
           fontSize={14}
           weight="medium"
           lineHeight="none"
@@ -73,7 +73,7 @@ export const LeagueOverviewError = () => {
   return (
     <Typography
       className="bg-white p-5 text-center"
-      color={colors.neutral500}
+      color={tokens.color.neutral[500]}
       fontSize={14}
       weight="medium"
       lineHeight="none"

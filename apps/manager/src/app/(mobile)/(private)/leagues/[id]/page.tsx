@@ -1,4 +1,4 @@
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -10,7 +10,7 @@ import { GameList, GameListError } from './_components/game-list';
 import { LeagueOverview, LeagueOverviewError } from './_components/league-overview';
 
 const CreateGameMenu = ({ id }: { id: number }) => (
-  <Typography color={colors.neutral500} weight="semibold" asChild>
+  <Typography color={tokens.color.neutral[500]} weight="semibold" asChild>
     <Link href={`/${routes.game_create(id)}`}>경기 생성</Link>
   </Typography>
 );

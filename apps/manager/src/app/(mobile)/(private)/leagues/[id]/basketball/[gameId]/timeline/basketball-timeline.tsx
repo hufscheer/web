@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { Fragment, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
@@ -30,7 +30,7 @@ export const BasketballTimeline = ({ gameId }: Props) => {
     return (
       <Typography
         className="p-5 text-center"
-        color={colors.neutral500}
+        color={tokens.color.neutral[500]}
         fontSize={14}
         weight="medium"
       >
@@ -111,7 +111,7 @@ export const BasketballTimeline = ({ gameId }: Props) => {
         {!activeTimeline || activeTimeline.records.length === 0 ? (
           <Typography
             className="p-5 text-center"
-            color={colors.neutral500}
+            color={tokens.color.neutral[500]}
             fontSize={14}
             weight="medium"
           >

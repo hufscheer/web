@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { Fragment } from 'react';
 
 import { useSuspenseGame, useSuspenseGameTimeline } from '~/api';
@@ -23,7 +23,7 @@ export const TimelineTab = ({ gameId }: Props) => {
     return (
       <Typography
         className="p-5 text-center"
-        color={colors.neutral500}
+        color={tokens.color.neutral[500]}
         fontSize={14}
         weight="medium"
       >

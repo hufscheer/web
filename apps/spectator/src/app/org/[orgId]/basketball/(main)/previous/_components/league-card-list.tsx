@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
 import type { SportType } from '~/api/types';
@@ -68,7 +68,7 @@ const StatisticsErrorFallback = () => {
       <Typography
         className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
         fontSize={13}
-        color={colors.neutral500}
+        color={tokens.color.neutral[500]}
         weight="medium"
       >
         아직 경기 기록이 없어요

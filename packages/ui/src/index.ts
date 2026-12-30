@@ -1,3 +1,4 @@
+export { tokens } from './_styles/globals.css';
 export * from './accordion';
 export * from './badge';
 export * from './bottom-sheet';

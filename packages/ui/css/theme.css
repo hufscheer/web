@@ -1,6 +1,6 @@
 /*
  * 토큰 값은 @hcc/ui/styles.css가 정의한다. 이 파일은 그 변수를 Tailwind 클래스로 연결하기만 한다.
- * 값은 src/_styles/globals.css.ts에서 고친다.
+ * 값은 src/token/에서 고친다.
  */
 @theme reference inline {
   --color-white: var(--color-white);

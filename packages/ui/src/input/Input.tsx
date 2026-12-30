@@ -2,8 +2,8 @@ import { clsx } from 'clsx';
 import { type ComponentProps, type CSSProperties, forwardRef, useId } from 'react';
 import { match } from 'ts-pattern';
 
+import { tokens } from '../_styles/globals.css';
 import {
-  colors,
   type FontWeight,
   fontWeight as fontWeightToken,
   type LineHeight,
@@ -43,12 +43,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       ..._style,
       '--hcc-input-height': `${getHeight(size)}px`,
       '--hcc-input-padding-inline': `${getPadding(size)}px`,
-      '--hcc-input-placeholder-color': colors.neutral400,
+      '--hcc-input-placeholder-color': tokens.color.neutral[400],
       '--hcc-input-font-size': `${getFontSize(size)}px`,
       '--hcc-input-font-weight': fontWeightToken[weight],
       '--hcc-input-line-height': lineHeightToken[lineHeight],
       '--hcc-input-border-radius': '8px',
-      '--hcc-input-outline': `1px solid ${colors.neutral100}`,
+      '--hcc-input-outline': `1px solid ${tokens.color.neutral[100]}`,
       '--hcc-input-padding-top': isLabelVisible ? `${getInputPaddingTop(size)}px` : '0px',
       '--hcc-label-position': isLabelVisible ? `${getLabelPosition(size)}px` : '0px',
     } as CSSProperties;

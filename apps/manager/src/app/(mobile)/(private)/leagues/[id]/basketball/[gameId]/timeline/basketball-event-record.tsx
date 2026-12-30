@@ -1,5 +1,5 @@
 import { BasketballIcon, FoulIcon, TradeHorizontalIcon } from '@hcc/icons';
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
 import type { TimelineRecordTypeBySport } from '~/api';
@@ -65,16 +65,26 @@ export const BasketballEventRecord = ({ record, homeTeamId, gameId }: Props) => 
         <Typography
           className="center h-10 w-0 rounded-full border border-neutral-50"
           fontSize={14}
-          color={colors.neutral500}
+          color={tokens.color.neutral[500]}
           weight="medium"
           lineHeight="none"
         />
         {getBasketballIcon(record)}
         <div className="column gap-1">
-          <Typography color={colors.neutral900} fontSize={14} weight="medium" lineHeight="none">
+          <Typography
+            color={tokens.color.neutral[900]}
+            fontSize={14}
+            weight="medium"
+            lineHeight="none"
+          >
             {getBasketballTitle(record)}
           </Typography>
-          <Typography color={colors.neutral500} fontSize={12} weight="medium" lineHeight="none">
+          <Typography
+            color={tokens.color.neutral[500]}
+            fontSize={12}
+            weight="medium"
+            lineHeight="none"
+          >
             {getBasketballSubtitle(record)}
           </Typography>
         </div>

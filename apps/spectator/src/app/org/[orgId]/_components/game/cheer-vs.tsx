@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography, toast } from '@hcc/ui';
+import { tokens, Typography, toast } from '@hcc/ui';
 import { debounce } from 'es-toolkit/function';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -212,7 +212,7 @@ const CheerTeamBox = ({
         priority
       />
 
-      <Typography color={colors.white} weight="medium">
+      <Typography color={tokens.color.white} weight="medium">
         {(cheerCount + pendingCount + inflightCount).toLocaleString()}
       </Typography>
     </button>

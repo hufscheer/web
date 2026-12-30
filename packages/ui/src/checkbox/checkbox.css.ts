@@ -52,21 +52,21 @@ export const indicator = recipe({
 
     borderRadius: 8,
     border: '1px solid',
-    borderColor: tokens.colors.greyscale[100],
-    backgroundColor: tokens.colors.white,
-    color: tokens.colors.white,
+    borderColor: tokens.color.greyscale[100],
+    backgroundColor: tokens.color.white,
+    color: tokens.color.white,
     cursor: 'pointer',
 
     transition: 'background-color 0.15s ease-in-out, border-color 0.15s ease-in-out',
 
     selectors: {
       '&[data-checked]': {
-        backgroundColor: tokens.colors.primary[600],
-        borderColor: tokens.colors.primary[600],
+        backgroundColor: tokens.color.primary[600],
+        borderColor: tokens.color.primary[600],
       },
       '&[data-indeterminate]': {
-        backgroundColor: tokens.colors.primary[600],
-        borderColor: tokens.colors.primary[600],
+        backgroundColor: tokens.color.primary[600],
+        borderColor: tokens.color.primary[600],
       },
       '&[data-disabled]': {
         cursor: 'not-allowed',
@@ -74,7 +74,7 @@ export const indicator = recipe({
       },
       '&:focus-visible': {
         outline: '2px solid',
-        outlineColor: tokens.colors.primary[600],
+        outlineColor: tokens.color.primary[600],
         outlineOffset: 2,
       },
     },
@@ -96,12 +96,12 @@ export const label = style({
   fontSize: 14,
   lineHeight: '20px',
   fontWeight: 500,
-  color: tokens.colors.greyscale[700],
+  color: tokens.color.greyscale[700],
 
   selectors: {
     '&[data-disabled]': {
       cursor: 'not-allowed',
-      color: tokens.colors.greyscale[400],
+      color: tokens.color.greyscale[400],
     },
   },
 });

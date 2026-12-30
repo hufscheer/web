@@ -48,36 +48,36 @@ export const button = recipe({
     color: {
       black: {
         vars: {
-          [variables.accent]: tokens.colors.neutral[900],
-          [variables.accentHover]: tokens.colors.neutral[700],
-          [variables.surface]: tokens.colors.neutral[50],
-          [variables.surfaceHover]: tokens.colors.neutral[100],
-          [variables.ghostHover]: tokens.colors.neutral[50],
+          [variables.accent]: tokens.color.neutral[900],
+          [variables.accentHover]: tokens.color.neutral[700],
+          [variables.surface]: tokens.color.neutral[50],
+          [variables.surfaceHover]: tokens.color.neutral[100],
+          [variables.ghostHover]: tokens.color.neutral[50],
         },
       },
       primary: {
         vars: {
-          [variables.accent]: tokens.colors.primary[600],
-          [variables.accentHover]: tokens.colors.primary[700],
-          [variables.surface]: tokens.colors.primary[100],
-          [variables.surfaceHover]: tokens.colors.primary[200],
-          [variables.ghostHover]: tokens.colors.primary[50],
+          [variables.accent]: tokens.color.primary[600],
+          [variables.accentHover]: tokens.color.primary[700],
+          [variables.surface]: tokens.color.primary[100],
+          [variables.surfaceHover]: tokens.color.primary[200],
+          [variables.ghostHover]: tokens.color.primary[50],
         },
       },
       danger: {
         vars: {
-          [variables.accent]: tokens.colors.danger[600],
-          [variables.accentHover]: tokens.colors.danger[700],
-          [variables.surface]: tokens.colors.danger[100],
-          [variables.surfaceHover]: tokens.colors.danger[200],
-          [variables.ghostHover]: tokens.colors.danger[50],
+          [variables.accent]: tokens.color.danger[600],
+          [variables.accentHover]: tokens.color.danger[700],
+          [variables.surface]: tokens.color.danger[100],
+          [variables.surfaceHover]: tokens.color.danger[200],
+          [variables.ghostHover]: tokens.color.danger[50],
         },
       },
     },
 
     variant: {
       solid: {
-        color: tokens.colors.white,
+        color: tokens.color.white,
         backgroundColor: variables.accent,
 
         '@media': {

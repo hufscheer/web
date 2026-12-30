@@ -1,4 +1,4 @@
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import Link from 'next/link';
 
 import { Header } from '~/components/layout';
@@ -7,7 +7,7 @@ import { routes } from '~/constants/routes';
 import { CheerTalkTabs } from './_components/cheertalk-tab';
 
 const BlockedTalkMenu = () => (
-  <Typography color={colors.neutral500} weight="semibold" asChild>
+  <Typography color={tokens.color.neutral[500]} weight="semibold" asChild>
     <Link href={`/${routes.cheertalk_block}`}>가려진 목록</Link>
   </Typography>
 );

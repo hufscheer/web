@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 
 import { type GameStateType, useSuspenseGames, useSuspenseLeague } from '~/api';
 import { GameCard } from '~/app/(mobile)/(private)/_components/game-card';
@@ -37,7 +37,7 @@ export const GameList = ({ id, state }: Props) => {
       ) : (
         <Typography
           className="bg-white p-5 text-center"
-          color={colors.neutral500}
+          color={tokens.color.neutral[500]}
           fontSize={14}
           weight="medium"
           lineHeight="none"
@@ -53,7 +53,7 @@ export const GameListError = () => {
   return (
     <Typography
       className="bg-white p-5 text-center"
-      color={colors.neutral500}
+      color={tokens.color.neutral[500]}
       fontSize={14}
       weight="medium"
       lineHeight="none"

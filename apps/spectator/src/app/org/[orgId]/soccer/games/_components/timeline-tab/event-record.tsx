@@ -1,4 +1,4 @@
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
 import type { TimelineRecordType } from '~/api';
@@ -19,16 +19,26 @@ export const EventRecord = ({ record, homeTeamId }: Props) => {
       <Typography
         className="center h-10 w-0 rounded-full border border-neutral-50"
         fontSize={14}
-        color={colors.neutral500}
+        color={tokens.color.neutral[500]}
         weight="medium"
         lineHeight="none"
       />
       {getRecordIcon(record)}
       <div className="column gap-1">
-        <Typography color={colors.neutral900} fontSize={14} weight="medium" lineHeight="none">
+        <Typography
+          color={tokens.color.neutral[900]}
+          fontSize={14}
+          weight="medium"
+          lineHeight="none"
+        >
           {getRecordTitle(record)}
         </Typography>
-        <Typography color={colors.neutral500} fontSize={12} weight="medium" lineHeight="none">
+        <Typography
+          color={tokens.color.neutral[500]}
+          fontSize={12}
+          weight="medium"
+          lineHeight="none"
+        >
           {getRecordSubtitle(record)}
         </Typography>
       </div>
