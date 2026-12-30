@@ -18,6 +18,9 @@
     "typecheck": {
       "dependsOn": ["^build"]
     },
+    "test:run": {
+      "dependsOn": ["^build"]
+    },
     "format": {
       "dependsOn": ["^format"],
       "cache": false

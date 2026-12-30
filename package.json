@@ -14,6 +14,7 @@
     "lint:fix": "turbo lint:fix",
     "lint:repo": "node scripts/check-sport-duplicates.mjs",
     "prepare": "husky",
+    "test:run": "turbo test:run",
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
