@@ -4,18 +4,6 @@ import { getSportConfig } from './sports';
 
 export const getQuarterOptions = (sportType: SportType) => getSportConfig(sportType).quarters;
 
-/** @deprecated Use getQuarterOptions(sportType) instead */
-export const quarterOptions = {
-  경기전: '경기전',
-  전반전: '전반전',
-  후반전: '후반전',
-  승부차기: '승부차기',
-  '경기 종료': '경기 종료',
-  연장전: '연장전',
-} as const;
-
-export type QuarterType = keyof typeof quarterOptions;
-
 export const roundOptions = [
   { value: '100', label: '예선', round: 100 },
   { value: '16', label: '16강', round: 16 },
