@@ -22,7 +22,8 @@
     "build": "rollup -c rollup.config.cjs",
     "prebuild": "rm -rf dist",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@hcc/rollup-config": "workspace:*",
