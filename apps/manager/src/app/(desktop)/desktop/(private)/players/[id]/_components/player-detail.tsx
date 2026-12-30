@@ -2,9 +2,9 @@
 
 import { useSuspensePlayer } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
+import { PlayerForm } from '~/app/(desktop)/desktop/(private)/players/_components/player-form';
 import { getSportConfig } from '~/constants/sports';
 
-import { PlayerForm } from '../../_components/player-form';
 import { PlayerDeleteButton } from './player-delete-button';
 
 export const PlayerDetail = ({ playerId }: { playerId: number }) => {

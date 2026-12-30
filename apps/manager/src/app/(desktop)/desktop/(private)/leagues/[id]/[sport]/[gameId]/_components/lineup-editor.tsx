@@ -21,10 +21,13 @@ import { ErrorText } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { toLineups, toTeamPlayerRows } from '~/app/(desktop)/_utils/convert';
 import { TEAM_COLORS } from '~/app/(desktop)/_utils/team-color';
+import {
+  LineupPanel,
+  type LineupEntry,
+} from '~/app/(desktop)/desktop/(private)/leagues/[id]/create-game/_components/lineup-panel';
 import { getStarterLimit } from '~/constants/leagues';
 import { parseHTTPError } from '~/utils/http-error';
 
-import { LineupPanel, type LineupEntry } from '../../../create-game/_components/lineup-panel';
 import { isEmptyPlan, planTeam, type TeamPlan } from './lineup-plan';
 
 type Side = 0 | 1;

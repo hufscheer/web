@@ -7,8 +7,8 @@ import {
   getRecordIcon,
   getRecordSubtitle,
   getRecordTitle,
-} from '../../../_components/timeline/_utils';
-import { TimelineRecordDeleteButton } from '../../../_components/timeline/timeline-delete';
+} from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
+import { TimelineRecordDeleteButton } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete';
 
 type Props = {
   record: TimelineRecordTypeBySport<'SOCCER'>;

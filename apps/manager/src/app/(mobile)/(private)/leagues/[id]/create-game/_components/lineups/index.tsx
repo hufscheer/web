@@ -3,14 +3,15 @@
 import { Button } from '@hcc/ui';
 import { useState } from 'react';
 
-import type { TeamNum } from '../../constants';
+import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
 
 import {
   CandidatesSection,
   PlayerSearchPopover,
   StartersSection,
   TeamTabs,
-} from '../../../_components/lineup-ui';
+} from '~/app/(mobile)/(private)/leagues/[id]/_components/lineup-ui';
+
 import { useLineupDerived } from './use-lineup-derived';
 import { useLineupSelection } from './use-lineup-selection';
 import { useLineupsData } from './use-lineups';

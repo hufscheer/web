@@ -4,12 +4,12 @@ import type { ComponentProps, PropsWithChildren } from 'react';
 
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
+import { NavigationBar } from '~/app/org/[orgId]/_components/navigation-bar';
+import { OrgName, OrgSwitcher } from '~/app/org/[orgId]/_components/org-switcher';
+import { SportTab } from '~/app/org/[orgId]/_components/sport-tab';
 import { Header } from '~/components/layout';
 import { Skeleton } from '~/components/skeleton';
 
-import { NavigationBar } from '../../_components/navigation-bar';
-import { OrgName, OrgSwitcher } from '../../_components/org-switcher';
-import { SportTab } from '../../_components/sport-tab';
 import { SPORT_TYPE } from '../_constants';
 
 interface MainLayoutProps extends PropsWithChildren {

@@ -13,12 +13,11 @@ import type { SportType } from '~/api/types';
 import { useLeagueCheerCount } from '~/api/queries/useLeagueCheerCount';
 import { useSuspenseLeagueRecentGames } from '~/api/queries/useLeagueRecentGames';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
+import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 import { useTracker } from '~/hooks/useTracker';
-
-import { SPORT_TYPE } from '../../../_constants';
 
 export const RecentTab = () => {
   const { organizationId } = useOrganizationId();

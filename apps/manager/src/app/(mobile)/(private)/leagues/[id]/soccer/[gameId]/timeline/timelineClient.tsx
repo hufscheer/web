@@ -2,11 +2,12 @@
 
 import { lazy } from 'react';
 
-import { TimelineSheetContainer } from '../../../_components/timeline/timeline-sheet-container';
+import { TimelineSheetContainer } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-sheet-container';
 import {
   type TimelineSheetRegistry,
   useTimelineSheet,
-} from '../../../_components/timeline/use-timeline-sheet';
+} from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-timeline-sheet';
+
 import { BottomButton } from './bottom-button';
 import { Timeline } from './timeline';
 
@@ -18,7 +19,8 @@ const SOCCER_SHEETS = {
   changeStatus: {
     title: '상태 변경',
     Component: lazy(
-      () => import('../../../_components/timeline/sheets/status-change/StatusChangeSheet'),
+      () =>
+        import('~/app/(mobile)/(private)/leagues/[id]/_components/timeline/sheets/status-change/StatusChangeSheet'),
     ),
   },
   substitute: {

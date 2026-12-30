@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
+import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
 import { YearFilter } from '~/app/org/[orgId]/_components/previous/year-filter';
 
-import { ErrorMessage } from '../../../_components/error-message';
 import { LeagueCardList } from './_components/league-card-list';
 
 export const metadata: Metadata = { title: '대회' };

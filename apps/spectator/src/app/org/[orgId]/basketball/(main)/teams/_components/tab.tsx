@@ -11,9 +11,9 @@ import { MatchHistory } from '~/app/org/[orgId]/_components/teams/match-history'
 import { ScorersModal } from '~/app/org/[orgId]/_components/teams/score-modal';
 import { TeamCard } from '~/app/org/[orgId]/_components/teams/team-card';
 import { TeamFilter, useTeamUnits } from '~/app/org/[orgId]/_components/teams/team-filter';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
-import { SPORT_TYPE } from '../../../_constants';
 import { EmptyTeam } from './empty-team';
 import { ScoreList } from './score-list';
 

@@ -6,11 +6,10 @@ import { redirect } from 'next/navigation';
 import type { TeamDetailType } from '~/api';
 
 import { fetchTeam } from '~/api';
+import { TeamInfo, TeamInfoSkeleton } from '~/app/org/[orgId]/_components/team-detail/team-info';
+import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
-
-import { SPORT_TYPE } from '../../_constants';
-import { TeamInfo, TeamInfoSkeleton } from '~/app/org/[orgId]/_components/team-detail/team-info';
 
 interface Props {
   params: Promise<{ orgId: string; id: string }>;

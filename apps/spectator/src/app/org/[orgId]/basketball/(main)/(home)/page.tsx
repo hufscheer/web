@@ -6,10 +6,10 @@ import { redirect } from 'next/navigation';
 
 import { fetchLeagueRecentGames } from '~/api';
 import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
-import { InstallGuidePopup } from '~/app/org/[orgId]/_components/install-guide-popup';
-
-import { SPORT_TYPE } from '../../_constants';
 import { RecentTabSkeleton } from '~/app/org/[orgId]/_components/home/recent-tab-skeleton';
+import { InstallGuidePopup } from '~/app/org/[orgId]/_components/install-guide-popup';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
+
 import { RecentTab } from './_components/tab';
 
 export const metadata: Metadata = { title: '홈' };

@@ -7,10 +7,9 @@ import type { TeamFormType } from '~/api';
 import type { SportType } from '~/api/types';
 
 import { useCreateTeams } from '~/api';
+import { TeamForm } from '~/app/(mobile)/(private)/teams/_components/team-form';
 import { useImageUpload } from '~/hooks';
 import { parseHTTPError } from '~/utils/http-error';
-
-import { TeamForm } from '../../_components/team-form';
 
 export function FormSection({ sportType }: { sportType: SportType }) {
   const router = useRouter();

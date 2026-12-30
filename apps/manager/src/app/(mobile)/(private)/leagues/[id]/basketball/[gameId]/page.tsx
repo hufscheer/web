@@ -1,10 +1,9 @@
 import { Suspense } from '@suspensive/react';
 import { notFound } from 'next/navigation';
 
+import { FormSection } from '~/app/(mobile)/(private)/leagues/[id]/_components/game-edit/form-section';
+import { GameDeleteMenu } from '~/app/(mobile)/(private)/leagues/[id]/_components/game-edit/game-delete-menu';
 import { Header } from '~/components/layout';
-
-import { FormSection } from '../../_components/game-edit/form-section';
-import { GameDeleteMenu } from '../../_components/game-edit/game-delete-menu';
 
 type Props = {
   params: Promise<{ id: string; gameId: string }>;

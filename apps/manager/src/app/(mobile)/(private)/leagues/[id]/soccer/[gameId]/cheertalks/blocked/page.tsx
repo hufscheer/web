@@ -2,9 +2,8 @@ import { Spinner } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import { notFound } from 'next/navigation';
 
+import { BlockedList } from '~/app/(mobile)/(private)/leagues/[id]/_components/game-cheertalk/blocked-list';
 import { Header } from '~/components/layout';
-
-import { BlockedList } from '../../../../_components/game-cheertalk/blocked-list';
 
 type Props = {
   params: Promise<{ id: string; gameId: string }>;

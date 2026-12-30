@@ -3,9 +3,9 @@
 import { Badge, Button, Input, Select, Typography } from '@hcc/ui';
 import { Controller, useFormContext } from 'react-hook-form';
 
-import { type GameFormType } from '~/api';
+import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
 
-import type { TeamNum } from '../../constants';
+import { type GameFormType } from '~/api';
 
 import { useBasicInfoData } from './use-basic-infos';
 import { useBasicInfoDerived } from './use-basic-infp-derived';

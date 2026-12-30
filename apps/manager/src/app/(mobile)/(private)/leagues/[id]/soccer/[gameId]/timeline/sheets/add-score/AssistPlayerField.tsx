@@ -3,10 +3,10 @@
 import { AddCircleIcon, CancelIcon } from '@hcc/icons';
 import { Button } from '@hcc/ui';
 
+import type { SelectOption } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-player-selection';
+
 import { usePortalContainer } from '~/components/ui';
 import { InputSelect } from '~/components/ui/input-select';
-
-import type { SelectOption } from '../../../../../_components/timeline/use-player-selection';
 
 type Props = {
   visible: boolean;

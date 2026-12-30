@@ -6,12 +6,11 @@ import { ErrorBoundary, Suspense } from '@suspensive/react';
 import type { SportType } from '~/api/types';
 
 import { useSuspenseLeagues } from '~/api';
+import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import * as LeagueCard from '~/app/org/[orgId]/_components/previous/league-card';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { Skeleton } from '~/components/skeleton';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
-
-import { EmptyLeague } from '../../../../_components/empty-league';
-import { SPORT_TYPE } from '../../../_constants';
 
 interface Props {
   year: number;

@@ -1,10 +1,10 @@
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { notFound } from 'next/navigation';
 
+import { TimelineDeleteMenu } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete';
+import { TimelineDeleteProvider } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
 import { Header } from '~/components/layout';
 
-import { TimelineDeleteMenu } from '../../../_components/timeline/timeline-delete';
-import { TimelineDeleteProvider } from '../../../_components/timeline/timeline-delete-context';
 import TimelineClient from './timelineClient';
 
 type Props = {

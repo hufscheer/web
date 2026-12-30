@@ -2,10 +2,9 @@ import { colors, Typography } from '@hcc/ui';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { GameCheerTalkTabs } from '~/app/(mobile)/(private)/leagues/[id]/_components/game-cheertalk/cheertalk-tabs';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
-
-import { GameCheerTalkTabs } from '../../../_components/game-cheertalk/cheertalk-tabs';
 
 type Props = {
   params: Promise<{ id: string; gameId: string }>;

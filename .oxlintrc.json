@@ -43,6 +43,22 @@
   },
   "overrides": [
     {
+      "files": ["apps/**", "packages/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^\\.\\./\\.\\.(/|$)",
+                "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["**/*.stories.tsx"],
       "rules": {
         "eslint/no-console": "off",

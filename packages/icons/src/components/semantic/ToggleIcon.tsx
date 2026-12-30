@@ -1,6 +1,6 @@
-import type { IconProps } from '../../types';
+import type { IconProps } from '~/types';
 
-import Icon from '../../icon';
+import Icon from '~/icon';
 
 type ToggleIconProps = IconProps & {
   checked?: boolean;

@@ -13,6 +13,7 @@ const external = Object.keys({
 
 export default defineConfig({
   plugins: [react(), vanillaExtractPlugin(), dts({ tsconfigPath: './tsconfig.json' })],
+  resolve: { tsconfigPaths: true },
   build: {
     target: 'es2022',
     lib: {

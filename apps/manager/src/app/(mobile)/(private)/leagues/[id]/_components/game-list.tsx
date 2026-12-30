@@ -3,8 +3,7 @@
 import { colors, Typography } from '@hcc/ui';
 
 import { type GameStateType, useSuspenseGames, useSuspenseLeague } from '~/api';
-
-import { GameCard } from '../../../_components/game-card';
+import { GameCard } from '~/app/(mobile)/(private)/_components/game-card';
 
 type Props = {
   id: number;
