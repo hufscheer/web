@@ -3,10 +3,6 @@
     @apply flex items-center justify-center;
   }
 
-  .center-x {
-    @apply flex justify-center;
-  }
-
   .center-y {
     @apply flex items-center;
   }
@@ -19,16 +15,8 @@
     @apply flex flex-col;
   }
 
-  .column-center {
-    @apply flex flex-col items-center justify-center;
-  }
-
   .column-center-x {
     @apply flex flex-col items-center;
-  }
-
-  .column-center-y {
-    @apply flex flex-col justify-center;
   }
 
   .column-between {
