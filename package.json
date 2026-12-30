@@ -28,11 +28,11 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
-      "pnpm lint --",
-      "pnpm format --"
+      "oxlint",
+      "oxfmt"
     ],
     "*.{json,yml}": [
-      "pnpm format --"
+      "oxfmt"
     ],
     "apps/spectator/src/app/org/**/*.{ts,tsx}": [
       "pnpm lint:repo"
