@@ -1,8 +1,8 @@
 'use client';
 
+import { CheerTalkList } from '~/app/org/[orgId]/_components/game/cheer-talk/cheer-talk-list';
 import { useCheerTalkStream } from '~/app/org/[orgId]/_hooks/useCheerTalkStream';
 
-import { CheerTalkList } from './cheer-talk-list';
 import { CheerTalkTimeline } from './cheer-talk-timeline';
 
 interface Props {
