@@ -32,6 +32,9 @@ export default defineConfig({
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].mjs',
+        // 라이브러리 빌드는 CSS import를 지우므로, ThemeStyle만 써도 스타일이 적용되게 다시 넣는다.
+        banner: ({ fileName }) =>
+          fileName === 'theme/theme-style.mjs' ? "import '../styles.css';" : '',
         assetFileNames: (assetInfo) => {
           if (assetInfo.names?.[0]?.endsWith('.css')) {
             return 'styles.css';

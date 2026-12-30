@@ -1,9 +1,8 @@
-import '@hcc/ui/styles.css';
 import '~/styles/globals.css';
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
-import { Toaster } from '@hcc/ui';
+import { ThemeStyle, Toaster } from '@hcc/ui';
 
 import { AnalyticsProvider } from '~/app/analytics';
 import { Layout } from '~/components/layout';
@@ -51,6 +50,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
       </head>
 
       <body>
+        <ThemeStyle />
         <Provider>
           <Layout>{children}</Layout>
         </Provider>
