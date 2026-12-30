@@ -1,12 +1,11 @@
-import { style } from '@vanilla-extract/css';
-
+import { componentStyle } from '../_styles/component-style';
 import { tokens } from '../_styles/globals.css';
 
-export const trigger = style({
+export const trigger = componentStyle({
   cursor: 'pointer',
 });
 
-export const popup = style({
+export const popup = componentStyle({
   position: 'relative',
   borderRadius: 8,
   backgroundColor: tokens.color.white,
@@ -31,7 +30,7 @@ export const popup = style({
   },
 });
 
-export const arrow = style({
+export const arrow = componentStyle({
   position: 'absolute',
   top: 0,
   color: tokens.color.white,

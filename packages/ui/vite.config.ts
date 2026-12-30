@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
 import pkg from './package.json' with { type: 'json' };
+import { tailwindPlugin } from './tailwind-plugin';
 
 const external = Object.keys({
   ...pkg.dependencies,
@@ -12,7 +13,12 @@ const external = Object.keys({
 });
 
 export default defineConfig({
-  plugins: [react(), vanillaExtractPlugin(), dts({ tsconfigPath: './tsconfig.json' })],
+  plugins: [
+    react(),
+    vanillaExtractPlugin(),
+    tailwindPlugin(),
+    dts({ tsconfigPath: './tsconfig.json' }),
+  ],
   resolve: { tsconfigPaths: true },
   build: {
     target: 'es2022',

@@ -1,17 +1,53 @@
-import { createGlobalTheme, createGlobalThemeContract, globalLayer } from '@vanilla-extract/css';
+import { createGlobalTheme, globalLayer, globalStyle } from '@vanilla-extract/css';
 
-import { color } from '../token/color';
-import { app, zIndex } from '../token/layout';
+import { tokens, values } from './contract';
 
-// Tailwind의 theme 레이어와 이름을 맞춰, 앱이 @layer base에서 토큰을 재정의할 수 있게 한다.
+// Tailwind와 레이어 이름과 순서를 맞춘다. 앱은 @layer base에서 토큰을 재정의할 수 있고,
+// components에 둔 스타일은 Tailwind 클래스로 덮어쓸 수 있다.
 const themeLayer = globalLayer('theme');
-
-// 토큰을 추가하면 Tailwind 클래스로 쓸 수 있도록 css/theme.css에도 연결한다.
-const values = { color, zIndex, app };
-
-// 변수 이름은 경로에서 만든다. 예: zIndex.modal은 --z-index-modal이 된다.
-export const tokens = createGlobalThemeContract(values, (_, path) =>
-  path.join('-').replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`),
-);
+const baseLayer = globalLayer('base');
 
 createGlobalTheme(':root', tokens, { '@layer': themeLayer, ...values });
+
+// 레이어 안에 있으므로 앱의 globals.css에서 @layer base로 덮어쓸 수 있다.
+globalStyle('html, body', {
+  '@layer': { [baseLayer]: { height: '100%' } },
+});
+
+globalStyle('body', {
+  '@layer': {
+    [baseLayer]: {
+      display: 'flex',
+      flexDirection: 'column',
+      minHeight: '100%',
+      paddingBottom: 'env(safe-area-inset-bottom)',
+      fontFamily: [
+        "'Pretendard Variable'",
+        'Pretendard',
+        '-apple-system',
+        'BlinkMacSystemFont',
+        'system-ui',
+        'Roboto',
+        "'Helvetica Neue'",
+        "'Segoe UI'",
+        "'Apple SD Gothic Neo'",
+        "'Noto Sans KR'",
+        "'Malgun Gothic'",
+        "'Apple Color Emoji'",
+        "'Segoe UI Emoji'",
+        "'Segoe UI Symbol'",
+        'sans-serif',
+      ].join(', '),
+      textRendering: 'optimizeLegibility',
+      WebkitFontSmoothing: 'antialiased',
+      WebkitTextSizeAdjust: '100%',
+      MozOsxFontSmoothing: 'grayscale',
+      overflowX: 'hidden',
+      overflowY: 'scroll',
+      scrollbarGutter: 'stable',
+      backgroundColor: tokens.color.neutral[50],
+    },
+  },
+});
+
+export { tokens };

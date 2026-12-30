@@ -1,6 +1,8 @@
-import { createVar } from '@vanilla-extract/css';
-import { recipe, type RecipeVariants } from '@vanilla-extract/recipes';
+import type { RecipeVariants } from '@vanilla-extract/recipes';
 
+import { createVar } from '@vanilla-extract/css';
+
+import { componentRecipe } from '../_styles/component-style';
 import { tokens } from '../_styles/globals.css';
 
 const variables = {
@@ -11,7 +13,7 @@ const variables = {
   ghostHover: createVar('ghost-hover'),
 };
 
-export const button = recipe({
+export const button = componentRecipe({
   base: {
     display: 'flex',
     alignItems: 'center',

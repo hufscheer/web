@@ -16,7 +16,7 @@ export const NewMessagePreview = ({ message, onClick }: Props) => {
     <button
       type="button"
       onClick={onClick}
-      className="animate-in fade-in slide-in-from-bottom-2 flex w-full cursor-pointer items-center gap-2 rounded-full border border-neutral-100 bg-white px-4 py-2 text-left shadow-lg"
+      className="flex w-full cursor-pointer items-center gap-2 rounded-full border border-neutral-100 bg-white px-4 py-2 text-left shadow-lg motion-safe:animate-slide-up"
       aria-label="새 응원톡으로 이동"
     >
       <Typography fontSize={12} color={tokens.color.neutral[500]} className="shrink-0">

@@ -1,13 +1,13 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
 @import 'tailwindcss';
-@import '@hcc/ui/utilities.css';
-@import '@hcc/ui/theme.css';
+@import '@hcc/ui/tailwind.css';
 
 @theme {
   --spacing-navbar-height: 4rem;
   --animate-shimmer: shimmer 1.5s ease-in-out infinite;
   --animate-bell-ring: bell-ring 0.7s ease-in-out;
+  --animate-slide-up: slide-up 0.15s ease-out;
 
   @keyframes arrow {
     0%,
@@ -28,6 +28,13 @@
     }
   }
 
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
   @keyframes bell-ring {
     0%,
     100% {
@@ -45,44 +52,6 @@
     80% {
       transform: rotate(4deg);
     }
-  }
-}
-
-@layer base {
-  html,
-  body {
-    height: 100%;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-    padding-bottom: env(safe-area-inset-bottom);
-    font-family:
-      'Pretendard Variable',
-      Pretendard,
-      -apple-system,
-      BlinkMacSystemFont,
-      system-ui,
-      Roboto,
-      'Helvetica Neue',
-      'Segoe UI',
-      'Apple SD Gothic Neo',
-      'Noto Sans KR',
-      'Malgun Gothic',
-      'Apple Color Emoji',
-      'Segoe UI Emoji',
-      'Segoe UI Symbol',
-      sans-serif;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    scrollbar-gutter: stable;
-    background-color: var(--color-neutral-50);
   }
 }
 

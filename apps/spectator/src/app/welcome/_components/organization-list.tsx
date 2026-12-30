@@ -1,10 +1,10 @@
 import { ErrorIcon } from '@hcc/icons';
+import { Skeleton } from '@hcc/ui';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 
 import { useSuspenseOrganizations } from '~/api';
 import { RadioCard } from '~/components/radio-card';
-import { Skeleton } from '~/components/skeleton';
 import { readOrgCookie } from '~/utils/org-session';
 
 import { OrganizationCard } from './organization-card';

@@ -78,7 +78,7 @@ export const CheerTalkList = ({
         </div>
       </div>
 
-      <div className="pb-safe z-20 mx-auto w-full max-w-(--app-max-width) border-t border-neutral-100 bg-white">
+      <div className="z-20 mx-auto w-full max-w-(--app-max-width) border-t border-neutral-100 bg-white">
         <div className="relative w-full">
           <div className="absolute right-4 bottom-full left-4 z-20 mb-2 flex flex-col gap-2">
             {notice.visible && <NoticeBanner onDismiss={notice.dismiss} />}

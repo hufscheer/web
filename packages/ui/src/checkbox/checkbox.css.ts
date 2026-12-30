@@ -1,11 +1,9 @@
 import type { RecipeVariants } from '@vanilla-extract/recipes';
 
-import { style } from '@vanilla-extract/css';
-import { recipe } from '@vanilla-extract/recipes';
-
+import { componentRecipe, componentStyle } from '../_styles/component-style';
 import { tokens } from '../_styles/globals.css';
 
-export const root = recipe({
+export const root = componentRecipe({
   base: {
     display: 'inline-grid',
     alignItems: 'center',
@@ -37,12 +35,12 @@ export const root = recipe({
   },
 });
 
-export const container = style({
+export const container = componentStyle({
   width: 24,
   height: 24,
 });
 
-export const indicator = recipe({
+export const indicator = componentRecipe({
   base: {
     gridArea: 'indicator',
 
@@ -90,7 +88,7 @@ export const indicator = recipe({
   },
 });
 
-export const label = style({
+export const label = componentStyle({
   gridArea: 'label',
 
   fontSize: 14,

@@ -3,7 +3,6 @@
   "version": "0.0.1",
   "private": true,
   "files": [
-    "css",
     "dist"
   ],
   "sideEffects": [
@@ -19,8 +18,7 @@
       "import": "./dist/primitives.mjs"
     },
     "./styles.css": "./dist/styles.css",
-    "./theme.css": "./css/theme.css",
-    "./utilities.css": "./css/utilities.css"
+    "./tailwind.css": "./dist/tailwind.css"
   },
   "scripts": {
     "build": "vite build",

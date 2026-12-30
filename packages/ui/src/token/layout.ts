@@ -9,3 +9,8 @@ export const app = {
   maxWidth: '400px',
   inlinePadding: '20px',
 } as const;
+
+export const breakpoint = {
+  md: '768px',
+  lg: '1024px',
+} as const;

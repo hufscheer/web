@@ -1,8 +1,9 @@
 'use client';
 
+import { Skeleton } from '@hcc/ui';
+
 import { useSuspenseGame } from '~/api';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
-import { Skeleton } from '~/components/skeleton';
 
 type Props = {
   gameId: number;
