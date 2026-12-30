@@ -1,3 +1,4 @@
+import '@hcc/ui/styles.css';
 import '~/app/(desktop)/globals.css';
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';

@@ -160,7 +160,7 @@ export const icon = style({
 export const positioner = style({
   outline: 'none',
   pointerEvents: 'auto',
-  zIndex: tokens.layer.overlay,
+  zIndex: tokens.zIndex.overlay,
 });
 
 export const popup = style({

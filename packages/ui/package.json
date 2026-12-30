@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "files": [
+    "css",
     "dist"
   ],
   "sideEffects": [
@@ -17,7 +18,9 @@
       "types": "./dist/primitives.d.ts",
       "import": "./dist/primitives.mjs"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./css/theme.css",
+    "./utilities.css": "./css/utilities.css"
   },
   "scripts": {
     "build": "vite build",

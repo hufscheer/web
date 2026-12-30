@@ -57,11 +57,9 @@ reviews:
     - path: 'packages/icons/**'
       instructions: |
         아이콘 소스와 래퍼 컴포넌트만 둡니다. 특정 앱에서만 쓰는 임시 아이콘 정의는 지적해 주세요.
-    - path: 'packages/style/**'
-      instructions: |
-        공용 CSS 변수, 유틸리티 스타일, 테마를 정의합니다. 하드코딩된 값보다 토큰을 쓰는지 확인해 주세요.
     - path: 'packages/ui/**'
       instructions: |
-        재사용 가능한 UI 기본 요소와 조합 컴포넌트를 둡니다.
+        재사용 가능한 UI 기본 요소와 조합 컴포넌트, 공용 디자인 토큰과 유틸리티 스타일을 둡니다.
+        하드코딩된 값보다 토큰을 쓰는지 확인해 주세요.
         앱 전용 문구나 도메인에 의존하는 props 가 들어오면 지적해 주세요.
         변경이 spectator 와 manager 양쪽에 미치는 영향을 확인해 주세요.

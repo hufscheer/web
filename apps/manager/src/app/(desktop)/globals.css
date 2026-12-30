@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@hcc/style/theme.css';
+@import '@hcc/ui/theme.css';
 
 @theme {
   --color-rec-score: #0a7f46;
@@ -64,7 +64,13 @@
   }
 
   body {
+    display: flex;
+    flex-direction: column;
     min-height: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
     background-color: var(--color-canvas);
     color: var(--color-neutral-800);
     font-family:
@@ -85,6 +91,7 @@
     letter-spacing: 0.01em;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
     -moz-osx-font-smoothing: grayscale;
   }
 

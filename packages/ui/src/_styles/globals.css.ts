@@ -1,60 +1,37 @@
-import { createGlobalThemeContract, createGlobalTheme, globalStyle } from '@vanilla-extract/css';
+import { createGlobalTheme, createGlobalThemeContract, globalLayer } from '@vanilla-extract/css';
 
+// Tailwind의 theme 레이어와 이름을 맞춰, 앱이 @layer base에서 토큰을 재정의할 수 있게 한다.
+const themeLayer = globalLayer('theme');
+
+// 토큰을 추가하면 Tailwind 클래스로 쓸 수 있도록 css/theme.css에도 연결한다.
 export const tokens = createGlobalThemeContract({
   colors: {
-    transparent: 'color-transparent',
-
     white: 'color-white',
-    'white-alpha-50': 'color-white-alpha-50',
-    'white-alpha-100': 'color-white-alpha-100',
-    'white-alpha-200': 'color-white-alpha-200',
-    'white-alpha-300': 'color-white-alpha-300',
-    'white-alpha-400': 'color-white-alpha-400',
-    'white-alpha-500': 'color-white-alpha-500',
-    'white-alpha-600': 'color-white-alpha-600',
-    'white-alpha-700': 'color-white-alpha-700',
-    'white-alpha-800': 'color-white-alpha-800',
-    'white-alpha-900': 'color-white-alpha-900',
-
+    'white-alpha-30': 'color-white-alpha-30',
     black: 'color-black',
-    'black-alpha-50': 'color-black-alpha-50',
-    'black-alpha-100': 'color-black-alpha-100',
-    'black-alpha-200': 'color-black-alpha-200',
-    'black-alpha-300': 'color-black-alpha-300',
-    'black-alpha-400': 'color-black-alpha-400',
-    'black-alpha-500': 'color-black-alpha-500',
-    'black-alpha-600': 'color-black-alpha-600',
-    'black-alpha-700': 'color-black-alpha-700',
-    'black-alpha-800': 'color-black-alpha-800',
-    'black-alpha-900': 'color-black-alpha-900',
+    toast: 'color-toast',
 
     primary: {
       50: 'color-primary-50',
       100: 'color-primary-100',
       200: 'color-primary-200',
-      300: 'color-primary-300',
-      400: 'color-primary-400',
       500: 'color-primary-500',
       600: 'color-primary-600',
       700: 'color-primary-700',
-      800: 'color-primary-800',
-      900: 'color-primary-900',
     },
 
     danger: {
       50: 'color-danger-50',
       100: 'color-danger-100',
       200: 'color-danger-200',
-      300: 'color-danger-300',
-      400: 'color-danger-400',
-      500: 'color-danger-500',
       600: 'color-danger-600',
       700: 'color-danger-700',
       800: 'color-danger-800',
-      900: 'color-danger-900',
     },
 
-    green600: 'color-green-600',
+    green: {
+      600: 'color-green-600',
+    },
 
     neutral: {
       50: 'color-neutral-50',
@@ -70,84 +47,62 @@ export const tokens = createGlobalThemeContract({
     },
 
     greyscale: {
-      900: 'color-greyscale-900',
-      800: 'color-greyscale-800',
-      700: 'color-greyscale-700',
-      600: 'color-greyscale-600',
-      500: 'color-greyscale-500',
-      400: 'color-greyscale-400',
-      300: 'color-greyscale-300',
-      200: 'color-greyscale-200',
-      100: 'color-greyscale-100',
-      50: 'color-greyscale-50',
       25: 'color-greyscale-25',
+      50: 'color-greyscale-50',
+      100: 'color-greyscale-100',
+      200: 'color-greyscale-200',
+      300: 'color-greyscale-300',
+      400: 'color-greyscale-400',
+      500: 'color-greyscale-500',
+      600: 'color-greyscale-600',
+      700: 'color-greyscale-700',
+      900: 'color-greyscale-900',
     },
-
-    toast: 'color-toast',
-    talk: 'color-talk',
   },
 
-  layer: {
-    base: 'layer-base',
-    overlay: 'layer-overlay',
+  zIndex: {
+    above: 'z-index-above',
+    header: 'z-index-header',
+    overlay: 'z-index-overlay',
+    modal: 'z-index-modal',
+  },
+
+  app: {
+    maxWidth: 'app-max-width',
+    inlinePadding: 'app-inline-padding',
   },
 });
 
 createGlobalTheme(':root', tokens, {
+  '@layer': themeLayer,
+
   colors: {
-    transparent: 'transparent',
-
     white: '#ffffff',
-    'white-alpha-50': 'rgba(255, 255, 255, 0.05)',
-    'white-alpha-100': 'rgba(255, 255, 255, 0.1)',
-    'white-alpha-200': 'rgba(255, 255, 255, 0.2)',
-    'white-alpha-300': 'rgba(255, 255, 255, 0.3)',
-    'white-alpha-400': 'rgba(255, 255, 255, 0.4)',
-    'white-alpha-500': 'rgba(255, 255, 255, 0.5)',
-    'white-alpha-600': 'rgba(255, 255, 255, 0.6)',
-    'white-alpha-700': 'rgba(255, 255, 255, 0.7)',
-    'white-alpha-800': 'rgba(255, 255, 255, 0.8)',
-    'white-alpha-900': 'rgba(255, 255, 255, 0.9)',
-
+    'white-alpha-30': 'rgba(255, 255, 255, 0.3)',
     black: '#000000',
-    'black-alpha-50': 'rgba(0, 0, 0, 0.05)',
-    'black-alpha-100': 'rgba(0, 0, 0, 0.1)',
-    'black-alpha-200': 'rgba(0, 0, 0, 0.2)',
-    'black-alpha-300': 'rgba(0, 0, 0, 0.3)',
-    'black-alpha-400': 'rgba(0, 0, 0, 0.4)',
-    'black-alpha-500': 'rgba(0, 0, 0, 0.5)',
-    'black-alpha-600': 'rgba(0, 0, 0, 0.6)',
-    'black-alpha-700': 'rgba(0, 0, 0, 0.7)',
-    'black-alpha-800': 'rgba(0, 0, 0, 0.8)',
-    'black-alpha-900': 'rgba(0, 0, 0, 0.9)',
+    toast: '#374553',
 
     primary: {
       50: '#f8fbff',
       100: '#f2f8ff',
       200: '#e0edff',
-      300: '#c7dbff',
-      400: '#a3c4ff',
       500: '#4d9fff',
       600: '#007aff',
       700: '#0056cc',
-      800: '#003d99',
-      900: '#002466',
     },
 
     danger: {
       50: '#fff8f7',
       100: '#fff0ef',
       200: '#ffe0de',
-      300: '#ffc7c4',
-      400: '#ffa3a0',
-      500: '#fe7a7a',
       600: '#fc5555',
       700: '#e63939',
       800: '#cc2626',
-      900: '#991a1a',
     },
 
-    green600: '#1ada3b',
+    green: {
+      600: '#1ada3b',
+    },
 
     neutral: {
       50: 'oklch(98.5% 0 0)',
@@ -162,58 +117,29 @@ createGlobalTheme(':root', tokens, {
       900: 'oklch(20.5% 0 0)',
     },
 
-    // 임시
     greyscale: {
-      900: '#141b21',
-      800: '#1e262e',
-      700: '#27313b',
-      600: '#323f4c',
-      500: '#374553',
-      400: '#5f6a75',
-      300: '#79828c',
-      200: '#a3a9b0',
-      100: '#c1c5ca',
-      50: '#ebecee',
       25: '#f5f5f7',
+      50: '#ebecee',
+      100: '#c1c5ca',
+      200: '#a3a9b0',
+      300: '#79828c',
+      400: '#5f6a75',
+      500: '#374553',
+      600: '#323f4c',
+      700: '#27313b',
+      900: '#141b21',
     },
-
-    toast: '#374553',
-    talk: '#F2F2F7',
   },
 
-  layer: {
-    base: '0',
+  zIndex: {
+    above: '1',
+    header: '10',
     overlay: '1000',
+    modal: '1001',
   },
-});
 
-globalStyle('body', {
-  display: 'flex',
-  flexDirection: 'column',
-  minHeight: '100%',
-  paddingBottom: 'env(safe-area-inset-bottom)',
-  fontFamily: [
-    "'Pretendard Variable'",
-    'Pretendard',
-    '-apple-system',
-    'BlinkMacSystemFont',
-    'system-ui',
-    'Roboto',
-    "'Helvetica Neue'",
-    "'Segoe UI'",
-    "'Apple SD Gothic Neo'",
-    "'Noto Sans KR'",
-    "'Malgun Gothic'",
-    "'Apple Color Emoji'",
-    "'Segoe UI Emoji'",
-    "'Segoe UI Symbol'",
-    'sans-serif',
-  ].join(', '),
-  textRendering: 'optimizeLegibility',
-  WebkitFontSmoothing: 'antialiased',
-  WebkitTextSizeAdjust: '100%',
-  overflowX: 'hidden',
-  overflowY: 'scroll',
-  scrollbarGutter: 'stable',
-  backgroundColor: tokens.colors.neutral[50],
+  app: {
+    maxWidth: '400px',
+    inlinePadding: '20px',
+  },
 });

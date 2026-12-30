@@ -44,9 +44,6 @@ importers:
       '@hcc/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@hcc/style':
-        specifier: workspace:*
-        version: link:../../packages/style
       '@hcc/toolkit':
         specifier: workspace:*
         version: link:../../packages/toolkit
@@ -150,9 +147,6 @@ importers:
       '@hcc/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@hcc/style':
-        specifier: workspace:*
-        version: link:../../packages/style
       '@hcc/toolkit':
         specifier: workspace:*
         version: link:../../packages/toolkit
@@ -285,8 +279,6 @@ importers:
       typescript:
         specifier: ^5.9.2
         version: 5.9.2
-
-  packages/style: {}
 
   packages/toolkit:
     dependencies:
