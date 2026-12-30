@@ -1,6 +1,6 @@
-import type { IconProps } from '../../types';
+import type { IconProps } from '~/types';
 
-import Icon from '../../icon';
+import Icon from '~/icon';
 
 /** 몸통이 채워진 종과 양옆의 울림 표시 */
 export const NotificationsFillIcon = (props: IconProps) => (

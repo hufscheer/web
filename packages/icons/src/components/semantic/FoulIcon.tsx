@@ -1,6 +1,6 @@
-import type { IconProps } from '../../types';
+import type { IconProps } from '~/types';
 
-import Icon from '../../icon';
+import Icon from '~/icon';
 
 export const FoulIcon = (props: IconProps) => {
   return (

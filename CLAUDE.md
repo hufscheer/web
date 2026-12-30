@@ -56,9 +56,8 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 ### Imports
 
 - 상대 경로는 같은 폴더(`./`)와 바로 상위 폴더(`../`)의 하위 모듈까지만 허용한다. 예: `./timeline`, `../_components/game-card`.
-- 2단계 이상 올라가는 경로(`../../`)는 금지한다. `apps/*`에서는 `~/`(= `src/`) 절대 경로를 사용한다. 동적 `import()`도 동일하다.
-- `apps/*`의 정적 import는 oxlint `no-restricted-imports`가 error로 검사한다. 동적 `import()`는 검사하지 못하므로 직접 확인한다.
-- `packages/*`는 절대 경로 alias가 없어 이 규칙에서 제외한다.
+- 2단계 이상 올라가는 경로(`../../`)는 금지한다. `~/`(= 해당 앱·패키지의 `src/`) 절대 경로를 사용한다. 동적 `import()`도 동일하다.
+- `apps/*`와 `packages/*`의 정적 import는 oxlint `no-restricted-imports`가 error로 검사한다. 동적 `import()`는 검사하지 못하므로 직접 확인한다.
 
 ### React 19 / Next.js 16
 

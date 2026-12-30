@@ -7,6 +7,17 @@ const preserveDirectives = require('rollup-plugin-preserve-directives');
 const dts = require('rollup-plugin-dts').default;
 const path = require('path');
 
+// tsconfig의 `~/*` paths와 같은 규칙. dts 빌드에도 필요하다. 없으면 `.d.ts`에 `~/`가 그대로 남는다.
+const srcAlias = {
+  name: 'src-alias',
+  resolveId(source, importer) {
+    if (!source.startsWith('~/')) return null;
+    return this.resolve(path.join(process.cwd(), 'src', source.slice(2)), importer, {
+      skipSelf: true,
+    });
+  },
+};
+
 function createRollupConfig(options = {}) {
   const { input = 'src/index.ts', outputDir = 'dist', plugins = [] } = options;
 
@@ -36,6 +47,7 @@ function createRollupConfig(options = {}) {
       ],
       plugins: [
         ...additionalPlugins,
+        srcAlias,
         resolve({ extensions }),
         isESM && commonjs(),
         babel({
@@ -62,7 +74,7 @@ function createRollupConfig(options = {}) {
           preserveModulesRoot: 'src',
         },
       ],
-      plugins: [dts()],
+      plugins: [srcAlias, dts()],
     };
   }
 

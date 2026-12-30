@@ -41,7 +41,7 @@
   },
   "overrides": [
     {
-      "files": ["apps/**"],
+      "files": ["apps/**", "packages/**"],
       "rules": {
         "eslint/no-restricted-imports": [
           "error",
