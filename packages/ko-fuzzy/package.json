@@ -20,6 +20,8 @@
   },
   "scripts": {
     "build": "rollup -c rollup.config.cjs",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "prebuild": "rm -rf dist",
     "test": "vitest",
     "test:run": "vitest run",
