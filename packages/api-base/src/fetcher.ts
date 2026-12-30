@@ -13,7 +13,10 @@ const defaultOption: Options = {
 
 const defaultHeaders = new Headers({ 'Content-Type': 'application/json' });
 
-export type FetcherConfig = Options;
+// ky의 headers는 undefined 값을 허용하지만 new Headers()는 이를 문자열 'undefined'로 바꾼다
+export interface FetcherConfig extends Omit<Options, 'headers'> {
+  headers?: HeadersInit;
+}
 
 const mergeHeaders = (headers?: HeadersInit) => {
   const mergedHeaders = new Headers(defaultHeaders);

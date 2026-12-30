@@ -18,7 +18,6 @@ import type {
   LeagueDetailPayload,
   LeagueCheerCountType,
   LeagueDetailType,
-  LeagueListItemType,
   LeagueStatisticsType,
   LeagueTeamsPayload,
   LeagueTeamsPlayersPayload,
@@ -53,10 +52,6 @@ const nullIfNotFound = async <T>(request: Promise<T>) => {
 };
 
 const leagueQueryKeys = createQueryKeys('leagues', {
-  list: {
-    queryKey: null,
-    queryFn: () => fetcher.get<LeagueListItemType[]>('leagues'),
-  },
   home: {
     queryKey: null,
     queryFn: () => fetcher.get<LeagueType[]>('leagues/manager'),
@@ -140,10 +135,6 @@ const leagueQueryKeys = createQueryKeys('leagues', {
 });
 
 const playerQueryKeys = createQueryKeys('players', {
-  list: {
-    queryKey: null,
-    queryFn: () => fetcher.get<PlayerListResponse>('players'),
-  },
   detail: (payload: PlayerDetailPayload) => ({
     queryKey: [payload],
     queryFn: () => fetcher.get<PlayerType>(`players/${payload.id}`),
@@ -158,10 +149,6 @@ const playerQueryKeys = createQueryKeys('players', {
 });
 
 const teamQueryKeys = createQueryKeys('teams', {
-  list: {
-    queryKey: null,
-    queryFn: () => fetcher.get<TeamType[]>('teams'),
-  },
   detail: (payload: { id: number }) => ({
     queryKey: [payload],
     queryFn: () => fetcher.get<TeamDetailType>(`teams/${payload.id}`),

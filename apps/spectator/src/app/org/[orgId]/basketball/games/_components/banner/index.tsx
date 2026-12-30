@@ -6,11 +6,10 @@ import { Collapsible } from '@base-ui/react';
 import { Suspense } from '@suspensive/react';
 
 import { useSuspenseGame } from '~/api';
+import { QuarterScore } from '~/app/org/[orgId]/_components/game/banner/quarter-score';
+import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
 import { Skeleton } from '~/components/skeleton';
 import { cn } from '~/utils/cn';
-
-import { QuarterScore } from './quarter-score';
-import { ScoreBoard } from './score-board';
 
 type Props = {
   gameId: number;

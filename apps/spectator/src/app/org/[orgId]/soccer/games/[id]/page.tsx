@@ -9,6 +9,8 @@ import type { GameType } from '~/api';
 import { fetchGame } from '~/api';
 import { GameLiveSync } from '~/app/org/[orgId]/_components/game-live-sync';
 import { GameTabsRoot } from '~/app/org/[orgId]/_components/game-tabs-root';
+import { CheerVS } from '~/app/org/[orgId]/_components/game/cheer-vs';
+import { VideoTab } from '~/app/org/[orgId]/_components/game/video-tab';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Header } from '~/components/layout';
 import { TabTrigger } from '~/components/ui';
@@ -16,10 +18,8 @@ import { routes } from '~/constants/routes';
 
 import { Banner, BannerSkeleton } from '../_components/banner';
 import { CheerTalk } from '../_components/cheer-talk';
-import { CheerVS } from '../_components/cheer-vs';
 import { LineupTab } from '../_components/lineup-tab';
 import { TimelineTab } from '../_components/timeline-tab';
-import { VideoTab } from '../_components/video-tab';
 
 type Props = {
   params: Promise<{ orgId: string; id: string }>;

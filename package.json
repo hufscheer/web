@@ -10,9 +10,12 @@
     "dev:manager": "turbo dev --filter manager",
     "dev:spectator": "turbo dev --filter spectator",
     "format": "turbo format",
-    "lint": "turbo lint",
+    "lint": "turbo lint -- --type-aware",
     "lint:fix": "turbo lint:fix",
-    "prepare": "husky"
+    "lint:repo": "node scripts/check-sport-duplicates.mjs",
+    "prepare": "husky",
+    "test:run": "turbo test:run",
+    "typecheck": "turbo typecheck"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
@@ -26,11 +29,14 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
-      "pnpm lint --",
-      "pnpm format --"
+      "oxlint",
+      "oxfmt"
     ],
     "*.{json,yml}": [
-      "pnpm format --"
+      "oxfmt"
+    ],
+    "apps/spectator/src/app/org/**/*.{ts,tsx}": [
+      "pnpm lint:repo"
     ]
   },
   "engines": {

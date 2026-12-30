@@ -24,6 +24,8 @@
     "eslint/dot-notation": "off",
     "typescript/ban-types": "off",
     "unicorn/no-array-for-each": "off",
+    "eslint/no-console": ["error", { "allow": ["warn", "error"] }],
+    "react/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
     "typescript/no-unused-vars": [
       "error",
@@ -54,6 +56,13 @@
             ]
           }
         ]
+      }
+    },
+    {
+      "files": ["**/*.stories.tsx"],
+      "rules": {
+        "eslint/no-console": "off",
+        "react/rules-of-hooks": "off"
       }
     }
   ],

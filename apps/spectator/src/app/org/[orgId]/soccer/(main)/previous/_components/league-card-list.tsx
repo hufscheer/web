@@ -7,11 +7,10 @@ import type { SportType } from '~/api/types';
 
 import { useSuspenseLeagues } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
+import * as LeagueCard from '~/app/org/[orgId]/_components/previous/league-card';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Skeleton } from '~/components/skeleton';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
-
-import * as LeagueCard from './league-card';
 
 interface Props {
   year: number;
