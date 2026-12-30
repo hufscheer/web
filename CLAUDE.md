@@ -88,7 +88,8 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 | --- | --- |
 | 빌드 | `pnpm build` (앱 하나만: `pnpm build:manager`, `pnpm build:spectator`) |
 | dev 서버 | `pnpm dev:manager`, `pnpm dev:spectator` |
-| 전체 린트 (타입 인지 규칙 포함) | `pnpm lint` |
+| 린트 (타입 인지 규칙 포함) | `pnpm lint` (앱 하나만: `pnpm turbo lint --filter=manager -- --type-aware`) |
+| 린트 자동 수정, 포맷 | `pnpm lint:fix`, `pnpm format` |
 | 레포 규칙 검사 | `pnpm lint:repo` |
 | 타입 검사 | `pnpm typecheck` |
 | 단위 테스트 | `pnpm test:run` |
@@ -101,11 +102,12 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 ### 규칙과 강제 수단
 
-CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm typecheck`, `pnpm test:run`을 실행한다.
+CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm typecheck`, `pnpm test:run`을 실행한다. 커밋 훅은 스테이징된 파일에 oxlint와 oxfmt만 돌리므로, 처리하지 않은 Promise 같은 타입 인지 규칙은 `pnpm lint`와 CI에서만 걸린다. CI는 포맷을 검사하지 않는다.
 
 | 규칙 | 강제 수단 |
 | --- | --- |
 | spectator 종목 트리(`apps/spectator/src/app/org/[orgId]/<sport>/`)에는 종목별 파일만 둔다. 모든 종목에서 똑같은 코드는 `apps/spectator/src/app/org/[orgId]/_components/`(또는 `_hooks/`)에 둔다. | `scripts/check-sport-duplicates.mjs` (`pnpm lint:repo`, lint-staged, CI) |
+| 화면에서 종목 이름을 비교하지 않는다(`sportType === 'SOCCER'`, `isBasketball`). 값 차이는 `satisfies Record<SportType, …>` 설정에, UI·동작 차이는 종목별 컴포넌트에 두고 설정에서 고른다. 서버 값으로 구분되면 `record.type`으로 분기한다. `[sport]`의 `page.tsx`는 파라미터 검증과 조립만 한다. 새 코드에 적용하며, 기존 위반은 [#664](https://github.com/hufscheer/web/issues/664)에서 고친다. | `Record`에서 빠진 종목은 `pnpm typecheck` (CI). 종목 이름 비교와 page 역할은 아직 잡는 도구가 없어 리뷰에서 확인(비교 검사는 #664에서 추가 예정). |
 | `src/api/types`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
 | spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 조직 화면용 `routes.*` 헬퍼는 타입으로 `orgId`를 요구한다. 리터럴 사용은 리뷰에서 확인. |
 | manager의 세션 만료(401) 처리는 `apps/manager/src/api/fetcher.ts` 한 곳에 둔다. 화면별 토큰 검사를 추가하지 않는다. | 강제 수단 없음. 리뷰에서 확인. |
