@@ -1,8 +1,8 @@
-export * from './cheer-talk';
-export * from './games';
+export type * from './cheer-talk';
+export type * from './games';
 export * from './leagues';
-export * from './members';
-export * from './players';
-export * from './teams';
+export type * from './members';
+export type * from './players';
+export type * from './teams';
 export * from './timelines';
-export * from './nl';
+export type * from './nl';
