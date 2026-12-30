@@ -57,3 +57,8 @@ export const LinkLogo = ({ orgId, sport }: LinkLogoProps) => {
     </Link>
   );
 };
+
+/** 상세 화면 공통 헤더: 뒤로가기 + 로고 */
+export const Detail = ({ orgId, sport }: LinkLogoProps) => {
+  return <Root left={<Arrow />} center={<LinkLogo orgId={orgId} sport={sport} />} />;
+};

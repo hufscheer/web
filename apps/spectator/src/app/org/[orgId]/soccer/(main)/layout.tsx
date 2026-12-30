@@ -4,7 +4,7 @@ import type { ComponentProps, PropsWithChildren } from 'react';
 
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
-import { Header } from '~/components/layout';
+import { Header, Screen } from '~/components/layout';
 import { Skeleton } from '~/components/skeleton';
 
 import { NavigationBar } from '../../_components/navigation-bar';
@@ -20,15 +20,14 @@ const MainLayout = async ({ params, children }: MainLayoutProps) => {
   const { orgId } = await params;
 
   return (
-    <div className="relative flex min-h-dvh flex-col">
+    <Screen bottomBar={<NavigationBar sport={SPORT_TYPE} />}>
       <Header.Root
         left={<LeftSlot sport={SPORT_TYPE} orgId={Number(orgId)} />}
         right={<OrgSwitcher />}
       />
       <SportTab sport={SPORT_TYPE} />
-      <div className="flex flex-1 flex-col pb-navbar-height">{children}</div>
-      <NavigationBar sport={SPORT_TYPE} />
-    </div>
+      <div className="flex flex-1 flex-col">{children}</div>
+    </Screen>
   );
 };
 

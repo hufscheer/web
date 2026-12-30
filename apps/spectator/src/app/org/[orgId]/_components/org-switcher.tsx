@@ -46,7 +46,7 @@ export const OrgSwitcher = () => {
         학교 변경
       </BottomSheet.Trigger>
 
-      <BottomSheet.Content>
+      <BottomSheet.Content className="pb-safe-bottom">
         <BottomSheet.Header className="!flex flex-row items-start justify-between !px-5">
           <BottomSheet.Title>응원할 학교를 선택해주세요</BottomSheet.Title>
 

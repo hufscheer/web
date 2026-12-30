@@ -6,6 +6,7 @@ import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
+import { Screen } from '~/components/layout';
 import { routes } from '~/constants/routes';
 import { startOrgSession } from '~/utils/org-session';
 import { DEFAULT_SPORT } from '~/utils/sport-route';
@@ -26,26 +27,28 @@ export default function Page() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col justify-between px-5 py-10">
-      <div className="flex-col">
-        <HCCBigLogo width="141" height="42" color="#007AFF" className="my-5" />
+    <Screen>
+      <div className="flex flex-1 flex-col justify-between px-5 py-10">
+        <div className="flex-col">
+          <HCCBigLogo width="141" height="42" color="#007AFF" className="my-5" />
 
-        <HeroBanner />
+          <HeroBanner />
 
-        <ErrorBoundary fallback={<OrganizationList.Error />}>
-          <Suspense clientOnly fallback={<OrganizationList.Skeleton />}>
-            <OrganizationList selectedId={selectedId} handleSelectedId={setSelectedId} />
-          </Suspense>
-        </ErrorBoundary>
+          <ErrorBoundary fallback={<OrganizationList.Error />}>
+            <Suspense clientOnly fallback={<OrganizationList.Skeleton />}>
+              <OrganizationList selectedId={selectedId} handleSelectedId={setSelectedId} />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
+
+        <Button
+          disabled={selectedId === null}
+          onClick={handleStart}
+          className="h-12 w-full rounded-xl bg-[var(--color-primary-600)] text-base font-semibold text-white disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-400"
+        >
+          시작하기
+        </Button>
       </div>
-
-      <Button
-        disabled={selectedId === null}
-        onClick={handleStart}
-        className="h-12 w-full rounded-xl bg-[var(--color-primary-600)] text-base font-semibold text-white disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-400"
-      >
-        시작하기
-      </Button>
-    </div>
+    </Screen>
   );
 }

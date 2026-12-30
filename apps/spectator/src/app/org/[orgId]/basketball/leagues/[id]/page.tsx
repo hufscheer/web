@@ -7,7 +7,7 @@ import { redirect } from 'next/navigation';
 import type { LeagueDetailType, LeagueTeamType } from '~/api';
 
 import { fetchLeague, fetchLeagueTeams } from '~/api';
-import { Header } from '~/components/layout';
+import { Header, Screen } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
 import { SPORT_TYPE } from '../../_constants';
@@ -49,23 +49,22 @@ const Page = async ({ searchParams, params }: Props) => {
 
   return (
     <HydrationBoundary state={dehydrate(qc)}>
-      <Header.Root
-        left={<Header.Arrow />}
-        center={<Header.LinkLogo sport={SPORT_TYPE} orgId={orgId} />}
-      />
-      {league && round && (
-        <RoundFilter league={league} round={round} thirdPlaceMatch={thirdPlaceMatch} />
-      )}
-      {teams && <TeamFilter teams={teams} selectedTeams={selectedTeams} />}
-      <Suspense clientOnly>
-        <GameList
-          leagueId={id}
-          round={round}
-          thirdPlaceMatch={thirdPlaceMatch}
-          selectedTeams={selectedTeams}
-          sportType={SPORT_TYPE}
-        />
-      </Suspense>
+      <Screen>
+        <Header.Detail sport={SPORT_TYPE} orgId={orgId} />
+        {league && round && (
+          <RoundFilter league={league} round={round} thirdPlaceMatch={thirdPlaceMatch} />
+        )}
+        {teams && <TeamFilter teams={teams} selectedTeams={selectedTeams} />}
+        <Suspense clientOnly>
+          <GameList
+            leagueId={id}
+            round={round}
+            thirdPlaceMatch={thirdPlaceMatch}
+            selectedTeams={selectedTeams}
+            sportType={SPORT_TYPE}
+          />
+        </Suspense>
+      </Screen>
     </HydrationBoundary>
   );
 };

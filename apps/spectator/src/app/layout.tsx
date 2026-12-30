@@ -1,6 +1,6 @@
 import '@hcc/ui/styles.css';
 import '~/styles/globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { PropsWithChildren } from 'react';
 
 import { Toaster } from '@hcc/ui';
@@ -37,6 +37,11 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+};
+
+export const viewport: Viewport = {
+  // iOS는 cover일 때만 env(safe-area-inset-*)에 실제 값을 준다.
+  viewportFit: 'cover',
 };
 
 const RootLayout = ({ children }: PropsWithChildren) => {
