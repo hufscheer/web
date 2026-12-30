@@ -9,13 +9,14 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "start": "next start",
+    "test": "vitest",
+    "test:run": "vitest run",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@bprogress/next": "^3.2.12",
     "@hcc/api-base": "workspace:*",
     "@hcc/icons": "workspace:*",
-    "@hcc/ko-fuzzy": "workspace:*",
     "@hcc/style": "workspace:*",
     "@hcc/toolkit": "workspace:*",
     "@hcc/ui": "workspace:*",
@@ -45,6 +46,7 @@
     "@types/react": "^19.1.15",
     "@types/react-dom": "^19.1.9",
     "tailwindcss": "^4.1.13",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
   }
 }

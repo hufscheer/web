@@ -20,7 +20,7 @@ export default defineConfig({
       entry: [resolve(__dirname, 'src/index.ts'), resolve(__dirname, 'src/primitives.ts')],
       formats: ['es'],
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: (id) => external.some((dep) => id === dep || id.startsWith(`${dep}/`)),
       output: {
         preserveModules: true,

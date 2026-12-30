@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { KoFuzzy, buildPattern } from '../src';
+import { KoFuzzy, buildPattern } from '.';
 
 interface Team {
   id: number;
