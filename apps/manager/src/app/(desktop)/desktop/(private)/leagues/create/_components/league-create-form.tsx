@@ -20,11 +20,11 @@ import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { roundLabel } from '~/app/(desktop)/_constants/sports';
 import { toTeam } from '~/app/(desktop)/_utils/convert';
+import { roundOptions } from '~/constants/leagues';
 import { getSportConfig } from '~/constants/sports';
 import { cn } from '~/utils/cn';
 import { parseHTTPError } from '~/utils/http-error';
 
-const ROUND_OPTIONS = [100, 16, 8, 4, 2];
 const SPORTS: SportType[] = ['SOCCER', 'BASKETBALL'];
 
 export const LeagueCreateForm = () => {
@@ -160,9 +160,9 @@ export const LeagueCreateForm = () => {
 
           <Field label="라운드">
             <SelectInput value={maxRound} onChange={(e) => setMaxRound(Number(e.target.value))}>
-              {ROUND_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {roundLabel(option)}
+              {roundOptions.map(({ round }) => (
+                <option key={round} value={round}>
+                  {roundLabel(round)}
                 </option>
               ))}
             </SelectInput>

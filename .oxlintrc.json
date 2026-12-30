@@ -24,6 +24,8 @@
     "eslint/dot-notation": "off",
     "typescript/ban-types": "off",
     "unicorn/no-array-for-each": "off",
+    "eslint/no-console": ["error", { "allow": ["warn", "error"] }],
+    "react/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
     "typescript/no-unused-vars": [
       "error",
@@ -39,6 +41,15 @@
     "jsx-a11y/button-has-type": "off",
     "jsx-a11y/click-events-have-key-events": "off"
   },
+  "overrides": [
+    {
+      "files": ["**/*.stories.tsx"],
+      "rules": {
+        "eslint/no-console": "off",
+        "react/rules-of-hooks": "off"
+      }
+    }
+  ],
   "settings": {
     "jsx-a11y": {
       "polymorphicPropName": null,

@@ -305,11 +305,9 @@ export const AddPlayerBottomSheet = ({
       },
       players: finalPlayers,
     };
-    console.log('[RegisterNL Payload]', JSON.stringify(payload, null, 2));
 
     registerNL(payload, {
       onSuccess: (data) => {
-        console.log('[RegisterNL Response]', data);
         setDisplayMessages((prev) => [
           ...prev,
           {
@@ -385,7 +383,6 @@ export const AddPlayerBottomSheet = ({
         { history: [], message: inputValue },
         {
           onSuccess: (data) => {
-            console.log('[ParseNL Success]', data);
             const preview = data.preview;
 
             if (!preview) {

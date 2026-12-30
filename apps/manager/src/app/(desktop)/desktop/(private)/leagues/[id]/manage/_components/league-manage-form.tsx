@@ -17,15 +17,8 @@ import {
 } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { routes } from '~/app/(desktop)/_constants/routes';
+import { roundOptions } from '~/constants/leagues';
 import { parseHTTPError } from '~/utils/http-error';
-
-const ROUND_OPTIONS = [
-  { value: 100, label: '예선' },
-  { value: 16, label: '16강' },
-  { value: 8, label: '8강' },
-  { value: 4, label: '준결승' },
-  { value: 2, label: '결승' },
-];
 
 /** 서버가 LocalDateTime 을 주므로 앞 10자리가 곧 날짜다. 타임존 변환을 끼우면 하루씩 밀린다 */
 const toDateInput = (value: string) => value.slice(0, 10);
@@ -139,8 +132,8 @@ export const LeagueManageForm = ({
 
           <Field label="라운드">
             <SelectInput value={maxRound} onChange={(e) => setMaxRound(Number(e.target.value))}>
-              {ROUND_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
+              {roundOptions.map((option) => (
+                <option key={option.round} value={option.round}>
                   {option.label}
                 </option>
               ))}

@@ -2,7 +2,8 @@ import type { NextRequest } from 'next/server';
 
 import { NextResponse } from 'next/server';
 
-const COOKIE_NAME = 'HCC_SES';
+import { SESSION_COOKIE_NAME } from '~/constants/auth';
+
 const LOGIN_PATH = '/auth/login';
 
 const DESKTOP_PREFIX = '/desktop';
@@ -39,7 +40,7 @@ function desktopProxy(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = DESKTOP_LOGIN_PATH;
     const response = NextResponse.redirect(url);
-    if (accessToken) response.cookies.delete(COOKIE_NAME);
+    if (accessToken) response.cookies.delete(SESSION_COOKIE_NAME);
     return response;
   }
 
@@ -47,7 +48,7 @@ function desktopProxy(req: NextRequest) {
 }
 
 function getTokenFromCookies(request: NextRequest) {
-  return request.cookies.get(COOKIE_NAME)?.value;
+  return request.cookies.get(SESSION_COOKIE_NAME)?.value;
 }
 
 /** 서명은 서버가 본다. 여기서는 만료가 확실한 토큰만 걸러 왕복 한 번을 아낀다 */

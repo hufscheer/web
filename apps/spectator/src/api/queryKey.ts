@@ -10,13 +10,11 @@ import type {
   GameCheerType,
   GameDetailPayload,
   GameLineupPayload,
-  GameLineupPlayingType,
   GameLineupType,
   GameListPayload,
   GameListResponse,
   GamesListPageResponse,
   GameQuarterScoresType,
-  GameSearchPayload,
   GameType,
   GameVideoPayload,
   GameVideoType,
@@ -43,7 +41,6 @@ import type {
   TeamListPayload,
   TeamPlayerType,
   TeamSummaryType,
-  TeamType,
   TeamUnitAvailabilityType,
   TeamUnitsPayload,
 } from './types';
@@ -59,13 +56,6 @@ const gameQueryKeys = createQueryKeys('games', {
     queryKey: [payload],
     queryFn: () => fetcher.get<GameType>(`games/${payload.gameId}`),
   }),
-  search: (payload: GameSearchPayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      fetcher.get<GameType[]>('games/search', {
-        searchParams: payload,
-      }),
-  }),
   cheer: (payload: GameCheerPayload) => ({
     queryKey: [payload],
     queryFn: () => fetcher.get<GameCheerType[]>(`games/${payload.gameId}/cheer`),
@@ -73,10 +63,6 @@ const gameQueryKeys = createQueryKeys('games', {
   lineup: (payload: GameLineupPayload) => ({
     queryKey: [payload],
     queryFn: () => fetcher.get<GameLineupType[]>(`games/${payload.gameId}/lineup`),
-  }),
-  lineupPlaying: (payload: GameLineupPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<GameLineupPlayingType[]>(`games/${payload.gameId}/lineup/playing`),
   }),
   video: (payload: GameVideoPayload) => ({
     queryKey: [payload],
@@ -102,22 +88,6 @@ const gameQueryKeys = createQueryKeys('games', {
 });
 
 const teamQueryKeys = createQueryKeys('teams', {
-  list: (payload: TeamListPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const params = new URLSearchParams();
-
-      if (payload.units) {
-        const units = Array.isArray(payload.units) ? payload.units : [payload.units];
-        units.forEach((u) => params.append('units', u));
-      }
-
-      if (payload.sportType) params.append('sportType', payload.sportType);
-      if (payload.organizationId) params.append('organizationId', String(payload.organizationId));
-
-      return fetcher.get<TeamType[]>('teams', { searchParams: params });
-    },
-  }),
   detail: (payload: TeamDetailPayload) => ({
     queryKey: [payload],
     queryFn: () => fetcher.get<TeamDetailType>(`teams/${payload.id}`),

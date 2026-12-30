@@ -1,4 +1,4 @@
-import { useQuery, useSuspenseInfiniteQuery, useSuspenseQuery } from '@hcc/api-base';
+import { useQuery, useSuspenseInfiniteQuery } from '@hcc/api-base';
 
 import type { CheerTalkListResponse, GameCheerTalkPayload } from '~/api';
 
@@ -7,9 +7,6 @@ import { queryKeys } from '~/api/queryKey';
 
 export const useGamesCheerTalkReport = (payload: GameCheerTalkPayload) =>
   useQuery(queryKeys.games.cheerTalksReported(payload));
-
-export const useSuspenseGamesCheerTalkReport = (payload: GameCheerTalkPayload) =>
-  useSuspenseQuery(queryKeys.games.cheerTalksReported(payload));
 
 export const useSuspenseInfiniteGamesCheerTalkReport = (payload: GameCheerTalkPayload) =>
   useSuspenseInfiniteQuery({

@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 
-const COOKIE_NAME = 'HCC_SES';
+import { SESSION_COOKIE_NAME } from '~/constants/auth';
 
 export async function POST() {
   const response = NextResponse.json({ success: true });
 
-  response.cookies.set(COOKIE_NAME, '', {
+  response.cookies.set(SESSION_COOKIE_NAME, '', {
     path: '/',
     maxAge: 0,
     httpOnly: true,
