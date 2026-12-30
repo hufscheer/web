@@ -305,13 +305,9 @@ export const AddPlayerBottomSheet = ({
       },
       players: finalPlayers,
     };
-    // oxlint-disable-next-line no-console -- #658
-    console.log('[RegisterNL Payload]', JSON.stringify(payload, null, 2));
 
     registerNL(payload, {
       onSuccess: (data) => {
-        // oxlint-disable-next-line no-console -- #658
-        console.log('[RegisterNL Response]', data);
         setDisplayMessages((prev) => [
           ...prev,
           {
@@ -387,8 +383,6 @@ export const AddPlayerBottomSheet = ({
         { history: [], message: inputValue },
         {
           onSuccess: (data) => {
-            // oxlint-disable-next-line no-console -- #658
-            console.log('[ParseNL Success]', data);
             const preview = data.preview;
 
             if (!preview) {
