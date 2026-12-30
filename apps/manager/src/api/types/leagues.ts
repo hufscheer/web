@@ -40,15 +40,6 @@ export type LeagueDetailType = {
   inProgressRound?: number;
 };
 
-export type LeagueListItemType = {
-  leagueId: number;
-  name: string;
-  maxRound: number;
-  inProgressRound: number;
-  leagueProgress: LeagueStateType;
-  sportType: SportType;
-};
-
 export type LeagueStatisticsTeamType = {
   teamId: number;
   leagueTeamId: number;

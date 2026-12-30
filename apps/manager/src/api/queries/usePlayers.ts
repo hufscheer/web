@@ -1,13 +1,9 @@
-import { useSuspenseInfiniteQuery, useQuery, useSuspenseQuery } from '@hcc/api-base';
+import { useSuspenseInfiniteQuery } from '@hcc/api-base';
 
 import type { PlayerListPayload, PlayerListResponse } from '~/api';
 
 import { fetcher } from '~/api/fetcher';
 import { queryKeys } from '~/api/queryKey';
-
-export const usePlayers = () => useQuery(queryKeys.players.list);
-
-export const useSuspensePlayers = () => useSuspenseQuery(queryKeys.players.list);
 
 export const useSuspenseInfinitePlayers = (payload: PlayerListPayload) =>
   useSuspenseInfiniteQuery({
