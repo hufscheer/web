@@ -1,11 +1,11 @@
 import { useFormContext } from 'react-hook-form';
 
 import type { GameFormType } from '~/api';
+import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
 
-import type { TeamNum } from '../../constants';
+import { isBasicValid } from '~/app/(mobile)/(private)/leagues/[id]/create-game/validation';
+
 import type { PlayerSelectionState } from './use-lineup-selection';
-
-import { isBasicValid } from '../../validation';
 
 export type TeamLineupView = {
   starters: PlayerSelectionState[];

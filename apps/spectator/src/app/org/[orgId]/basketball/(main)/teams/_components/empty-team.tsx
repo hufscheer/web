@@ -4,10 +4,9 @@ import { SmsIcon } from '@hcc/icons';
 import { Button } from '@hcc/ui';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { EmptyState } from '~/components/ui';
 import { replaceSportInPathname } from '~/utils/sport-route';
-
-import { SPORT_TYPE } from '../../../_constants';
 
 export const EmptyTeam = () => {
   const pathname = usePathname();

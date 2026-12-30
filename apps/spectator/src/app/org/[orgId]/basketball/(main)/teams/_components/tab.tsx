@@ -7,9 +7,9 @@ import type { SportType } from '~/api/types';
 import type { TeamUnitType } from '~/api/types/teams';
 
 import { useSuspenseTeamsSummary } from '~/api';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
-import { SPORT_TYPE } from '../../../_constants';
 import { EmptyTeam } from './empty-team';
 import { MatchHistory } from './match-history';
 import { ScoreList } from './score-list';

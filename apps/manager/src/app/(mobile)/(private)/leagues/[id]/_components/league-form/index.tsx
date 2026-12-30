@@ -4,12 +4,13 @@ import { type ComponentProps, useState } from 'react';
 
 import type { LeagueFormType } from '~/api';
 
+import LeagueInfo, {
+  type LeagueInfoForm,
+} from '~/app/(mobile)/(private)/leagues/create/LeagueInfo';
+import LeagueRegister from '~/app/(mobile)/(private)/leagues/create/LeagueRegister';
 import { SwitchCase } from '~/components/feature';
 import { StepProgress } from '~/components/ui';
 import { toLeagueEndAt, toLeagueStartAt } from '~/utils/league-date';
-
-import LeagueInfo, { type LeagueInfoForm } from '../../../create/LeagueInfo';
-import LeagueRegister from '../../../create/LeagueRegister';
 
 type RegisteredTeam = {
   affiliationName: string;

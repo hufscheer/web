@@ -5,10 +5,10 @@ import { Fragment, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { useSuspenseGame, useSuspenseGameTimeline } from '~/api';
+import { getProgressSemantics } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
+import { TextRecord } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/text-record';
+import { useTimelineDeleteMode } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
 
-import { getProgressSemantics } from '../../../_components/timeline/_utils';
-import { TextRecord } from '../../../_components/timeline/text-record';
-import { useTimelineDeleteMode } from '../../../_components/timeline/timeline-delete-context';
 import { BasketballEventRecord } from './basketball-event-record';
 
 type Props = {

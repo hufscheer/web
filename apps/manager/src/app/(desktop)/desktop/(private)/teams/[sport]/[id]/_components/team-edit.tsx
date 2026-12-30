@@ -7,9 +7,9 @@ import type { SportType } from '~/app/(desktop)/_types';
 import { queryKeys } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { routes } from '~/app/(desktop)/_constants/routes';
+import { TeamForm } from '~/app/(desktop)/desktop/(private)/teams/_components/team-form';
 import { getSportConfig } from '~/constants/sports';
 
-import { TeamForm } from '../../../_components/team-form';
 import { TeamDeleteButton } from './team-delete-button';
 
 export const TeamEdit = ({ teamId, sportType }: { teamId: number; sportType: SportType }) => {

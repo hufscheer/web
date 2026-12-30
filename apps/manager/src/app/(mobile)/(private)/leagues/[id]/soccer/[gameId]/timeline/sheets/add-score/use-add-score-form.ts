@@ -10,11 +10,10 @@ import { useCreateTimelineScore } from '~/api/mutations/useCreateTimelineScore';
 import { useSuspenseGameLineupPlaying } from '~/api/queries/useGameLineupPlaying';
 import { useSuspenseLeague } from '~/api/queries/useLeague';
 import { QUARTER_TYPE } from '~/api/types';
-
 import {
   type SelectOption,
   usePlayerSelection,
-} from '../../../../../_components/timeline/use-player-selection';
+} from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-player-selection';
 
 const QUARTER_LABELS = {
   FIRST_HALF: '전반',

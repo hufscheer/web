@@ -6,10 +6,9 @@ import { useRouter } from 'next/navigation';
 import type { TeamFormType } from '~/api/mutations/useCreateTeams';
 
 import { useSuspenseTeam, useUpdateTeams } from '~/api';
+import { TeamForm } from '~/app/(mobile)/(private)/teams/_components/team-form';
 import { useImageUpload } from '~/hooks';
 import { parseHTTPError } from '~/utils/http-error';
-
-import { TeamForm } from '../../_components/team-form';
 
 type Props = {
   id: number;

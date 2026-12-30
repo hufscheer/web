@@ -7,10 +7,10 @@ import { redirect } from 'next/navigation';
 import type { LeagueDetailType, LeagueTeamType } from '~/api';
 
 import { fetchLeague, fetchLeagueTeams } from '~/api';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
-import { SPORT_TYPE } from '../../_constants';
 import { GameList } from '../_components/game-list';
 import { RoundFilter } from '../_components/round-filter';
 import { TeamFilter } from '../_components/team-filter';

@@ -4,10 +4,10 @@ import { colors, Typography } from '@hcc/ui';
 import { Fragment } from 'react';
 
 import { useSuspenseGame, useSuspenseGameTimeline } from '~/api';
+import { getProgressSemantics } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
+import { TextRecord } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/text-record';
+import { useTimelineDeleteMode } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
 
-import { getProgressSemantics } from '../../../_components/timeline/_utils';
-import { TextRecord } from '../../../_components/timeline/text-record';
-import { useTimelineDeleteMode } from '../../../_components/timeline/timeline-delete-context';
 import { EventRecord } from './event-record';
 
 type Props = {

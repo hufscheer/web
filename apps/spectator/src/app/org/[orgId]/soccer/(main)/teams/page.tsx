@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
-import { ErrorMessage } from '../../../_components/error-message';
+import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
+
 import { TeamTab } from './_components/tab';
 
 export const metadata: Metadata = { title: '팀' };

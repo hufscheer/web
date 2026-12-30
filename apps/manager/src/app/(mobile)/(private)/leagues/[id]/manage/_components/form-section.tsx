@@ -11,8 +11,7 @@ import {
   useUpdateLeagueTeams,
   useDeleteLeagueTeams,
 } from '~/api';
-
-import { LeagueForm } from '../../_components/league-form';
+import { LeagueForm } from '~/app/(mobile)/(private)/leagues/[id]/_components/league-form';
 
 export const LeagueEditContainer = ({ leagueId }: { leagueId: number }) => {
   const router = useRouter();

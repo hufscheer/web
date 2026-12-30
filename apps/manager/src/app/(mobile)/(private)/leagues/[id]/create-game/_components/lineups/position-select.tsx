@@ -6,7 +6,7 @@ import { twMerge } from 'tailwind-merge';
 
 import type { SportType } from '~/api';
 
-import { getPositionGroups } from '../../../_components/lineup-ui/positions';
+import { getPositionGroups } from '~/app/(mobile)/(private)/leagues/[id]/_components/lineup-ui/positions';
 
 type Props = {
   sportType: SportType;

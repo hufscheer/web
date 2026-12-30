@@ -7,8 +7,8 @@ import { redirect } from 'next/navigation';
 import { fetchLeagueRecentGames } from '~/api';
 import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
 import { InstallGuidePopup } from '~/app/org/[orgId]/_components/install-guide-popup';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 
-import { SPORT_TYPE } from '../../_constants';
 import { RecentTabSkeleton } from './_components/recent-tab-skeleton';
 import { RecentTab } from './_components/tab';
 

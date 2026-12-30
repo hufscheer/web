@@ -2,7 +2,10 @@ import { useFormContext } from 'react-hook-form';
 
 import type { GameFormType } from '~/api';
 
-import { isBasicValid, isTeamLineupComplete } from '../../validation';
+import {
+  isBasicValid,
+  isTeamLineupComplete,
+} from '~/app/(mobile)/(private)/leagues/[id]/create-game/validation';
 
 export const useBasicInfoDerived = () => {
   const { watch } = useFormContext<GameFormType>();

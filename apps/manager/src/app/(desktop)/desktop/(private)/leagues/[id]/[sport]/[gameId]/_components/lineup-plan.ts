@@ -1,4 +1,4 @@
-import type { LineupEntry } from '../../../create-game/_components/lineup-panel';
+import type { LineupEntry } from '~/app/(desktop)/desktop/(private)/leagues/[id]/create-game/_components/lineup-panel';
 
 /** 한 팀에서 서버에 보내야 할 일. 순서대로 실행하면 된다 */
 export type TeamPlan = {

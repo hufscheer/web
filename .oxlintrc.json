@@ -39,6 +39,24 @@
     "jsx-a11y/button-has-type": "off",
     "jsx-a11y/click-events-have-key-events": "off"
   },
+  "overrides": [
+    {
+      "files": ["apps/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^\\.\\./\\.\\.(/|$)",
+                "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "settings": {
     "jsx-a11y": {
       "polymorphicPropName": null,

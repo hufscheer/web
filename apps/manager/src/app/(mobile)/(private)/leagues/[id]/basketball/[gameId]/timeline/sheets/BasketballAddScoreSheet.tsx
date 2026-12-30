@@ -10,10 +10,9 @@ import { useCreateTimelineScore } from '~/api/mutations/useCreateTimelineScore';
 import { useSuspenseGameLineupPlaying } from '~/api/queries/useGameLineupPlaying';
 import { useSuspenseLeague } from '~/api/queries/useLeague';
 import { QUARTER_TYPE } from '~/api/types';
+import { usePlayerSelection } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-player-selection';
 import { ScoreSelector, TeamSegmentedControl } from '~/components/ui';
 import { InputSelect } from '~/components/ui/input-select';
-
-import { usePlayerSelection } from '../../../../_components/timeline/use-player-selection';
 
 type SelectOption = {
   label: string;

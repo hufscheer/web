@@ -1,5 +1,7 @@
 import { useFormContext } from 'react-hook-form';
 
+import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
+
 import {
   type GameFormType,
   useSuspenseLeague,
@@ -7,8 +9,6 @@ import {
   useSuspenseLeagueTeamsPlayers,
 } from '~/api';
 import { getStarterLimit } from '~/constants/leagues';
-
-import type { TeamNum } from '../../constants';
 
 export type TeamInfo = { teamName: string; leagueTeamId: number } | undefined;
 export type TeamPlayer = ReturnType<typeof useSuspenseLeagueTeamsPlayers>['data'][number];
