@@ -47,6 +47,7 @@ export const routes = {
   team: (sport: SportType, teamId: number) => `${BASE}/teams/${sportPath(sport)}/${teamId}`,
   players: `${BASE}/players`,
   playerCreate: `${BASE}/players/create`,
+  playersMissingStudentNumber: `${BASE}/players/missing-student-number`,
   player: (playerId: number) => `${BASE}/players/${playerId}`,
   cheertalks: `${BASE}/cheertalks`,
   leagueCheertalks: (leagueId: number) => `${BASE}/leagues/${leagueId}/cheertalks`,
