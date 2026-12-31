@@ -1,4 +1,4 @@
-import { CaretRightIcon } from '@hcc/icons';
+import { ChevronForwardIcon } from '@hcc/icons';
 
 interface LeagueStatusBadgeProps {
   isLeagueOngoing: boolean;
@@ -15,7 +15,7 @@ export const LeagueStatusBadge = ({ isLeagueOngoing }: LeagueStatusBadgeProps) =
         </span>
       )}
       {isLeagueOngoing ? '대회 진행 중' : '대회 진행 예정'}
-      <CaretRightIcon />
+      <ChevronForwardIcon />
     </div>
   );
 };
