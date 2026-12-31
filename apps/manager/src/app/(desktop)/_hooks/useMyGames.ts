@@ -1,9 +1,10 @@
+import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import type { GamesListPageResponse } from '~/api';
 import type { Game, ManagerLeague } from '~/app/(desktop)/_types';
 
-import { useAllGames } from '~/api';
+import { gameQueries } from '~/api';
 import { toGames } from '~/app/(desktop)/_utils/convert';
 
 import { useMyLeagues } from './useMyLeagues';
@@ -21,6 +22,6 @@ export const toMyGames = (
 
 export const useMyLiveGames = () => {
   const leagues = useMyLeagues();
-  const { data } = useAllGames({ state: 'PLAYING', size: 100 });
+  const { data } = useQuery(gameQueries.listAll({ state: 'PLAYING', size: 100 }));
   return useMemo(() => toMyGames(data, leagues), [data, leagues]);
 };

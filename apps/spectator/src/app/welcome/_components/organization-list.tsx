@@ -1,9 +1,10 @@
 import { ErrorIcon } from '@hcc/icons';
 import { Skeleton } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 
-import { useSuspenseOrganizations } from '~/api';
+import { organizationQueries } from '~/api';
 import { RadioCard } from '~/components/radio-card';
 import { readOrgCookie } from '~/utils/org-session';
 
@@ -17,7 +18,7 @@ interface OrganizationListProps {
 }
 
 export const OrganizationList = ({ selectedId, handleSelectedId }: OrganizationListProps) => {
-  const { data: organizations } = useSuspenseOrganizations();
+  const { data: organizations } = useSuspenseQuery(organizationQueries.list);
   const knownIds = useMemo(() => new Set(organizations.map((o) => o.id)), [organizations]);
 
   const searchParams = useSearchParams();

@@ -1,5 +1,5 @@
 import { getQueryClient } from '@hcc/api-base';
-import { queryOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { GameListResponse } from '../games/types';
 import type {
@@ -76,30 +76,8 @@ export const leagueQueries = {
 export const fetchLeague = (payload: LeagueDetailPayload) =>
   getQueryClient().query(leagueQueries.detail(payload));
 
-type Options = { refetchInterval: number | false };
-
-export const useLeagueCheerCount = (
-  payload: LeagueCheerCountPayload,
-  { refetchInterval }: Options,
-) => useQuery({ ...leagueQueries.cheerCount(payload), refetchInterval });
-
-export const useSuspenseLeagueRecentGames = (payload?: LeagueRecentGamesPayload) =>
-  useSuspenseQuery(leagueQueries.recentGames(payload));
-
 export const fetchLeagueRecentGames = (payload?: LeagueRecentGamesPayload) =>
   getQueryClient().query(leagueQueries.recentGames(payload));
 
-export const useSuspenseLeagueRecentSummary = (payload?: LeagueRecentSummaryPayload) =>
-  useSuspenseQuery(leagueQueries.recentSummary(payload));
-
-export const useSuspenseLeagueStatistics = (payload: LeagueStatisticsPayload) =>
-  useSuspenseQuery(leagueQueries.statistics(payload));
-
 export const fetchLeagueTeams = (payload: LeagueTeamsPayload) =>
   getQueryClient().query(leagueQueries.teams(payload));
-
-export const useSuspenseLeagueTopScorers = (payload: LeagueTopScorersPayload) =>
-  useSuspenseQuery(leagueQueries.topScorers(payload));
-
-export const useSuspenseLeagues = (payload: LeagueListPayload) =>
-  useSuspenseQuery(leagueQueries.list(payload));

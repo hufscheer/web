@@ -1,12 +1,13 @@
 'use client';
 
 import { DeleteOutlineIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { useDeleteTeams } from '~/api';
+import { teamMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
@@ -26,7 +27,7 @@ export const TeamDeleteButton = ({
   const { toasts, pushError } = useToasts();
   const [open, setOpen] = useState(false);
   // 성공 뒤에도 화면을 떠날 때까지 눌리지 않게 둔다
-  const { mutate: deleteTeam, isPending, isSuccess } = useDeleteTeams();
+  const { mutate: deleteTeam, isPending, isSuccess } = useMutation(teamMutations.delete());
 
   const confirm = () =>
     deleteTeam(

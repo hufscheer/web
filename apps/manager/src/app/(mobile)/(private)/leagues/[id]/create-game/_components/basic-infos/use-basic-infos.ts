@@ -1,10 +1,11 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { useSuspenseLeague, useSuspenseLeagueTeams } from '~/api';
+import { leagueQueries } from '~/api';
 import { getRoundOptions } from '~/constants/leagues';
 
 export const useBasicInfoData = (leagueId: number) => {
-  const { data: league } = useSuspenseLeague({ leagueId });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
   /**
    * 팀 목록에는 round 를 넘기지 않는다.
    *
@@ -15,7 +16,7 @@ export const useBasicInfoData = (leagueId: number) => {
    * 라운드 필터는 "누가 진출했나"를 보는 조회용이지 대진을 짜는 용도가 아니다.
    * 아래 라인업 단계도 이미 필터 없이 부르고 있어서, 여기서 빼면 두 단계가 같은 목록을 쓴다.
    */
-  const { data: teams } = useSuspenseLeagueTeams({ leagueId });
+  const { data: teams } = useSuspenseQuery(leagueQueries.teams({ leagueId }));
   const isThirdPlaceMatchEnabled = league.thirdPlaceMatchEnabled === true;
 
   const roundOptions = useMemo(

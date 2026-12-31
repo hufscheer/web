@@ -1,12 +1,13 @@
 'use client';
 
 import { AddIcon, SettingsIcon } from '@hcc/icons';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
 import type { SportType, Team } from '~/app/(desktop)/_types';
 
-import { useSuspenseManagerAllTeams, useTeamPlayers } from '~/api';
+import { teamQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Button } from '~/app/(desktop)/_components/ui/button';
@@ -21,7 +22,7 @@ const SPORT_TABS: { value: SportType; label: string }[] = [
 ];
 
 export default function TeamsClient({ initialSport = 'SOCCER' }: { initialSport?: SportType }) {
-  const { data } = useSuspenseManagerAllTeams();
+  const { data } = useSuspenseQuery(teamQueries.manager);
   const teams = useMemo(() => data.map(toTeam), [data]);
   const [sport, setSport] = useState<SportType>(initialSport);
   const [keyword, setKeyword] = useState('');
@@ -39,7 +40,10 @@ export default function TeamsClient({ initialSport = 'SOCCER' }: { initialSport?
   );
 
   // 팀마다 키가 달라서, 팀을 바꾼 직후 이전 팀 선수가 남지 않는다
-  const { data: roster } = useTeamPlayers(selectedTeam?.teamId ?? null);
+  const { data: roster } = useQuery({
+    ...teamQueries.teamplayers({ id: selectedTeam?.teamId ?? 0 }),
+    enabled: selectedTeam !== null,
+  });
   const teamPlayers = selectedTeam ? toTeamPlayerRows(roster) : [];
 
   const handleSportChange = (nextSport: SportType) => {

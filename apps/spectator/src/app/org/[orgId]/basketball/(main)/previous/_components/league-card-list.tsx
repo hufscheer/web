@@ -2,10 +2,11 @@
 
 import { tokens, Typography, Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
 import type { SportType } from '~/api';
 
-import { useSuspenseLeagues } from '~/api';
+import { leagueQueries } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import * as LeagueCard from '~/app/org/[orgId]/_components/previous/league-card';
 import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
@@ -19,12 +20,14 @@ export const LeagueCardList = ({ year }: Props) => {
   const sport: SportType = SPORT_TYPE;
   const { organizationId } = useOrganizationId();
 
-  const { data } = useSuspenseLeagues({
-    year,
-    size: 50,
-    sportType: sport,
-    organizationId,
-  });
+  const { data } = useSuspenseQuery(
+    leagueQueries.list({
+      year,
+      size: 50,
+      sportType: sport,
+      organizationId,
+    }),
+  );
 
   if (data.length === 0) return <EmptyLeague sport={sport} />;
 

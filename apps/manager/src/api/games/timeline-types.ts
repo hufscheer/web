@@ -28,7 +28,7 @@ export const QUARTER_TYPE = {
 export type QuarterType = (typeof QUARTER_TYPE)[keyof typeof QUARTER_TYPE];
 
 export type ScoreType = {
-  gameId?: number;
+  gameId: number;
   recordedQuarter: QuarterType;
   recordedAt: number;
   gameTeamId: number;
@@ -40,7 +40,7 @@ export type ScoreType = {
 };
 
 export type ReplacementType = {
-  gameId?: number;
+  gameId: number;
   sportType: SportType;
   recordedQuarter: QuarterType;
   recordedAt: number;
@@ -51,7 +51,7 @@ export type ReplacementType = {
 };
 
 export type ProgressStateType = {
-  gameId?: number;
+  gameId: number;
   sportType: SportType;
   recordedQuarter: QuarterType;
   recordedAt: number | null;
@@ -78,7 +78,7 @@ export type PkType = {
   isSuccess: boolean;
 };
 export type FoulType = {
-  gameId?: number;
+  gameId: number;
   recordedQuarter: QuarterType;
   recordedAt: number;
   gameTeamId: number;
@@ -93,7 +93,7 @@ export const CARD_TYPE = {
 export type CardType = (typeof CARD_TYPE)[keyof typeof CARD_TYPE];
 
 export type WarningType = {
-  gameId?: number;
+  gameId: number;
   recordedQuarter: QuarterType;
   recordedAt: number;
   gameTeamId: number;

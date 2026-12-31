@@ -1,8 +1,9 @@
 import { Modal } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
 import type { TeamPlayerType, SportType } from '~/api';
 
-import { useSuspenseTeamPlayers } from '~/api';
+import { teamQueries } from '~/api';
 import { getSportEmoji, getSportScoreUnit } from '~/utils/sport-route';
 
 type Row = TeamPlayerType & {
@@ -26,7 +27,7 @@ export function ScorersModal({
 }: TopScorersModalProps) {
   const sportEmoji = getSportEmoji(sport);
   const scoreUnit = getSportScoreUnit(sport);
-  const { data: players } = useSuspenseTeamPlayers({ id: teamId });
+  const { data: players } = useSuspenseQuery(teamQueries.players({ id: teamId }));
   const rows: Row[] = (() => {
     const sorted = [...(players ?? [])].sort((a, b) => b.totalGoalCount - a.totalGoalCount);
 

@@ -1,7 +1,9 @@
-import { useSuspenseGame } from '~/api';
+import { useSuspenseQuery } from '@tanstack/react-query';
+
+import { gameQueries } from '~/api';
 
 export const useSuspenseGameTeamInfo = (gameId: number) => {
-  const { data } = useSuspenseGame({ gameId });
+  const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
 
   const getTeamInfo = (gameTeamId: number) => {
     const order = data.gameTeams.findIndex((team) => team.gameTeamId === gameTeamId);

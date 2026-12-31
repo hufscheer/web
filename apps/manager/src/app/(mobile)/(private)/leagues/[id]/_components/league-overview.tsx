@@ -2,9 +2,10 @@
 
 import { formatTime } from '@hcc/toolkit';
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 
-import { useSuspenseLeague } from '~/api';
+import { leagueQueries } from '~/api';
 import { getRoundLabel } from '~/constants/leagues';
 import { routes } from '~/constants/routes';
 import { SportIcon } from '~/constants/sports';
@@ -14,7 +15,7 @@ type Props = {
 };
 
 export const LeagueOverview = ({ id }: Props) => {
-  const { data } = useSuspenseLeague({ leagueId: id });
+  const { data } = useSuspenseQuery(leagueQueries.detail({ leagueId: id }));
 
   return (
     <div className="column gap-4 bg-white px-5 py-3">

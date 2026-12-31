@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { mutationOptions } from '@tanstack/react-query';
 
 import { fetcher } from '../fetcher';
 
@@ -11,4 +11,6 @@ const postLogin = (request: LoginPayload) => {
   return fetcher.post<void>('manager/login', { json: request });
 };
 
-export const useLogin = () => useMutation({ mutationFn: postLogin });
+export const memberMutations = {
+  login: () => mutationOptions({ mutationFn: postLogin }),
+};

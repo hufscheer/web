@@ -1,15 +1,12 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { ProgressAvailableAction, ProgressStateType } from '~/api';
 
-import {
-  useCreateTimelineProgress,
-  useSuspenseGameTimelineProgressAvailable,
-  useSuspenseLeague,
-} from '~/api';
+import { gameQueries, leagueQueries, timelineMutations } from '~/api';
 
 type Params = {
   leagueId: number;
@@ -18,9 +15,9 @@ type Params = {
 };
 
 export function useStatusChangeForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data } = useSuspenseGameTimelineProgressAvailable({ gameId });
-  const { mutate: createProgress, isPending } = useCreateTimelineProgress({ gameId });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
+  const { data } = useSuspenseQuery(gameQueries.progressAvailable({ gameId }));
+  const { mutate: createProgress, isPending } = useMutation(timelineMutations.createProgress());
 
   const [selected, setSelected] = useState<ProgressAvailableAction | null>(null);
 

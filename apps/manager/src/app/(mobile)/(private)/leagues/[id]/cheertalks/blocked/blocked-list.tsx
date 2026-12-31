@@ -1,13 +1,16 @@
 'use client';
 
-import { useSuspenseInfiniteLeagueCheerTalkBlock } from '~/api';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+
+import { leagueQueries } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 
 type Props = { leagueId: number };
 
 export const BlockedList = ({ leagueId }: Props) => {
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useSuspenseInfiniteLeagueCheerTalkBlock({ leagueId, cursor: 0, size: 20 });
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
+    leagueQueries.cheerTalksBlockedInfinite({ leagueId, cursor: 0, size: 20 }),
+  );
   const cheerTalks = data.map((t) => ({ ...t, leagueId }));
 
   return (

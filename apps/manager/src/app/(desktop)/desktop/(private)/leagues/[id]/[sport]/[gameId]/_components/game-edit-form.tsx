@@ -1,6 +1,7 @@
 'use client';
 
 import { DeleteOutlineIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -8,7 +9,7 @@ import { useState } from 'react';
 import type { GameUpdateFormType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
-import { useDeleteGames, useUpdateGames } from '~/api';
+import { gameMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { DateTimeInput } from '~/app/(desktop)/_components/ui/date-time-input';
@@ -40,8 +41,8 @@ type Props = {
 export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: Props) => {
   const router = useRouter();
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: updateGame } = useUpdateGames();
-  const { mutateAsync: deleteGame } = useDeleteGames();
+  const { mutateAsync: updateGame } = useMutation(gameMutations.update());
+  const { mutateAsync: deleteGame } = useMutation(gameMutations.delete());
 
   const [name, setName] = useState(game.gameName);
   const [round, setRound] = useState(game.round);

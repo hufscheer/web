@@ -1,4 +1,4 @@
-import { queryOptions, useSuspenseInfiniteQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { CheerTalkListResponse, CheerTalkPayload } from './types';
 
@@ -24,12 +24,3 @@ export const cheerTalkQueries = {
   blockedInfinite: ({ size }: CheerTalkSizePayload) =>
     cheerTalkPages(['cheertalks', 'blockedInfinite', size], 'cheer-talks/blocked', size),
 };
-
-export const useSuspenseInfiniteCheerTalkBlock = (payload: CheerTalkPayload) =>
-  useSuspenseInfiniteQuery(cheerTalkQueries.blockedInfinite(payload));
-
-export const useSuspenseInfiniteCheerTalkReport = (payload: CheerTalkPayload) =>
-  useSuspenseInfiniteQuery(cheerTalkQueries.reportedInfinite(payload));
-
-export const useSuspenseInfiniteCheerTalks = (payload: CheerTalkPayload) =>
-  useSuspenseInfiniteQuery(cheerTalkQueries.listInfinite(payload));

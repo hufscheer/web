@@ -1,17 +1,13 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useFormContext } from 'react-hook-form';
 
 import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
 
-import {
-  type GameFormType,
-  useSuspenseLeague,
-  useSuspenseLeagueTeams,
-  useSuspenseLeagueTeamsPlayers,
-} from '~/api';
+import { type GameFormType, leagueQueries, type LeagueTeamsPlayerType } from '~/api';
 import { getStarterLimit } from '~/constants/leagues';
 
 export type TeamInfo = { teamName: string; leagueTeamId: number } | undefined;
-export type TeamPlayer = ReturnType<typeof useSuspenseLeagueTeamsPlayers>['data'][number];
+export type TeamPlayer = LeagueTeamsPlayerType;
 
 export type TeamBucket = {
   info: TeamInfo;
@@ -19,8 +15,8 @@ export type TeamBucket = {
 };
 
 export const useLineupsData = (leagueId: number) => {
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: teams } = useSuspenseLeagueTeams({ leagueId });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
+  const { data: teams } = useSuspenseQuery(leagueQueries.teams({ leagueId }));
 
   const { watch } = useFormContext<GameFormType>();
   const [team1Id, team2Id] = watch(['team1.leagueTeamId', 'team2.leagueTeamId']);
@@ -28,12 +24,16 @@ export const useLineupsData = (leagueId: number) => {
   const team1 = teams.find((t) => t.leagueTeamId === Number(team1Id));
   const team2 = teams.find((t) => t.leagueTeamId === Number(team2Id));
 
-  const { data: team1Players } = useSuspenseLeagueTeamsPlayers({
-    leagueTeamId: team1?.leagueTeamId || 0,
-  });
-  const { data: team2Players } = useSuspenseLeagueTeamsPlayers({
-    leagueTeamId: team2?.leagueTeamId || 0,
-  });
+  const { data: team1Players } = useSuspenseQuery(
+    leagueQueries.teamsPlayers({
+      leagueTeamId: team1?.leagueTeamId || 0,
+    }),
+  );
+  const { data: team2Players } = useSuspenseQuery(
+    leagueQueries.teamsPlayers({
+      leagueTeamId: team2?.leagueTeamId || 0,
+    }),
+  );
 
   const teamBuckets: Record<TeamNum, TeamBucket> = {
     1: { info: team1, players: team1Players },

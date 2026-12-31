@@ -1,11 +1,12 @@
 'use client';
 
 import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { SportType, TeamUnitType } from '~/api';
 
-import { useSuspenseTeamsSummary } from '~/api';
+import { teamQueries } from '~/api';
 import { MatchHistory } from '~/app/org/[orgId]/_components/teams/match-history';
 import { ScorersModal } from '~/app/org/[orgId]/_components/teams/score-modal';
 import { TeamCard } from '~/app/org/[orgId]/_components/teams/team-card';
@@ -28,11 +29,13 @@ export const TeamTab = () => {
 
   const sport: SportType = SPORT_TYPE;
 
-  const { data } = useSuspenseTeamsSummary({
-    units: selected as TeamUnitType[],
-    sportType: sport,
-    organizationId,
-  });
+  const { data } = useSuspenseQuery(
+    teamQueries.summary({
+      units: selected as TeamUnitType[],
+      sportType: sport,
+      organizationId,
+    }),
+  );
 
   const filteredData = data.filter((team) => team.teamDetail.sportType === sport);
 

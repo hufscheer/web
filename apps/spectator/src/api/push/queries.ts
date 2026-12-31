@@ -1,4 +1,4 @@
-import { queryOptions, useQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { PushFollowsPayload, PushFollowsType } from './types';
 
@@ -11,10 +11,3 @@ export const pushQueries = {
       queryFn: () => fetcher.get<PushFollowsType>(`push/devices/${payload.deviceKey}/follows`),
     }),
 };
-
-/** 등록된 기기가 없으면(`deviceKey` 가 null) 요청하지 않는다. */
-export const usePushFollows = (deviceKey: string | null) =>
-  useQuery({
-    ...pushQueries.follows({ deviceKey: deviceKey ?? '' }),
-    enabled: deviceKey !== null,
-  });

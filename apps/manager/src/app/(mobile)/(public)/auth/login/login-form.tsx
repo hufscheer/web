@@ -1,15 +1,16 @@
 'use client';
 
 import { Button, Input, toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useId } from 'react';
 
-import { useLogin } from '~/api';
+import { memberMutations } from '~/api';
 import { routes } from '~/constants/routes';
 
 export const LoginForm = () => {
   const router = useRouter();
-  const { mutate, isPending } = useLogin();
+  const { mutate, isPending } = useMutation(memberMutations.login());
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -1,20 +1,14 @@
 'use client';
 
 import { CheckSmallIcon, CloseIcon, HCCBigLogo } from '@hcc/icons';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
 import type { TeamUnitType } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
-import {
-  useCreateTeams,
-  useDeleteTeamLogo,
-  useDeleteTeamPlayer,
-  useUpdateTeams,
-  gameQueries,
-} from '~/api';
+import { gameQueries, teamMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
   ErrorText,
@@ -66,11 +60,11 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
   const [uploading, setUploading] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const { uploadImage } = useImageUpload();
-  const { mutateAsync: createTeam } = useCreateTeams();
-  const { mutateAsync: updateTeam } = useUpdateTeams();
+  const { mutateAsync: createTeam } = useMutation(teamMutations.create());
+  const { mutateAsync: updateTeam } = useMutation(teamMutations.update());
   const queryClient = useQueryClient();
-  const { mutateAsync: deleteTeamLogo } = useDeleteTeamLogo();
-  const { mutateAsync: deleteTeamPlayer } = useDeleteTeamPlayer();
+  const { mutateAsync: deleteTeamLogo } = useMutation(teamMutations.deleteLogo());
+  const { mutateAsync: deleteTeamPlayer } = useMutation(teamMutations.deletePlayer());
   // 일부만 지워진 채 다시 저장해도 이미 지운 선수를 또 지우려 하지 않게 기억한다
   const removedTeamPlayerIds = useRef(new Set<number>());
 

@@ -1,18 +1,19 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
 import type { TeamFormType, SportType } from '~/api';
 
-import { useCreateTeams } from '~/api';
+import { teamMutations } from '~/api';
 import { TeamForm } from '~/app/(mobile)/(private)/teams/_components/team-form';
 import { useImageUpload } from '~/hooks';
 import { parseHTTPError } from '~/utils/http-error';
 
 export function FormSection({ sportType }: { sportType: SportType }) {
   const router = useRouter();
-  const { mutateAsync: createTeam } = useCreateTeams();
+  const { mutateAsync: createTeam } = useMutation(teamMutations.create());
   const { uploadImage } = useImageUpload();
 
   const handleSubmit = async (data: TeamFormType) => {

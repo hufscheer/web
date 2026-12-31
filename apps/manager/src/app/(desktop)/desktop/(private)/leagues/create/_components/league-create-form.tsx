@@ -1,12 +1,13 @@
 'use client';
 
 import { CheckSmallIcon } from '@hcc/icons';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { useCreateLeagues, useSuspenseManagerAllTeams } from '~/api';
+import { teamQueries, leagueMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import {
@@ -30,9 +31,9 @@ const SPORTS: SportType[] = ['SOCCER', 'BASKETBALL'];
 export const LeagueCreateForm = () => {
   const router = useRouter();
   const { toasts, push } = useToasts();
-  const { data: rawTeams } = useSuspenseManagerAllTeams();
+  const { data: rawTeams } = useSuspenseQuery(teamQueries.manager);
   const teams = useMemo(() => rawTeams.map(toTeam), [rawTeams]);
-  const { mutate: createLeague, isPending: pending } = useCreateLeagues();
+  const { mutate: createLeague, isPending: pending } = useMutation(leagueMutations.create());
 
   const [name, setName] = useState('');
   const [sportType, setSportType] = useState<SportType>('SOCCER');

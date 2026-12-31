@@ -3,16 +3,17 @@
 import { CloseIcon } from '@hcc/icons';
 import { BottomSheet, Button, Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import { startTransition, useMemo, useState } from 'react';
 
-import { useSuspenseOrganizations } from '~/api';
+import { organizationQueries } from '~/api';
 import { LeagueStatusBadge } from '~/components/league-status-badge';
 import { RadioCard } from '~/components/radio-card';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 export const OrgName = () => {
-  const { data: organizations } = useSuspenseOrganizations();
+  const { data: organizations } = useSuspenseQuery(organizationQueries.list);
   const { organizationId } = useOrganizationId();
 
   const currentOrg = useMemo(
@@ -84,7 +85,7 @@ interface OrganizationListProps {
 }
 
 const OrganizationList = ({ currentId, selectedOrg, handleSelectedOrg }: OrganizationListProps) => {
-  const { data: organizations } = useSuspenseOrganizations();
+  const { data: organizations } = useSuspenseQuery(organizationQueries.list);
 
   const alternatives = useMemo(
     () => organizations.filter((o) => o.id !== currentId),

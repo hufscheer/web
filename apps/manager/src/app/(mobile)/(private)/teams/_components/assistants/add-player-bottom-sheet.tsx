@@ -2,6 +2,7 @@
 
 import { SendFillIcon } from '@hcc/icons';
 import { BottomSheet, Button, Modal, toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useRef, useEffect, useState, useCallback } from 'react';
@@ -9,7 +10,7 @@ import { twMerge } from 'tailwind-merge';
 
 import type { SportType, ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerData } from '~/api';
 
-import { useCheckDuplicateNL, useParseNL, useRegisterNL } from '~/api';
+import { nlMutations } from '~/api';
 import hccLogo from '~/app/icon.png';
 import { useImageUpload } from '~/hooks';
 
@@ -71,10 +72,12 @@ export const AddPlayerBottomSheet = ({
   const [displayMessages, setDisplayMessages] = useState<ChatMessageType[]>([]);
   const [showLeaveModal, setShowLeaveModal] = useState(false);
 
-  const { mutate: parseNL, isPending: isParsing } = useParseNL();
-  const { mutate: checkDuplicateNL, isPending: isCheckingDuplicate } = useCheckDuplicateNL();
+  const { mutate: parseNL, isPending: isParsing } = useMutation(nlMutations.parse());
+  const { mutate: checkDuplicateNL, isPending: isCheckingDuplicate } = useMutation(
+    nlMutations.checkDuplicate(),
+  );
   const { uploadImage } = useImageUpload();
-  const { mutate: registerNL, isPending: isRegistering } = useRegisterNL();
+  const { mutate: registerNL, isPending: isRegistering } = useMutation(nlMutations.register());
 
   const scrollToBottom = useCallback(() => {
     setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }), 100);

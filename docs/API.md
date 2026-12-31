@@ -4,18 +4,19 @@
 
 ## 구조
 
-| 위치 | 역할 |
-| --- | --- |
-| `packages/api-base` | fetcher 생성, QueryClient 기본 옵션, `HTTPError` 재수출 |
-| `src/api/fetcher.ts` | 앱의 기본 URL과 공통 응답 처리(manager의 401). `src/api` 안에서만 쓴다 |
-| `src/api/<도메인>/queries.ts` | 쿼리 정의(`gameQueries`)와 그 정의를 쓰는 조회 훅, 서버용 `fetch*` 함수 |
-| `src/api/<도메인>/mutations.ts` | 요청 함수와 mutation 훅 |
-| `src/api/<도메인>/types.ts` | 요청·응답 타입 |
-| `src/api/index.ts` | 앱에 공개하는 이름 |
+| 위치                            | 역할                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| `packages/api-base`             | fetcher 생성, QueryClient 기본 옵션, `HTTPError` 재수출                |
+| `src/api/fetcher.ts`            | 앱의 기본 URL과 공통 응답 처리(manager의 401). `src/api` 안에서만 쓴다 |
+| `src/api/<도메인>/queries.ts`   | 쿼리 정의(`gameQueries`)와 서버용 `fetch*` 함수                        |
+| `src/api/<도메인>/mutations.ts` | 요청 함수와 mutation 정의(`gameMutations`)                             |
+| `src/api/<도메인>/types.ts`     | 요청·응답 타입                                                         |
+| `src/api/index.ts`              | 앱에 공개하는 이름                                                     |
 
 - 도메인 폴더는 `games`, `leagues`, `teams`, `players`처럼 서버 자원의 복수형 kebab-case다. 엔드포인트가 아니라 바꾸는 자원을 기준으로 고른다. 예를 들어 라인업은 `game-teams/...`로 요청해도 `games`에 둔다.
-- 한 파일에 주제가 섞여 길어지면 `<주제>-` 접두사로 나눈다(`games/lineup-mutations.ts`, `games/timeline-types.ts`). 훅마다 파일을 만들지 않는다.
+- 한 파일에 주제가 섞여 길어지면 `<주제>-` 접두사로 나눈다(`games/lineup-mutations.ts`, `games/timeline-types.ts`).
 - 여러 도메인이 쓰는 보조 함수만 `src/api` 바로 아래에 둔다(`pagination.ts`). 한 도메인만 쓰면 그 도메인 파일에 둔다.
+- `src/api`에는 React 훅을 두지 않는다. 옵션만 정의하고, 훅은 쓰는 쪽에서 부른다.
 - 새 파일은 `src/api/index.ts`에 추가한다. 타입만 있는 파일은 `export type *`로 내보낸다. 밖에서 쓰지 않는 요청 함수와 payload 타입은 export하지 않는다.
 - `src/api` 밖에서는 `~/api`에서만 import한다. `~/api/games/queries` 같은 하위 경로는 쓰지 않는다.
 - `src/api` 안에서는 상대 경로를 쓴다(`./types`, `../fetcher`, `../games/queries`). `index.ts`를 거치지 않는다.
@@ -38,11 +39,20 @@ detail: (payload: GameDetailPayload) =>
 
 ## 조회
 
-- 컴포넌트에서 하나만 조회할 때는 `src/api`의 훅을 쓴다. 컴포넌트에서 `useQuery(gameQueries...)`를 직접 부르지 않는다.
-- 여러 쿼리를 묶거나(`useSuspenseQueries`, `useQueries`) 캐시를 다룰 때(무효화, `setQueryData`, `queryClient.query`)는 `gameQueries.*` 같은 쿼리 정의를 직접 넘긴다.
-- 화면 전용 `select`가 필요하면 화면의 훅에서 쿼리 정의를 펼치고 `select`만 덮어쓴다(spectator의 `useCheerTalkById`).
-- 훅 이름은 `use` + 대상이다. Suspense 훅은 `useSuspense`, 무한 스크롤은 `useSuspenseInfinite`로 시작한다.
-- 사용처가 없는 훅과 쿼리 정의는 두지 않는다.
+- 컴포넌트에서 쿼리 정의를 직접 넘긴다. `useQuery`만 감싼 훅은 만들지 않는다.
+- `enabled`, `refetchInterval`, `select`처럼 화면마다 다른 옵션은 정의를 펼치고 덧붙인다.
+
+```tsx
+const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
+const { data: teams = [] } = useQuery({
+  ...teamQueries.managerList({ units, sportType }),
+  enabled: units.length > 0,
+});
+```
+
+- 옵션을 넘기는 것 말고 로직이 더 있을 때만 훅으로 만든다. 컴포넌트 하나에서 쓰면 그 파일 안에(`team-info.tsx`의 `useTeamWithSummaryPlaceholder`), 한 라우트의 여러 컴포넌트에서 쓰면 가까운 `_hooks/`에, 여러 라우트에서 쓰면 `src/hooks`에 둔다.
+- 무효화, `setQueryData`, `queryClient.query`에도 같은 정의를 쓴다.
+- 사용처가 없는 쿼리·mutation 정의는 두지 않는다.
 - `fetchQuery`, `prefetchQuery`, `ensureQueryData`는 deprecated다. `queryClient.query(options)`를 쓴다. 미리 불러오기는 `.catch(noop)`으로 오류를 무시한다.
 
 ## 서버에서 조회 (spectator)
@@ -52,10 +62,19 @@ detail: (payload: GameDetailPayload) =>
 
 ## mutation
 
-- 요청 함수를 훅 바로 위에 둔다. 요청 함수 이름은 HTTP 메서드로 시작하고(`postTimelineScore`), payload 타입 이름은 `<동작><대상>Payload`다. 훅 이름은 `useCreate*`, `useUpdate*`, `useDelete*`를 기본으로 한다.
-- `onSuccess`에서 `invalidateQueries`의 Promise를 기다린다. 그래야 새 데이터가 온 뒤에 `isPending`이 풀린다.
+- 요청 함수와 `<도메인 단수>Mutations` 객체를 `mutations.ts`에 둔다. 객체의 각 항목은 `mutationOptions`를 돌려주는 함수다. 요청 함수 이름은 HTTP 메서드로 시작하고(`postTimelineScore`), payload 타입 이름은 `<동작><대상>Payload`다.
+- 무효화는 `mutationOptions`의 `onSuccess`에 둔다. 네 번째 인자의 `client`를 쓰고 Promise를 돌려준다. 그래야 새 데이터가 온 뒤에 `isPending`이 풀린다.
+- 토스트, 이동, 폼 초기화 같은 화면 동작은 화면에 둔다. `mutate`의 두 번째 인자로 넘기거나 `useMutation`에 `onError`를 덧붙인다.
+- **정의를 펼친 뒤 `onSuccess`를 다시 쓰지 않는다.** 정의의 `onSuccess`를 덮어써서 무효화가 오류 없이 사라진다.
+
+```tsx
+const { mutate } = useMutation({ ...gameMutations.cheer(), onError: showCheerError }); // 무효화 유지
+mutate(payload, { onSuccess: closeSheet }); // 무효화 유지
+useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무효화가 사라진다
+```
+
 - 화면에 없는 쿼리도 바로 다시 받아야 하면 `refetchType: 'all'`을 준다. `refetchQueries`는 쓰지 않는다.
-- 같은 무효화를 반복하는 mutation은 파일 안의 공통 훅으로 묶는다. 라인업은 `useLineupMutation`, 경기 기록은 `useTimelineMutation`을 쓴다.
+- 같은 무효화를 반복하면 파일 안의 함수로 묶는다(`invalidateLineup`, `invalidateGame`).
 
 ## 오류 처리
 
@@ -65,9 +84,10 @@ detail: (payload: GameDetailPayload) =>
 
 ## 강제 수단
 
-| 규칙 | 강제 수단 |
-| --- | --- |
-| 앱에서 `ky`, `~/api/*` 하위 경로를 import하지 않는다 | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
-| 쿼리 데이터 타입은 `queryFn`에서 나온다 | `queryOptions` 추론 (`pnpm typecheck`, CI) |
+| 규칙                                                  | 강제 수단                                          |
+| ----------------------------------------------------- | -------------------------------------------------- |
+| 앱에서 `ky`, `~/api/*` 하위 경로를 import하지 않는다  | oxlint `no-restricted-imports` (`pnpm lint`, CI)   |
+| 쿼리 데이터 타입은 `queryFn`에서 나온다               | `queryOptions` 추론 (`pnpm typecheck`, CI)         |
 | 서버와 브라우저의 QueryClient 기본 옵션, fetcher 동작 | `packages/api-base`의 테스트 (`pnpm test:run`, CI) |
-| 단일 조회는 훅으로, 무효화 범위, 이름 | 강제 수단 없음. 리뷰에서 확인 |
+| `src/api`에 TanStack Query 훅을 두지 않는다           | oxlint `no-restricted-imports` (`pnpm lint`, CI)   |
+| `onSuccess`를 덮어쓰지 않는다, 무효화 범위, 이름      | 강제 수단 없음. 리뷰에서 확인                      |

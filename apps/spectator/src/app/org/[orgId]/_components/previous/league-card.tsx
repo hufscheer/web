@@ -2,6 +2,7 @@
 
 import { ChevronForwardIcon } from '@hcc/icons';
 import { Badge, tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type ComponentProps, createContext, useContext } from 'react';
@@ -9,7 +10,7 @@ import { twMerge } from 'tailwind-merge';
 
 import type { SportType } from '~/api';
 
-import { useSuspenseLeagueStatistics, useSuspenseLeagueTopScorers, type LeagueType } from '~/api';
+import { type LeagueType, leagueQueries } from '~/api';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
@@ -88,7 +89,7 @@ interface LeagueCardTeamsProps extends ComponentProps<'div'> {}
 
 export const Teams = ({ className, ...props }: LeagueCardTeamsProps) => {
   const { leagueId } = useLeagueCardContext();
-  const { data } = useSuspenseLeagueStatistics({ leagueId });
+  const { data } = useSuspenseQuery(leagueQueries.statistics({ leagueId }));
 
   return (
     <div className={twMerge('grid grid-cols-2 gap-4', className)} {...props}>
@@ -151,7 +152,7 @@ interface LeagueCardScorersProps extends ComponentProps<'div'> {
 
 export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersProps) => {
   const { leagueId } = useLeagueCardContext();
-  const { data } = useSuspenseLeagueTopScorers({ leagueId });
+  const { data } = useSuspenseQuery(leagueQueries.topScorers({ leagueId }));
 
   return (
     <div className={twMerge('rounded-md bg-gray-50 p-3', className)} {...props}>
@@ -211,7 +212,7 @@ interface LeagueCardStatisticsProps extends ComponentProps<'div'> {}
 
 export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) => {
   const { leagueId } = useLeagueCardContext();
-  const { data } = useSuspenseLeagueStatistics({ leagueId });
+  const { data } = useSuspenseQuery(leagueQueries.statistics({ leagueId }));
 
   return (
     <div className={twMerge('center-y rounded-md bg-gray-50 p-3', className)} {...props}>

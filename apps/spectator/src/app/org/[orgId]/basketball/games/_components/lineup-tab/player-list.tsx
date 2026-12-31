@@ -1,11 +1,12 @@
 'use client';
 
 import { Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { Jersey_10 } from 'next/font/google';
 import Image from 'next/image';
 import { twMerge } from 'tailwind-merge';
 
-import { LineupNotRegisteredError, useSuspenseGame, useSuspenseGameLineup } from '~/api';
+import { LineupNotRegisteredError, gameQueries } from '~/api';
 import { cn } from '~/utils/cn';
 
 const Jersey10 = Jersey_10({ weight: '400' });
@@ -15,8 +16,8 @@ type Props = {
 };
 
 export const PlayerList = ({ gameId }: Props) => {
-  const { data: game } = useSuspenseGame({ gameId });
-  const { data: lineup } = useSuspenseGameLineup({ gameId });
+  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
+  const { data: lineup } = useSuspenseQuery(gameQueries.lineup({ gameId }));
 
   if (game.gameTeams.length !== 2 || lineup.length !== 2) {
     throw new LineupNotRegisteredError();

@@ -4,21 +4,13 @@ import type { ReactNode } from 'react';
 
 import { CheckSmallIcon, DeleteOutlineIcon, ErrorIcon } from '@hcc/icons';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { useMutation, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { CheerTalkType } from '~/api';
 import type { League } from '~/app/(desktop)/_types';
 
-import {
-  useSuspenseInfiniteGamesCheerTalkBlock,
-  useSuspenseInfiniteGamesCheerTalkReport,
-  useSuspenseInfiniteGamesCheerTalks,
-  useSuspenseInfiniteLeagueCheerTalkBlock,
-  useSuspenseInfiniteLeagueCheerTalkReport,
-  useSuspenseInfiniteLeagueCheerTalks,
-  useUpdateCheerTalkBlock,
-  useUpdateCheerTalkUnblock,
-} from '~/api';
+import { gameQueries, leagueQueries, cheerTalkMutations } from '~/api';
 import { ErrorState } from '~/app/(desktop)/_components/error-state';
 import { PageHeader, type Crumb } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
@@ -80,17 +72,27 @@ const source = (useTalks: (id: number) => TalkQuery) => {
 };
 
 const useLeagueAll = (leagueId: number) =>
-  useSuspenseInfiniteLeagueCheerTalks({ leagueId, cursor: 0, size: PAGE_SIZE });
+  useSuspenseInfiniteQuery(
+    leagueQueries.cheerTalksInfinite({ leagueId, cursor: 0, size: PAGE_SIZE }),
+  );
 const useLeagueReported = (leagueId: number) =>
-  useSuspenseInfiniteLeagueCheerTalkReport({ leagueId, cursor: 0, size: PAGE_SIZE });
+  useSuspenseInfiniteQuery(
+    leagueQueries.cheerTalksReportedInfinite({ leagueId, cursor: 0, size: PAGE_SIZE }),
+  );
 const useLeagueBlocked = (leagueId: number) =>
-  useSuspenseInfiniteLeagueCheerTalkBlock({ leagueId, cursor: 0, size: PAGE_SIZE });
+  useSuspenseInfiniteQuery(
+    leagueQueries.cheerTalksBlockedInfinite({ leagueId, cursor: 0, size: PAGE_SIZE }),
+  );
 const useGameAll = (gameId: number) =>
-  useSuspenseInfiniteGamesCheerTalks({ gameId, cursor: 0, size: PAGE_SIZE });
+  useSuspenseInfiniteQuery(gameQueries.cheerTalksInfinite({ gameId, cursor: 0, size: PAGE_SIZE }));
 const useGameReported = (gameId: number) =>
-  useSuspenseInfiniteGamesCheerTalkReport({ gameId, cursor: 0, size: PAGE_SIZE });
+  useSuspenseInfiniteQuery(
+    gameQueries.cheerTalksReportedInfinite({ gameId, cursor: 0, size: PAGE_SIZE }),
+  );
 const useGameBlocked = (gameId: number) =>
-  useSuspenseInfiniteGamesCheerTalkBlock({ gameId, cursor: 0, size: PAGE_SIZE });
+  useSuspenseInfiniteQuery(
+    gameQueries.cheerTalksBlockedInfinite({ gameId, cursor: 0, size: PAGE_SIZE }),
+  );
 
 const SOURCES = {
   league: {
@@ -120,8 +122,8 @@ export default function CheerTalksClient({ leagues = [], scope, initialFilter }:
   const [onlyFreeText, setOnlyFreeText] = useState(false);
   const [keyword, setKeyword] = useState('');
   const { toasts, push, pushError } = useToasts();
-  const { mutate: block } = useUpdateCheerTalkBlock();
-  const { mutate: unblock } = useUpdateCheerTalkUnblock();
+  const { mutate: block } = useMutation(cheerTalkMutations.block());
+  const { mutate: unblock } = useMutation(cheerTalkMutations.unblock());
 
   const leagueId = scope?.leagueId ?? selectedLeagueId;
   const gameId = scope?.gameId;

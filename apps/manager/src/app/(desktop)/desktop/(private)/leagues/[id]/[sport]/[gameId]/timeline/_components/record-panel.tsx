@@ -8,19 +8,13 @@ import {
   SportsAndOutdoorsIcon,
   TradeMonoIcon,
 } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 
 import type { ProgressAvailableAction } from '~/api';
 import type { Game, Lineup, LineupPlayer, TimelineRecord } from '~/app/(desktop)/_types';
 
-import {
-  useCreateTimelineFoul,
-  useCreateTimelinePK,
-  useCreateTimelineScore,
-  useCreateTimelineProgress,
-  useCreateTimelineReplacement,
-  useCreateTimelineWarning,
-} from '~/api';
+import { timelineMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { recordCopy } from '~/app/(desktop)/_utils/convert';
 import { cn } from '~/utils/cn';
@@ -84,13 +78,12 @@ export const RecordPanel = ({
   onSaved,
 }: Props) => {
   const [saving, startSaving] = useTransition();
-  const byGame = { gameId: game.gameId };
-  const { mutateAsync: createScore } = useCreateTimelineScore(byGame);
-  const { mutateAsync: createReplacement } = useCreateTimelineReplacement(byGame);
-  const { mutateAsync: createFoul } = useCreateTimelineFoul(byGame);
-  const { mutateAsync: createWarning } = useCreateTimelineWarning(byGame);
-  const { mutateAsync: createPk } = useCreateTimelinePK(byGame);
-  const { mutateAsync: createProgress } = useCreateTimelineProgress(byGame);
+  const { mutateAsync: createScore } = useMutation(timelineMutations.createScore());
+  const { mutateAsync: createReplacement } = useMutation(timelineMutations.createReplacement());
+  const { mutateAsync: createFoul } = useMutation(timelineMutations.createFoul());
+  const { mutateAsync: createWarning } = useMutation(timelineMutations.createWarning());
+  const { mutateAsync: createPk } = useMutation(timelineMutations.createPK());
+  const { mutateAsync: createProgress } = useMutation(timelineMutations.createProgress());
 
   const base = {
     gameId: game.gameId,

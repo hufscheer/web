@@ -2,12 +2,13 @@
 import { SmsIcon } from '@hcc/icons';
 import { Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
+import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-import type { SportType } from '~/api';
+import type { SportType, TeamSummaryType } from '~/api';
 
-import { useSuspenseTeamGames, useTeamWithSummaryPlaceholder } from '~/api';
+import { teamQueries } from '~/api';
 import { EmptyState, GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
@@ -15,8 +16,23 @@ import { useOrganizationId } from '~/hooks/useOrganizationId';
 import { TeamCard } from './team-card';
 import { TeamTrophy } from './trophy';
 
+/** 팀 목록에서 넘어왔으면 목록의 팀 정보를 먼저 보여주고, 상세 응답이 오면 바꾼다 */
+const useTeamWithSummaryPlaceholder = (id: number) => {
+  const queryClient = useQueryClient();
+
+  return useQuery({
+    ...teamQueries.detail({ id }),
+    placeholderData: () =>
+      queryClient
+        .getQueriesData<TeamSummaryType[]>({ queryKey: teamQueries.allSummary })
+        .flatMap(([, summaries]) => summaries ?? [])
+        .find((summary) => summary.teamDetail.teamId === id)?.teamDetail,
+    throwOnError: true,
+  });
+};
+
 export const TeamInfo = ({ id }: { id: number }) => {
-  const { data: team } = useTeamWithSummaryPlaceholder({ id });
+  const { data: team } = useTeamWithSummaryPlaceholder(id);
 
   if (!team) return <TeamInfoSkeleton />;
 
@@ -37,7 +53,7 @@ export const TeamInfo = ({ id }: { id: number }) => {
 const TeamGames = ({ id, sportType }: { id: number; sportType: SportType }) => {
   const router = useRouter();
   const { organizationId } = useOrganizationId();
-  const { data: games } = useSuspenseTeamGames({ id });
+  const { data: games } = useSuspenseQuery(teamQueries.games({ id }));
 
   return (
     <TeamCard.Content className={games.length === 0 ? 'flex-1' : undefined}>

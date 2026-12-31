@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { mutationOptions } from '@tanstack/react-query';
 
 import type { TeamType } from './types';
 
@@ -16,34 +16,12 @@ const postTeams = (request: TeamFormType) => {
   return fetcher.post<void>('teams', { json: request });
 };
 
-export const useCreateTeams = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: postTeams,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: teamQueries.all });
-    },
-  });
-};
-
 type DeleteTeamLogoPayload = {
   id: number;
 };
 
 const postDeleteTeamLogo = ({ id }: DeleteTeamLogoPayload) => {
   return fetcher.post<void>(`teams/${id}/delete-logo`);
-};
-
-export const useDeleteTeamLogo = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: postDeleteTeamLogo,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: teamQueries.all });
-    },
-  });
 };
 
 type DeleteTeamPlayerPayload = {
@@ -54,34 +32,12 @@ export const deleteTeamPlayer = ({ teamPlayerId }: DeleteTeamPlayerPayload) => {
   return fetcher.delete<void>(`team-players/${teamPlayerId}`, { json: null });
 };
 
-export const useDeleteTeamPlayer = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteTeamPlayer,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: teamQueries.all });
-    },
-  });
-};
-
 type DeleteTeamsPayload = {
   id: number;
 };
 
 const deleteTeams = ({ id }: DeleteTeamsPayload) => {
   return fetcher.delete<void>(`teams/${id}`, { json: null });
-};
-
-export const useDeleteTeams = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: deleteTeams,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: teamQueries.all });
-    },
-  });
 };
 
 type UpdateTeamsPayload = {
@@ -94,13 +50,35 @@ const patchTeams = ({ id, ...request }: UpdateTeamsPayload) => {
   return fetcher.patch<void>(`teams/${id}`, { json: request });
 };
 
-export const useUpdateTeams = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: patchTeams,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: teamQueries.all });
-    },
-  });
+export const teamMutations = {
+  create: () =>
+    mutationOptions({
+      mutationFn: postTeams,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: teamQueries.all }),
+    }),
+  update: () =>
+    mutationOptions({
+      mutationFn: patchTeams,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: teamQueries.all }),
+    }),
+  delete: () =>
+    mutationOptions({
+      mutationFn: deleteTeams,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: teamQueries.all }),
+    }),
+  deleteLogo: () =>
+    mutationOptions({
+      mutationFn: postDeleteTeamLogo,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: teamQueries.all }),
+    }),
+  deletePlayer: () =>
+    mutationOptions({
+      mutationFn: deleteTeamPlayer,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: teamQueries.all }),
+    }),
 };

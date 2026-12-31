@@ -1,4 +1,4 @@
-import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { OrganizationType } from './types';
 
@@ -10,5 +10,3 @@ export const organizationQueries = {
     queryFn: () => fetcher.get<OrganizationType[]>('organizations'),
   }),
 };
-
-export const useSuspenseOrganizations = () => useSuspenseQuery(organizationQueries.list);

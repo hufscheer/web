@@ -5,8 +5,9 @@ import type { ComponentProps } from 'react';
 import { Collapsible } from '@base-ui/react';
 import { Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { useSuspenseGame } from '~/api';
+import { gameQueries } from '~/api';
 import { QuarterScore } from '~/app/org/[orgId]/_components/game/banner/quarter-score';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
 import { cn } from '~/utils/cn';
@@ -16,7 +17,7 @@ type Props = {
 };
 
 export const Banner = ({ gameId }: Props) => {
-  const { data } = useSuspenseGame({ gameId });
+  const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const [homeTeam, awayTeam] = data.gameTeams;
 
   return (

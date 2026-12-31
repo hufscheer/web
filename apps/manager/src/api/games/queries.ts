@@ -1,9 +1,4 @@
-import {
-  queryOptions,
-  useQuery,
-  useSuspenseInfiniteQuery,
-  useSuspenseQuery,
-} from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { GameCheerTalkPayload } from '../cheer-talks/types';
 import type {
@@ -114,33 +109,3 @@ export const gameQueries = {
       size,
     ),
 };
-
-export const useAllGames = (payload: Omit<GameListPayload, 'cursor'>) =>
-  useQuery(gameQueries.listAll(payload));
-
-export const useSuspenseGame = (payload: GameDetailPayload) =>
-  useSuspenseQuery(gameQueries.detail(payload));
-
-export const useSuspenseGameLineup = (payload: GameLineupPayload) =>
-  useSuspenseQuery(gameQueries.lineup(payload));
-
-export const useSuspenseGameLineupPlaying = (payload: GameLineupPayload) =>
-  useSuspenseQuery(gameQueries.lineupPlaying(payload));
-
-export const useSuspenseGameTimeline = (payload: TimelinePayload) =>
-  useSuspenseQuery(gameQueries.timeline(payload));
-
-export const useSuspenseGameTimelineProgressAvailable = (payload: TimelinePayload) =>
-  useSuspenseQuery(gameQueries.progressAvailable(payload));
-
-export const useSuspenseGames = (payload: GameListPayload) =>
-  useSuspenseQuery(gameQueries.list(payload));
-
-export const useSuspenseInfiniteGamesCheerTalkBlock = (payload: GameCheerTalkPayload) =>
-  useSuspenseInfiniteQuery(gameQueries.cheerTalksBlockedInfinite(payload));
-
-export const useSuspenseInfiniteGamesCheerTalkReport = (payload: GameCheerTalkPayload) =>
-  useSuspenseInfiniteQuery(gameQueries.cheerTalksReportedInfinite(payload));
-
-export const useSuspenseInfiniteGamesCheerTalks = (payload: GameCheerTalkPayload) =>
-  useSuspenseInfiniteQuery(gameQueries.cheerTalksInfinite(payload));

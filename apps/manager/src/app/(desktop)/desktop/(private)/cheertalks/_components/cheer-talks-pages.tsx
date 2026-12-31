@@ -1,10 +1,10 @@
 'use client';
 
-import { useSuspenseQueries } from '@tanstack/react-query';
+import { useSuspenseQueries, useSuspenseQuery } from '@tanstack/react-query';
 
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { useSuspenseLeague, leagueQueries, gameQueries } from '~/api';
+import { leagueQueries, gameQueries } from '~/api';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { isLeagueRunning, matchup } from '~/app/(desktop)/_constants/sports';
 import { useSuspenseMyLeagues } from '~/app/(desktop)/_hooks/useMyLeagues';
@@ -36,7 +36,7 @@ export const LeagueCheerTalks = ({
   leagueId: number;
   initialFilter?: Filter;
 }) => {
-  const { data: league } = useSuspenseLeague({ leagueId });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
 
   return (
     <CheerTalksClient

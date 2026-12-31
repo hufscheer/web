@@ -1,12 +1,13 @@
 import { CheckCircleIcon, DeleteForeverIcon, FilterHdrIcon, AddIcon } from '@hcc/icons';
 import { Button, Input, LEGACY_Select, Typography } from '@hcc/ui';
+import { useQuery } from '@tanstack/react-query';
 import { useRef } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { twMerge } from 'tailwind-merge';
 
 import type { TeamFormType } from '~/api';
 
-import { useTeamUnits } from '~/api';
+import { teamQueries } from '~/api';
 import { ImageUploader } from '~/components/ui';
 import { colorPalette } from '~/constants/teams';
 
@@ -17,7 +18,7 @@ type Props = {
 export const TeamBasicInfoStep = ({ onNext }: Props) => {
   const { register, control, watch } = useFormContext<TeamFormType>();
   const colorInputRef = useRef<HTMLInputElement>(null);
-  const { data: units = [] } = useTeamUnits(watch('sportType'));
+  const { data: units = [] } = useQuery(teamQueries.units({ sportType: watch('sportType') }));
 
   const isValid = Boolean(watch('name').trim() && watch('unit').trim() && watch('teamColor'));
   const defaultPalette = [...colorPalette];

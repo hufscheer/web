@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { mutationOptions } from '@tanstack/react-query';
 
 import type { PlayerType } from './types';
 
@@ -11,34 +11,12 @@ export const postPlayers = (request: PlayerFormType) => {
   return fetcher.post<void>('players', { json: request });
 };
 
-export const useCreatePlayers = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: postPlayers,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: playerQueries.all });
-    },
-  });
-};
-
 type DeletePlayersPayload = {
   id: number;
 };
 
 const deletePlayers = ({ id }: DeletePlayersPayload) => {
   return fetcher.delete<void>(`players/${id}`, { json: null });
-};
-
-export const useDeletePlayers = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: deletePlayers,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: playerQueries.all });
-    },
-  });
 };
 
 type UpdatePlayersPayload = {
@@ -49,13 +27,23 @@ const patchPlayers = ({ id, ...request }: UpdatePlayersPayload) => {
   return fetcher.patch<void>(`players/${id}`, { json: request });
 };
 
-export const useUpdatePlayers = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: patchPlayers,
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: playerQueries.all });
-    },
-  });
+export const playerMutations = {
+  create: () =>
+    mutationOptions({
+      mutationFn: postPlayers,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: playerQueries.all }),
+    }),
+  update: () =>
+    mutationOptions({
+      mutationFn: patchPlayers,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: playerQueries.all }),
+    }),
+  delete: () =>
+    mutationOptions({
+      mutationFn: deletePlayers,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        client.invalidateQueries({ queryKey: playerQueries.all }),
+    }),
 };

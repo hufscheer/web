@@ -32,10 +32,6 @@ export type GameTeamType = {
   pkScore: number;
 };
 
-export type TeamDetailPayload = {
-  id: number;
-};
-
 export type TeamDetailType = TeamType & {
   teamId: number;
   winCount: number;

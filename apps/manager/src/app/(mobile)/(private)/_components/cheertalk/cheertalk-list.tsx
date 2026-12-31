@@ -1,9 +1,10 @@
 'use client';
 
 import { Button, Spinner, toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 
-import { type CheerTalkType, useUpdateCheerTalkBlock, useUpdateCheerTalkUnblock } from '~/api';
+import { type CheerTalkType, cheerTalkMutations } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 import CheerTalkCard from './cheertalk-card';
@@ -23,8 +24,8 @@ export const CheerTalkList = ({
   isFetchingNextPage,
   onLoadMore,
 }: CheerTalkListProps) => {
-  const { mutate: block } = useUpdateCheerTalkBlock();
-  const { mutate: unblock } = useUpdateCheerTalkUnblock();
+  const { mutate: block } = useMutation(cheerTalkMutations.block());
+  const { mutate: unblock } = useMutation(cheerTalkMutations.unblock());
   const [lastAccessedAt, setLastAccessedAt] = useState<string>(new Date(0).toISOString());
   const sentinelRef = useRef<HTMLDivElement>(null);
   const onLoadMoreRef = useRef(onLoadMore);

@@ -1,4 +1,4 @@
-import { queryOptions, useQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { MemberInfoType } from './types';
 
@@ -10,5 +10,3 @@ export const memberQueries = {
     queryFn: () => fetcher.get<MemberInfoType>('members/info'),
   }),
 };
-
-export const useMemberInfo = () => useQuery(memberQueries.info);

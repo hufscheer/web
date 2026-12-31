@@ -1,9 +1,10 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { Fragment } from 'react';
 
-import { useSuspenseGame, useSuspenseGameTimeline } from '~/api';
+import { gameQueries } from '~/api';
 import { TextRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/text-record';
 import { WinnerRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/winner-record';
 
@@ -15,8 +16,8 @@ type Props = {
 };
 
 export const TimelineTab = ({ gameId }: Props) => {
-  const { data: game } = useSuspenseGame({ gameId });
-  const { data } = useSuspenseGameTimeline({ gameId });
+  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
+  const { data } = useSuspenseQuery(gameQueries.timeline({ gameId }));
   const { timelines, winner } = data;
 
   if (timelines.length === 0)

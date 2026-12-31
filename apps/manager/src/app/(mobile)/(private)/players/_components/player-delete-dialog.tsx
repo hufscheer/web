@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
 import { toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 
-import { useDeletePlayers } from '~/api';
+import { playerMutations } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 type Props = {
@@ -14,7 +15,7 @@ type Props = {
 };
 
 export const PlayerDeleteDialog = ({ id, children, onSuccess, onError, onSettle }: Props) => {
-  const { mutateAsync } = useDeletePlayers();
+  const { mutateAsync } = useMutation(playerMutations.delete());
 
   const handlePlayerDelete = async (): Promise<void> => {
     try {

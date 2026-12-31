@@ -1,5 +1,5 @@
 import { getQueryClient } from '@hcc/api-base';
-import { infiniteQueryOptions, queryOptions, useSuspenseQuery } from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 
 import type { CheerTalkListResponse, CheerTalkPayload } from '../cheer-talks/types';
 import type { TimelinePayload, TimelineResponseType } from './timeline-types';
@@ -67,26 +67,5 @@ export const gameQueries = {
     }),
 };
 
-export const useSuspenseGame = (payload: GameDetailPayload) =>
-  useSuspenseQuery(gameQueries.detail(payload));
-
 export const fetchGame = (payload: GameDetailPayload) =>
   getQueryClient().query(gameQueries.detail(payload));
-
-export const useSuspenseGameCheer = (payload: GameCheerPayload) =>
-  useSuspenseQuery(gameQueries.cheer(payload));
-
-export const useSuspenseGameLineup = (payload: GameLineupPayload) =>
-  useSuspenseQuery(gameQueries.lineup(payload));
-
-export const useSuspenseGameQuarterScores = (payload: GameLineupPayload) =>
-  useSuspenseQuery(gameQueries.quarterScores(payload));
-
-export const useSuspenseGameTimeline = (payload: TimelinePayload) =>
-  useSuspenseQuery(gameQueries.timeline(payload));
-
-export const useSuspenseGameVideo = (payload: GameVideoPayload) =>
-  useSuspenseQuery(gameQueries.video(payload));
-
-export const useSuspenseGames = (payload: GameListPayload) =>
-  useSuspenseQuery(gameQueries.list(payload));

@@ -1,17 +1,12 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import type { ScoreType } from '~/api';
 
-import {
-  useCreateTimelinePK,
-  useCreateTimelineScore,
-  useSuspenseGameLineupPlaying,
-  useSuspenseLeague,
-  QUARTER_TYPE,
-} from '~/api';
+import { QUARTER_TYPE, gameQueries, leagueQueries, timelineMutations } from '~/api';
 import {
   type SelectOption,
   usePlayerSelection,
@@ -40,10 +35,12 @@ type Params = {
 };
 
 export function useAddScoreForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: lineup } = useSuspenseGameLineupPlaying({ gameId });
-  const { mutate: createScore, isPending: isScorePending } = useCreateTimelineScore({ gameId });
-  const { mutate: createPK, isPending: isPKPending } = useCreateTimelinePK({ gameId });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
+  const { data: lineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const { mutate: createScore, isPending: isScorePending } = useMutation(
+    timelineMutations.createScore(),
+  );
+  const { mutate: createPK, isPending: isPKPending } = useMutation(timelineMutations.createPK());
 
   const picker = usePlayerSelection(lineup);
   const [quarter, setQuarter] = useState<string | null>(null);

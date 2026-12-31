@@ -1,11 +1,9 @@
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import type { GameFormType, useSuspenseLeagueTeams } from '~/api';
+import type { GameFormType, LeagueTeamType } from '~/api';
 
-type Team = ReturnType<typeof useSuspenseLeagueTeams>['data'][number];
-
-export const useTeamSelectHandler = (teams: Team[]) => {
+export const useTeamSelectHandler = (teams: LeagueTeamType[]) => {
   const { setValue } = useFormContext<GameFormType>();
 
   return useCallback(

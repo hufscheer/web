@@ -1,9 +1,10 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { Fragment } from 'react';
 
-import { useSuspenseGame, useSuspenseGameTimeline } from '~/api';
+import { gameQueries } from '~/api';
 import { getProgressSemantics } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
 import { TextRecord } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/text-record';
 import { useTimelineDeleteMode } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
@@ -16,8 +17,8 @@ type Props = {
 
 export const Timeline = ({ gameId }: Props) => {
   const { isDeleteMode } = useTimelineDeleteMode();
-  const { data: game } = useSuspenseGame({ gameId });
-  const { data } = useSuspenseGameTimeline({ gameId });
+  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
+  const { data } = useSuspenseQuery(gameQueries.timeline({ gameId }));
   const { timelines } = data;
   if (timelines.length === 0)
     return (

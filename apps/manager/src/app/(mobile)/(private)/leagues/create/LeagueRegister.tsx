@@ -2,11 +2,12 @@
 
 import { AddIcon, CloseIcon } from '@hcc/icons';
 import { Button, Input, Typography } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { Drawer } from 'vaul';
 
-import { type LeagueFormType, useCreateLeagues } from '~/api';
+import { type LeagueFormType, leagueMutations } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 import { SelectTeam } from '../_components/select-team';
@@ -30,7 +31,7 @@ const LeagueRegister = ({ onPrev, round, leagueInfoForm, initialTeams = [], onSu
   const [value, setValue] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [registeredTeams, setRegisteredTeams] = useState<RegisteredTeam[]>(initialTeams);
-  const { mutate, isPending } = useCreateLeagues();
+  const { mutate, isPending } = useMutation(leagueMutations.create());
   const maxTeams = useMemo(() => round ?? 100, [round]);
 
   const isEditMode = !!onSubmit;

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 
 import { toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 
-import { useDeleteTeams } from '~/api';
+import { teamMutations } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 type Props = {
@@ -14,7 +15,7 @@ type Props = {
 };
 
 export const TeamDeleteDialog = ({ id, children, onSuccess, onError, onSettle }: Props) => {
-  const { mutateAsync } = useDeleteTeams();
+  const { mutateAsync } = useMutation(teamMutations.delete());
 
   const handleTeamDelete = async (): Promise<void> => {
     try {

@@ -1,10 +1,11 @@
 'use client';
 import Conveyer from '@egjs/conveyer';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 
 import type { SportType } from '~/api';
 
-import { useSuspenseTeamUnitAvailability } from '~/api';
+import { teamQueries } from '~/api';
 import { FilterBadge } from '~/components/ui';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
@@ -17,10 +18,12 @@ export const TeamFilter = ({ sport }: { sport: SportType }) => {
   const { selected, toggle, filterUnits } = useTeamUnits();
   const { organizationId } = useOrganizationId();
 
-  const { data: unitAvailability } = useSuspenseTeamUnitAvailability({
-    sportType: sport,
-    organizationId,
-  });
+  const { data: unitAvailability } = useSuspenseQuery(
+    teamQueries.units({
+      sportType: sport,
+      organizationId,
+    }),
+  );
 
   // 종목 전환 시 hasTeam: false 된 항목 선택 해제
   useEffect(() => {

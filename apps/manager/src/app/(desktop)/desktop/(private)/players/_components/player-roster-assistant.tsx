@@ -1,12 +1,12 @@
 'use client';
 
 import { HCCBigLogo } from '@hcc/icons';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 import type { CheckDuplicateNLResponse } from '~/api';
 
-import { postPlayers, useCheckDuplicateNL, useParseNL, playerQueries } from '~/api';
+import { postPlayers, playerQueries, nlMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { RosterTextInput } from '~/app/(desktop)/desktop/(private)/teams/_components/roster-text-input';
@@ -24,8 +24,8 @@ type CheckedPlayer = CheckDuplicateNLResponse['players'][number];
 export const PlayerRosterAssistant = ({ onClose }: Props) => {
   const qc = useQueryClient();
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: parseRoster } = useParseNL();
-  const { mutateAsync: checkDuplicates } = useCheckDuplicateNL();
+  const { mutateAsync: parseRoster } = useMutation(nlMutations.parse());
+  const { mutateAsync: checkDuplicates } = useMutation(nlMutations.checkDuplicate());
 
   const [text, setText] = useState('');
   const [checked, setChecked] = useState<CheckedPlayer[] | null>(null);

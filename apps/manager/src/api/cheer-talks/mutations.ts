@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { mutationOptions } from '@tanstack/react-query';
 
 import { fetcher } from '../fetcher';
 import { gameQueries } from '../games/queries';
@@ -12,23 +12,21 @@ type ModerateCheerTalkPayload = {
   gameId?: number;
 };
 
-const useModerateCheerTalk = (action: 'block' | 'unblock') => {
-  const qc = useQueryClient();
-
-  return useMutation({
+const moderateCheerTalk = (action: 'block' | 'unblock') =>
+  mutationOptions({
     mutationFn: ({ leagueId, cheerTalkId }: ModerateCheerTalkPayload) =>
       fetcher.patch<void>(`cheer-talks/${leagueId}/${cheerTalkId}/${action}`),
-    onSuccess: async (_data, { gameId }) => {
+    onSuccess: (_data, { gameId }, _onMutateResult, { client }) => {
       const staleKeys = [
         cheerTalkQueries.all,
         ...leagueQueries.allCheerTalks,
         ...(gameId ? gameQueries.allCheerTalks : []),
       ];
-      await Promise.all(staleKeys.map((queryKey) => qc.invalidateQueries({ queryKey })));
+      return Promise.all(staleKeys.map((queryKey) => client.invalidateQueries({ queryKey })));
     },
   });
+
+export const cheerTalkMutations = {
+  block: () => moderateCheerTalk('block'),
+  unblock: () => moderateCheerTalk('unblock'),
 };
-
-export const useUpdateCheerTalkBlock = () => useModerateCheerTalk('block');
-
-export const useUpdateCheerTalkUnblock = () => useModerateCheerTalk('unblock');

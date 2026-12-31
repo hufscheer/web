@@ -1,6 +1,7 @@
 'use client';
 
 import { tokens, Typography, toast } from '@hcc/ui';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { debounce } from 'es-toolkit/function';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -8,9 +9,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type GameCheerType,
   type GameTeamType,
-  useSuspenseGame,
-  useSuspenseGameCheer,
-  useUpdateGameCheer,
+  gameQueries,
+  gameMutations,
+  handleHTTPError,
 } from '~/api';
 import { cn } from '~/utils/cn';
 
@@ -19,8 +20,8 @@ type Props = {
 };
 
 export const CheerVS = ({ gameId }: Props) => {
-  const { data: gameData } = useSuspenseGame({ gameId });
-  const { data: cheerData } = useSuspenseGameCheer({ gameId });
+  const { data: gameData } = useSuspenseQuery(gameQueries.detail({ gameId }));
+  const { data: cheerData } = useSuspenseQuery(gameQueries.cheer({ gameId }));
 
   const [homeTeamCheer, awayTeamCheer] = cheerData;
   const [homeTeam, awayTeam] = gameData.gameTeams;
@@ -115,7 +116,15 @@ const CheerTeamBox = ({
   const [pendingCount, setPendingCount] = useState(0);
   const [inflightCount, setInflightCount] = useState(0);
   const pendingCountRef = useRef(0);
-  const { mutate, isPending } = useUpdateGameCheer();
+  const { mutate, isPending } = useMutation({
+    ...gameMutations.cheer(),
+    onError: (error) =>
+      handleHTTPError(error, (status) => {
+        if (status === 400) return '잘못된 응원 요청이에요';
+        if (status === 429) return '메시지를 너무 많이 보내고 있어요. 잠시 후 다시 시도해 주세요.';
+        return '응원에 실패했어요. 다시 시도해 주세요';
+      }),
+  });
 
   const updateGameCheer = useCallback(() => {
     const countToSubmit = pendingCountRef.current;
@@ -190,7 +199,7 @@ const CheerTeamBox = ({
   return (
     <button
       className={cn(
-        'center-y relative h-14 w-full cursor-pointer gap-3 rounded-xl p-3 transition-all duration-150 active:scale-[0.995]',
+        'relative center-y h-14 w-full cursor-pointer gap-3 rounded-xl p-3 transition-all duration-150 active:scale-[0.995]',
         !isFinished && 'active:scale-[0.995]',
         isFinished && 'cursor-default',
 

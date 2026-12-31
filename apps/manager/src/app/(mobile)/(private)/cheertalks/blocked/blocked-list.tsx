@@ -1,6 +1,8 @@
 'use client';
 
-import { useSuspenseInfiniteCheerTalkBlock } from '~/api';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+
+import { cheerTalkQueries } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 
 export const BlockedList = () => {
@@ -9,7 +11,7 @@ export const BlockedList = () => {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
-  } = useSuspenseInfiniteCheerTalkBlock({ cursor: 0, size: 10 });
+  } = useSuspenseInfiniteQuery(cheerTalkQueries.blockedInfinite({ size: 10 }));
 
   return (
     <CheerTalkList

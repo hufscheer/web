@@ -3,13 +3,14 @@
 import { ChevronForwardIcon } from '@hcc/icons';
 import { Badge, Button, Typography } from '@hcc/ui';
 import NumberFlow from '@number-flow/react';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
 import type { GameListType, SportType } from '~/api';
 
-import { useLeagueCheerCount, useSuspenseLeagueRecentGames } from '~/api';
+import { leagueQueries } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { GameCard } from '~/components/ui';
@@ -19,10 +20,12 @@ import { useTracker } from '~/hooks/useTracker';
 
 export const RecentTab = () => {
   const { organizationId } = useOrganizationId();
-  const { data: recentGames } = useSuspenseLeagueRecentGames({
-    sportType: SPORT_TYPE,
-    organizationId,
-  });
+  const { data: recentGames } = useSuspenseQuery(
+    leagueQueries.recentGames({
+      sportType: SPORT_TYPE,
+      organizationId,
+    }),
+  );
 
   const displayedLeagues = recentGames.filter(
     (league) =>
@@ -187,10 +190,10 @@ interface CheerCountBadgeProps {
 }
 
 const CheerCountBadge = ({ hasPlayingGames, leagueId }: CheerCountBadgeProps) => {
-  const { data } = useLeagueCheerCount(
-    { leagueId },
-    { refetchInterval: hasPlayingGames ? 10000 : false },
-  );
+  const { data } = useQuery({
+    ...leagueQueries.cheerCount({ leagueId }),
+    refetchInterval: hasPlayingGames ? 10000 : false,
+  });
 
   if (!data) return null;
 

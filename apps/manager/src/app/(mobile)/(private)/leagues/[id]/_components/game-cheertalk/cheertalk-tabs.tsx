@@ -1,12 +1,15 @@
 'use client';
 
-import { useSuspenseInfiniteGamesCheerTalks, useSuspenseInfiniteGamesCheerTalkReport } from '~/api';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+
+import { gameQueries } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 import { CheerTalkTabs as CheerTalkTabsBase } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-tabs';
 
 const AllContent = ({ gameId, leagueId }: { gameId: number; leagueId: number }) => {
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useSuspenseInfiniteGamesCheerTalks({ gameId, cursor: 0, size: 10 });
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
+    gameQueries.cheerTalksInfinite({ gameId, cursor: 0, size: 10 }),
+  );
   const cheerTalks = data.map((t) => ({ ...t, leagueId, gameId }));
   return (
     <CheerTalkList
@@ -20,8 +23,9 @@ const AllContent = ({ gameId, leagueId }: { gameId: number; leagueId: number }) 
 };
 
 const ReportedContent = ({ gameId, leagueId }: { gameId: number; leagueId: number }) => {
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } =
-    useSuspenseInfiniteGamesCheerTalkReport({ gameId, cursor: 0, size: 10 });
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
+    gameQueries.cheerTalksReportedInfinite({ gameId, cursor: 0, size: 10 }),
+  );
   const cheerTalks = data.map((t) => ({ ...t, leagueId, gameId }));
   return (
     <CheerTalkList

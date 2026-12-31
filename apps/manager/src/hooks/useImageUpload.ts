@@ -1,4 +1,6 @@
-import { useGeneratePresignedUrl, useUploadImage } from '~/api';
+import { useMutation } from '@tanstack/react-query';
+
+import { uploadMutations } from '~/api';
 import { UserFacingError } from '~/utils/http-error';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -18,8 +20,8 @@ export const ACCEPTED_IMAGE_TYPES = [...new Set(Object.values(CONTENT_TYPE_BY_EX
 );
 
 export const useImageUpload = () => {
-  const { mutateAsync: generatePresignedUrl } = useGeneratePresignedUrl();
-  const { mutateAsync: upload } = useUploadImage();
+  const { mutateAsync: generatePresignedUrl } = useMutation(uploadMutations.generatePresignedUrl());
+  const { mutateAsync: upload } = useMutation(uploadMutations.uploadImage());
 
   const uploadImage = async (file: File): Promise<string> => {
     const extension = file.name.split('.').pop()?.toLowerCase() ?? '';

@@ -24,7 +24,12 @@
     "eslint/dot-notation": "off",
     "typescript/ban-types": "off",
     "unicorn/no-array-for-each": "off",
-    "eslint/no-console": ["error", { "allow": ["warn", "error"] }],
+    "eslint/no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
     "react/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
     "typescript/no-unused-vars": [
@@ -65,6 +70,46 @@
           "error",
           {
             "paths": [
+              {
+                "name": "ky",
+                "message": "요청은 'src/api'의 fetcher로, HTTPError는 '@hcc/api-base'에서 가져오세요."
+              }
+            ],
+            "patterns": [
+              {
+                "regex": "^\\.\\./\\.\\.(/|$)",
+                "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              },
+              {
+                "regex": "^(~|\\.\\.?)/api/",
+                "message": "API 레이어 밖에서는 '~/api'에서, 안에서는 상대 경로로 import하세요. fetcher는 'src/api' 안에서만 씁니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/*/src/api/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@tanstack/react-query",
+                "importNames": [
+                  "useQuery",
+                  "useSuspenseQuery",
+                  "useInfiniteQuery",
+                  "useSuspenseInfiniteQuery",
+                  "useQueries",
+                  "useSuspenseQueries",
+                  "useMutation",
+                  "useQueryClient"
+                ],
+                "message": "'src/api'에는 queryOptions, mutationOptions만 정의하고 훅은 쓰는 쪽에서 부르세요. docs/API.md 참고."
+              },
               {
                 "name": "ky",
                 "message": "요청은 'src/api'의 fetcher로, HTTPError는 '@hcc/api-base'에서 가져오세요."

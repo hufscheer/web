@@ -2,16 +2,12 @@
 
 import { AddCircleIcon, CancelIcon } from '@hcc/icons';
 import { Button, toast } from '@hcc/ui';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { ScoreType } from '~/api';
 
-import {
-  useCreateTimelineScore,
-  useSuspenseGameLineupPlaying,
-  useSuspenseLeague,
-  QUARTER_TYPE,
-} from '~/api';
+import { QUARTER_TYPE, gameQueries, leagueQueries, timelineMutations } from '~/api';
 import { usePlayerSelection } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-player-selection';
 import { ScoreSelector, TeamSegmentedControl } from '~/components/ui';
 import { InputSelect } from '~/components/ui/input-select';
@@ -53,11 +49,9 @@ type Props = {
 };
 
 export default function BasketballAddScoreSheet({ leagueId, gameId, onClose }: Props) {
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: lineup } = useSuspenseGameLineupPlaying({ gameId });
-  const { mutate: createScore, isPending } = useCreateTimelineScore({
-    gameId,
-  });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
+  const { data: lineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const { mutate: createScore, isPending } = useMutation(timelineMutations.createScore());
 
   const { teamId, playerId, playerOptions, isDisabled, onChangeTeam, onChangePlayer } =
     usePlayerSelection(lineup);

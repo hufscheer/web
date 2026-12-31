@@ -1,13 +1,14 @@
 'use client';
 
 import { CloseIcon, HCCBigLogo } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import type { NLPlayerInput, NLPlayerStatus, ParseFailedLine } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { useCheckDuplicateNL, useExecuteNL, useParseNL, useProcessNL, useRegisterNL } from '~/api';
+import { nlMutations } from '~/api';
 import { Badge } from '~/app/(desktop)/_components/ui/badge';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText } from '~/app/(desktop)/_components/ui/field';
@@ -67,11 +68,11 @@ export const RosterAssistant = ({
   const [excluded, setExcluded] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const { mutateAsync: parseRoster } = useParseNL();
-  const { mutateAsync: checkDuplicates } = useCheckDuplicateNL();
-  const { mutateAsync: processRoster } = useProcessNL();
-  const { mutateAsync: executeRoster } = useExecuteNL();
-  const { mutateAsync: registerTeam } = useRegisterNL();
+  const { mutateAsync: parseRoster } = useMutation(nlMutations.parse());
+  const { mutateAsync: checkDuplicates } = useMutation(nlMutations.checkDuplicate());
+  const { mutateAsync: processRoster } = useMutation(nlMutations.process());
+  const { mutateAsync: executeRoster } = useMutation(nlMutations.execute());
+  const { mutateAsync: registerTeam } = useMutation(nlMutations.register());
 
   const selected = players.filter((p) => !excluded.includes(p.studentNumber));
   const targetName = target.kind === 'existing-team' ? target.teamName : target.team.name;

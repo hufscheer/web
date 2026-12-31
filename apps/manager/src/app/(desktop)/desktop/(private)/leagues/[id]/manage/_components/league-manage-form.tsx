@@ -1,12 +1,13 @@
 'use client';
 
 import { CheckSmallIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import type { League, Team } from '~/app/(desktop)/_types';
 
-import { useDeleteLeagueTeams, useUpdateLeagues, useUpdateLeagueTeams } from '~/api';
+import { leagueMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
   ErrorText,
@@ -42,9 +43,9 @@ export const LeagueManageForm = ({
 }: Props) => {
   const router = useRouter();
   const { toasts, push } = useToasts();
-  const { mutateAsync: updateLeague } = useUpdateLeagues();
-  const { mutateAsync: addLeagueTeams } = useUpdateLeagueTeams();
-  const { mutateAsync: removeLeagueTeams } = useDeleteLeagueTeams();
+  const { mutateAsync: updateLeague } = useMutation(leagueMutations.update());
+  const { mutateAsync: addLeagueTeams } = useMutation(leagueMutations.addTeams());
+  const { mutateAsync: removeLeagueTeams } = useMutation(leagueMutations.deleteTeams());
 
   const [name, setName] = useState(league.name);
   const [startAt, setStartAt] = useState(toDateInput(league.startAt));

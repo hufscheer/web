@@ -1,8 +1,9 @@
 'use client';
 import { Spinner } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { type GameCheerTalkWithTeamInfo, useSuspenseGame } from '~/api';
+import { type GameCheerTalkWithTeamInfo, gameQueries } from '~/api';
 import { NoticeBanner } from '~/app/org/[orgId]/_components/NoticeBanner';
 import { useChatScroll } from '~/app/org/[orgId]/_hooks/useChatScroll';
 import { useNewMessageNotifier } from '~/app/org/[orgId]/_hooks/useNewMessageNotifier';
@@ -30,7 +31,7 @@ export const CheerTalkList = ({
   isFetching,
   isFetchingNextPage,
 }: CheerTalkListProps) => {
-  const { data: game } = useSuspenseGame({ gameId });
+  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const notice = useNoticeBanner(gameId);
 
   const messages = useMemo(

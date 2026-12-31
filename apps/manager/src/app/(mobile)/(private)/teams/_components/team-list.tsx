@@ -2,12 +2,13 @@
 
 import { ChevronForwardIcon, DeleteForeverIcon } from '@hcc/icons';
 import { Typography } from '@hcc/ui';
+import { useQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import type { SportType } from '~/api';
 
-import { useManagerTeams, useTeamUnits } from '~/api';
+import { teamQueries } from '~/api';
 import { routes } from '~/constants/routes';
 
 import { TeamDeleteDialog } from './team-delete-dialog';
@@ -18,11 +19,11 @@ type Props = {
 };
 
 export const TeamList = ({ edit, sportType }: Props) => {
-  const { data: units = [] } = useTeamUnits(sportType);
-  const { data = [] } = useManagerTeams(
-    units.map((u) => u.unitName),
-    sportType,
-  );
+  const { data: units = [] } = useQuery(teamQueries.units({ sportType }));
+  const { data = [] } = useQuery({
+    ...teamQueries.managerList({ units: units.map((u) => u.unitName), sportType }),
+    enabled: units.length > 0,
+  });
 
   return (
     <div className="column h-full gap-3 overflow-y-auto px-5 pt-5 pb-[92px]">

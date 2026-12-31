@@ -2,11 +2,12 @@
 
 import { SportsAndOutdoorsIcon, TradeIcon } from '@hcc/icons';
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import { Fragment } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import { type TimelineRecordType, useSuspenseGameTimeline } from '~/api';
+import { type TimelineRecordType, gameQueries } from '~/api';
 import { useSuspenseGameTeamInfo } from '~/app/org/[orgId]/_hooks/useGameTeamInfo';
 
 type Props = {
@@ -18,7 +19,7 @@ type AnyReplacementRecord = Extract<TimelineRecordType, { type: 'SOCCER_REPLACEM
 type OwnGoalRecord = Extract<TimelineRecordType, { type: 'OWN_GOAL' }>;
 
 export const CheerTalkTimeline = ({ gameId }: Props) => {
-  const { data } = useSuspenseGameTimeline({ gameId });
+  const { data } = useSuspenseQuery(gameQueries.timeline({ gameId }));
   const { getTeamInfo } = useSuspenseGameTeamInfo(gameId);
 
   if (data.timelines.length === 0) return null;
@@ -64,7 +65,7 @@ const Score = ({ record }: { record: ScoreRecord }) => {
         {recordedAt}'
       </Typography>
 
-      <div className="center-y absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 gap-2">
+      <div className="absolute top-1/2 left-1/2 center-y -translate-x-1/2 -translate-y-1/2 gap-2">
         <SportsAndOutdoorsIcon className="text-white" size={18} />
         <div className="column-center-x">
           <Typography color={tokens.color.white} fontSize={12} weight="medium">
@@ -97,7 +98,7 @@ const OwnGoal = ({ record }: { record: OwnGoalRecord }) => {
         {recordedAt}'
       </Typography>
 
-      <div className="center-y absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 gap-2">
+      <div className="absolute top-1/2 left-1/2 center-y -translate-x-1/2 -translate-y-1/2 gap-2">
         <SportsAndOutdoorsIcon className="text-[var(--color-danger-600)]" size={18} />
         <div className="column-center-x">
           <Typography color={tokens.color.white} fontSize={12} weight="medium">
@@ -130,7 +131,7 @@ const Replacement = ({ record }: { record: AnyReplacementRecord }) => {
         {recordedAt}'
       </Typography>
 
-      <div className="center-y absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 gap-2">
+      <div className="absolute top-1/2 left-1/2 center-y -translate-x-1/2 -translate-y-1/2 gap-2">
         <TradeIcon size={18} />
         <div className="column-center-x">
           <Typography color={tokens.color.white} fontSize={12} weight="medium">

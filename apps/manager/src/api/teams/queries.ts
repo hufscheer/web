@@ -1,7 +1,7 @@
-import { queryOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { PlayerType } from '../players/types';
-import type { TeamDetailPayload, TeamDetailType, TeamType, TeamUnitType } from './types';
+import type { TeamDetailType, TeamType, TeamUnitType } from './types';
 
 import { fetcher } from '../fetcher';
 
@@ -36,23 +36,3 @@ export const teamQueries = {
       },
     }),
 };
-
-export const useSuspenseManagerAllTeams = () => useSuspenseQuery(teamQueries.manager);
-
-export const useManagerTeams = (units: string[], sportType: string) =>
-  useQuery({
-    ...teamQueries.managerList({ units, sportType }),
-    enabled: units.length > 0,
-  });
-
-export const useSuspenseTeam = ({ id }: TeamDetailPayload) =>
-  useSuspenseQuery(teamQueries.detail({ id }));
-
-/** 고른 팀이 없으면(`teamId` 가 null) 요청하지 않는다. */
-export const useTeamPlayers = (teamId: number | null) =>
-  useQuery({ ...teamQueries.teamplayers({ id: teamId ?? 0 }), enabled: teamId !== null });
-
-export const useTeamUnits = (sportType: string) => useQuery(teamQueries.units({ sportType }));
-
-export const useSuspenseTeamUnits = (sportType: string) =>
-  useSuspenseQuery(teamQueries.units({ sportType }));

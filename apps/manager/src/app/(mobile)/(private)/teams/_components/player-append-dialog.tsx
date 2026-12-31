@@ -1,10 +1,11 @@
 import { CheckSmallIcon } from '@hcc/icons';
 import { tokens, Modal, Typography, Skeleton } from '@hcc/ui';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { Fragment, type ReactNode, Suspense, useCallback, useState } from 'react';
 
 import type { PlayerType } from '~/api';
 
-import { useSuspenseInfinitePlayers } from '~/api';
+import { playerQueries } from '~/api';
 import { useDebounce, useIntersectionObserver } from '~/hooks';
 
 export type SelectedPlayer = Pick<PlayerType, 'playerId' | 'name' | 'studentNumber'>;
@@ -83,12 +84,14 @@ interface PlayerListProps {
 }
 
 const PlayerList = ({ name, onPlayerClick, selectedPlayerIds }: PlayerListProps) => {
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfinitePlayers({
-    cursor: 0,
-    size: 20,
-    name,
-    studentNumber: '',
-  });
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
+    playerQueries.infinite({
+      cursor: 0,
+      size: 20,
+      name,
+      studentNumber: '',
+    }),
+  );
 
   const handleIntersect = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();

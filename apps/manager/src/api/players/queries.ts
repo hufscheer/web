@@ -1,11 +1,4 @@
-import {
-  type InfiniteData,
-  infiniteQueryOptions,
-  queryOptions,
-  useQuery,
-  useSuspenseInfiniteQuery,
-  useSuspenseQuery,
-} from '@tanstack/react-query';
+import { type InfiniteData, infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 
 import type {
   PlayerDetailPayload,
@@ -45,15 +38,3 @@ export const playerQueries = {
       queryFn: () => fetcher.get<PlayerListResponse>('players', { searchParams: payload }),
     }),
 };
-
-export const useSuspensePlayer = (payload: PlayerDetailPayload) =>
-  useSuspenseQuery(playerQueries.detail(payload));
-
-export const usePlayerSearch = (payload: PlayerSearchPayload, { enabled }: { enabled: boolean }) =>
-  useQuery({ ...playerQueries.search(payload), enabled });
-
-export const useSuspensePlayerSearch = (payload: PlayerSearchPayload) =>
-  useSuspenseQuery(playerQueries.search(payload));
-
-export const useSuspenseInfinitePlayers = (payload: PlayerListPayload) =>
-  useSuspenseInfiniteQuery(playerQueries.infinite(payload));

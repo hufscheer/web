@@ -1,6 +1,8 @@
 'use client';
 
-import { useSuspenseInfiniteCheerTalkReport, useSuspenseInfiniteCheerTalks } from '~/api';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
+
+import { cheerTalkQueries } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 import { CheerTalkTabs as CheerTalkTabsBase } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-tabs';
 
@@ -10,7 +12,7 @@ const AllContent = () => {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
-  } = useSuspenseInfiniteCheerTalks({ cursor: 0, size: 10 });
+  } = useSuspenseInfiniteQuery(cheerTalkQueries.listInfinite({ size: 10 }));
   return (
     <CheerTalkList
       cheerTalks={cheerTalks}
@@ -28,7 +30,7 @@ const ReportedContent = () => {
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
-  } = useSuspenseInfiniteCheerTalkReport({ cursor: 0, size: 10 });
+  } = useSuspenseInfiniteQuery(cheerTalkQueries.reportedInfinite({ size: 10 }));
   return (
     <CheerTalkList
       cheerTalks={cheerTalks}

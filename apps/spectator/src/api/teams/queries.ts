@@ -1,5 +1,5 @@
 import { getQueryClient } from '@hcc/api-base';
-import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { GameType } from '../games/types';
 import type {
@@ -60,31 +60,5 @@ export const teamQueries = {
     }),
 };
 
-export const useTeamWithSummaryPlaceholder = (payload: TeamDetailPayload) => {
-  const queryClient = useQueryClient();
-
-  return useQuery({
-    ...teamQueries.detail(payload),
-    placeholderData: () =>
-      queryClient
-        .getQueriesData<TeamSummaryType[]>({ queryKey: teamQueries.allSummary })
-        .flatMap(([, summaries]) => summaries ?? [])
-        .find((summary) => summary.teamDetail.teamId === payload.id)?.teamDetail,
-    throwOnError: true,
-  });
-};
-
 export const fetchTeam = (payload: TeamDetailPayload) =>
   getQueryClient().query(teamQueries.detail(payload));
-
-export const useSuspenseTeamGames = (payload: TeamGamesPayload) =>
-  useSuspenseQuery(teamQueries.games(payload));
-
-export const useSuspenseTeamPlayers = (payload: TeamDetailPayload) =>
-  useSuspenseQuery(teamQueries.players(payload));
-
-export const useSuspenseTeamUnitAvailability = (payload: TeamUnitsPayload) =>
-  useSuspenseQuery(teamQueries.units(payload));
-
-export const useSuspenseTeamsSummary = (payload: TeamListPayload) =>
-  useSuspenseQuery(teamQueries.summary(payload));

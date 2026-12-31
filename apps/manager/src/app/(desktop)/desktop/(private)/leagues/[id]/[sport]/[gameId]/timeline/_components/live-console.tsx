@@ -1,12 +1,12 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 
 import type { ProgressAvailableAction, QuarterScoreType } from '~/api';
 import type { Game, Lineup, LineupPlayer, TimelineRecord } from '~/app/(desktop)/_types';
 
-import { useDeleteTimeline, gameQueries } from '~/api';
+import { gameQueries, timelineMutations } from '~/api';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { withFoulCounts } from '~/app/(desktop)/_utils/foul-count';
@@ -61,7 +61,7 @@ export const LiveConsole = ({
   const qc = useQueryClient();
   const [homeTeam, awayTeam] = game.gameTeams;
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: removeTimeline } = useDeleteTimeline({ gameId: game.gameId });
+  const { mutateAsync: removeTimeline } = useMutation(timelineMutations.delete());
 
   // 저장 중에만 화면에 먼저 덧씌운다. 저장이 끝나면 걷어내고 서버 값을 그린다
   const [optimisticRecords, setOptimisticRecords] = useState<TimelineRecord[]>([]);

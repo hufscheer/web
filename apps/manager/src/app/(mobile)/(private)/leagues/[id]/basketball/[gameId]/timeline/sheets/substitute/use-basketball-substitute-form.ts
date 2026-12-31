@@ -2,18 +2,13 @@
 
 import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import type { ReplacementType } from '~/api';
 import type { SelectOption } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-player-selection';
 
-import {
-  useCreateTimelineReplacement,
-  useSuspenseGameLineup,
-  useSuspenseGameLineupPlaying,
-  useSuspenseLeague,
-  QUARTER_TYPE,
-} from '~/api';
+import { QUARTER_TYPE, gameQueries, leagueQueries, timelineMutations } from '~/api';
 
 const QUARTER_LABELS: Partial<Record<keyof typeof QUARTER_TYPE, string>> = {
   FIRST_QUARTER: '1쿼터',
@@ -34,10 +29,12 @@ type Params = {
 };
 
 export function useBasketballSubstituteForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: lineup } = useSuspenseGameLineup({ gameId });
-  const { data: playingLineup } = useSuspenseGameLineupPlaying({ gameId });
-  const { mutate: createReplacement, isPending } = useCreateTimelineReplacement({ gameId });
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
+  const { data: lineup } = useSuspenseQuery(gameQueries.lineup({ gameId }));
+  const { data: playingLineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const { mutate: createReplacement, isPending } = useMutation(
+    timelineMutations.createReplacement(),
+  );
 
   const [quarter, setQuarter] = useState<string | null>(null);
   const [teamId, setTeamId] = useState<number | null>(lineup[0]?.gameTeamId ?? null);

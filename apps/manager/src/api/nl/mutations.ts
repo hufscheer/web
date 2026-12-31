@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { mutationOptions } from '@tanstack/react-query';
 
 import type {
   CheckDuplicateNLResponse,
@@ -24,29 +24,8 @@ const postCheckDuplicateNL = (payload: { players: NLPlayerInput[] }) => {
   return fetcher.post<CheckDuplicateNLResponse>(`nl/check-duplicates`, { json: payload });
 };
 
-export const useCheckDuplicateNL = () => {
-  return useMutation({
-    mutationFn: postCheckDuplicateNL,
-  });
-};
-
 const postExecuteNL = (payload: ExecuteNLPayload) => {
   return fetcher.post<ExecuteNLResponse>('nl/execute', { json: payload });
-};
-
-export const useExecuteNL = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: postExecuteNL,
-    onSuccess: async () => {
-      await Promise.all([
-        qc.invalidateQueries({ queryKey: teamQueries.all }),
-        qc.invalidateQueries({ queryKey: playerQueries.all }),
-        qc.invalidateQueries({ queryKey: leagueQueries.all }),
-      ]);
-    },
-  });
 };
 
 // fetcher 는 Content-Type: application/json 을 기본으로 붙인다. multipart 는 boundary 가 붙은 값을
@@ -65,46 +44,40 @@ const postExtractNL = ({ file }: ExtractNLPayload) => {
   });
 };
 
-export const useExtractNL = () => {
-  return useMutation({
-    mutationFn: postExtractNL,
-  });
-};
-
 const postParseNL = (payload: ParseNLPayload) => {
   return fetcher.post<ParseNLResponse>(`nl/parse`, { json: payload });
-};
-
-export const useParseNL = () => {
-  return useMutation({
-    mutationFn: postParseNL,
-  });
 };
 
 const postProcessNL = (payload: ProcessNLPayload) => {
   return fetcher.post<ProcessNLResponse>('nl/process', { json: payload });
 };
 
-export const useProcessNL = () => {
-  return useMutation({
-    mutationFn: postProcessNL,
-  });
-};
-
 const postRegisterNL = (payload: RegisterNLPayload) => {
   return fetcher.post<RegisterNLResponse>(`nl/register-team`, { json: payload });
 };
 
-export const useRegisterNL = () => {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: postRegisterNL,
-    onSuccess: async () => {
-      await Promise.all([
-        qc.invalidateQueries({ queryKey: teamQueries.all }),
-        qc.invalidateQueries({ queryKey: playerQueries.all }),
-      ]);
-    },
-  });
+export const nlMutations = {
+  parse: () => mutationOptions({ mutationFn: postParseNL }),
+  process: () => mutationOptions({ mutationFn: postProcessNL }),
+  extract: () => mutationOptions({ mutationFn: postExtractNL }),
+  checkDuplicate: () => mutationOptions({ mutationFn: postCheckDuplicateNL }),
+  register: () =>
+    mutationOptions({
+      mutationFn: postRegisterNL,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        Promise.all([
+          client.invalidateQueries({ queryKey: teamQueries.all }),
+          client.invalidateQueries({ queryKey: playerQueries.all }),
+        ]),
+    }),
+  execute: () =>
+    mutationOptions({
+      mutationFn: postExecuteNL,
+      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
+        Promise.all([
+          client.invalidateQueries({ queryKey: teamQueries.all }),
+          client.invalidateQueries({ queryKey: playerQueries.all }),
+          client.invalidateQueries({ queryKey: leagueQueries.all }),
+        ]),
+    }),
 };

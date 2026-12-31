@@ -1,8 +1,9 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { type GameStateType, useSuspenseGames, useSuspenseLeague } from '~/api';
+import { type GameStateType, gameQueries, leagueQueries } from '~/api';
 import { GameCard } from '~/app/(mobile)/(private)/_components/game-card';
 
 type Props = {
@@ -11,8 +12,8 @@ type Props = {
 };
 
 export const GameList = ({ id, state }: Props) => {
-  const { data } = useSuspenseGames({ league_id: id, state, size: 100 });
-  const { data: league } = useSuspenseLeague({ leagueId: id });
+  const { data } = useSuspenseQuery(gameQueries.list({ league_id: id, state, size: 100 }));
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId: id }));
 
   return (
     <div>

@@ -1,12 +1,13 @@
 'use client';
 
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
 import type { SportType } from '~/api';
 
-import { type GameStateType, useSuspenseGames } from '~/api';
+import { type GameStateType, gameQueries } from '~/api';
 import { GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
@@ -27,14 +28,16 @@ const GameListContent = ({
   selectedTeams,
   thirdPlaceMatch,
 }: Props & { state: GameStateType }) => {
-  const { data } = useSuspenseGames({
-    state,
-    round,
-    third_place_match: thirdPlaceMatch || undefined,
-    league_id: leagueId,
-    league_team_id: selectedTeams.join(','),
-    size: 20,
-  });
+  const { data } = useSuspenseQuery(
+    gameQueries.list({
+      state,
+      round,
+      third_place_match: thirdPlaceMatch || undefined,
+      league_id: leagueId,
+      league_team_id: selectedTeams.join(','),
+      size: 20,
+    }),
+  );
   const router = useRouter();
   const { organizationId } = useOrganizationId();
   return data.content.map((league) => {

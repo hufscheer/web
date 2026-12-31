@@ -1,26 +1,20 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
-import {
-  useSuspenseLeague,
-  useLeagueTeams,
-  useUpdateLeagues,
-  type LeagueFormType,
-  useUpdateLeagueTeams,
-  useDeleteLeagueTeams,
-} from '~/api';
+import { type LeagueFormType, leagueQueries, leagueMutations } from '~/api';
 import { LeagueForm } from '~/app/(mobile)/(private)/leagues/[id]/_components/league-form';
 
 export const LeagueEditContainer = ({ leagueId }: { leagueId: number }) => {
   const router = useRouter();
 
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: teams } = useLeagueTeams({ leagueId });
-  const { mutateAsync: updateLeague } = useUpdateLeagues();
-  const { mutateAsync: updateLeagueTeams } = useUpdateLeagueTeams();
-  const { mutateAsync: deleteLeagueTeams } = useDeleteLeagueTeams();
+  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
+  const { data: teams } = useQuery(leagueQueries.teams({ leagueId }));
+  const { mutateAsync: updateLeague } = useMutation(leagueMutations.update());
+  const { mutateAsync: updateLeagueTeams } = useMutation(leagueMutations.addTeams());
+  const { mutateAsync: deleteLeagueTeams } = useMutation(leagueMutations.deleteTeams());
 
   const handleUpdate = async (data: LeagueFormType) => {
     if (!teams) return;

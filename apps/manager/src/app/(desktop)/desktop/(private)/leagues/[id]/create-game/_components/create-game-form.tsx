@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { LeagueTeamType } from '~/api';
 import type { League, TeamPlayerRow } from '~/app/(desktop)/_types';
 
-import { useCreateGames, teamQueries } from '~/api';
+import { teamQueries, gameMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { DateTimeInput } from '~/app/(desktop)/_components/ui/date-time-input';
 import {
@@ -50,7 +50,7 @@ export const CreateGameForm = ({
   const router = useRouter();
   const queryClient = useQueryClient();
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: createGame } = useCreateGames();
+  const { mutateAsync: createGame } = useMutation(gameMutations.create());
 
   const rounds = roundsUpTo(league.maxRound);
   // 대진표가 알려 준 라운드가 이 대회에 없는 값이면 무시한다

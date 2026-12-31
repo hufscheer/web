@@ -2,10 +2,11 @@
 
 import { ChevronForwardIcon, DeleteForeverIcon } from '@hcc/icons';
 import { Spinner, Typography } from '@hcc/ui';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { Fragment, useCallback, useState } from 'react';
 
-import { useSuspenseInfinitePlayers } from '~/api';
+import { playerQueries } from '~/api';
 import { routes } from '~/constants/routes';
 import { useDebounce, useIntersectionObserver } from '~/hooks';
 
@@ -23,12 +24,14 @@ export const PlayerList = ({ edit }: Props) => {
   const searchQuery = debouncedQuery.trim();
   const isStudentNumberQuery = STUDENT_NUMBER_QUERY_REGEX.test(searchQuery);
 
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfinitePlayers({
-    cursor: 0,
-    size: 20,
-    name: isStudentNumberQuery ? '' : searchQuery,
-    studentNumber: isStudentNumberQuery ? searchQuery : '',
-  });
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
+    playerQueries.infinite({
+      cursor: 0,
+      size: 20,
+      name: isStudentNumberQuery ? '' : searchQuery,
+      studentNumber: isStudentNumberQuery ? searchQuery : '',
+    }),
+  );
 
   const handleIntersect = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) void fetchNextPage();

@@ -1,22 +1,12 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameLineupPlayingType, GameLineupType } from '~/api';
 import type { Game, Lineup, TeamPlayerRow } from '~/app/(desktop)/_types';
 
-import {
-  useCreateGameTeamsLineup,
-  useDeleteGameTeamsLineup,
-  useUpdateGamesCandidate,
-  useUpdateGamesCaptainRegister,
-  useUpdateGamesCaptainRevoke,
-  useUpdateGamesPosition,
-  useUpdateGamesStarter,
-  teamQueries,
-  gameQueries,
-} from '~/api';
+import { teamQueries, gameQueries, lineupMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
@@ -174,13 +164,13 @@ type Props = {
 export const LineupEditor = ({ game, lineups, playing }: Props) => {
   const queryClient = useQueryClient();
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: addLineup } = useCreateGameTeamsLineup();
-  const { mutateAsync: removeLineup } = useDeleteGameTeamsLineup();
-  const { mutateAsync: toStarter } = useUpdateGamesStarter();
-  const { mutateAsync: toCandidate } = useUpdateGamesCandidate();
-  const { mutateAsync: registerCaptain } = useUpdateGamesCaptainRegister();
-  const { mutateAsync: revokeCaptain } = useUpdateGamesCaptainRevoke();
-  const { mutateAsync: updatePosition } = useUpdateGamesPosition();
+  const { mutateAsync: addLineup } = useMutation(lineupMutations.createPlayer());
+  const { mutateAsync: removeLineup } = useMutation(lineupMutations.deletePlayer());
+  const { mutateAsync: toStarter } = useMutation(lineupMutations.updateToStarter());
+  const { mutateAsync: toCandidate } = useMutation(lineupMutations.updateToCandidate());
+  const { mutateAsync: registerCaptain } = useMutation(lineupMutations.registerCaptain());
+  const { mutateAsync: revokeCaptain } = useMutation(lineupMutations.revokeCaptain());
+  const { mutateAsync: updatePosition } = useMutation(lineupMutations.updatePosition());
 
   const starterLimit = getStarterLimit(game.sportType);
 

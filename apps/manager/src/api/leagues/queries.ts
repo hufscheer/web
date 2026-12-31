@@ -1,10 +1,5 @@
 import { HTTPError } from '@hcc/api-base';
-import {
-  queryOptions,
-  useQuery,
-  useSuspenseInfiniteQuery,
-  useSuspenseQuery,
-} from '@tanstack/react-query';
+import { queryOptions } from '@tanstack/react-query';
 
 import type { LeagueCheerTalkPayload } from '../cheer-talks/types';
 import type {
@@ -112,30 +107,3 @@ export const leagueQueries = {
       size,
     ),
 };
-
-export const useSuspenseLeague = (payload: LeagueDetailPayload) =>
-  useSuspenseQuery(leagueQueries.detail(payload));
-
-export const useSuspenseInfiniteLeagueCheerTalkBlock = (payload: LeagueCheerTalkPayload) =>
-  useSuspenseInfiniteQuery(leagueQueries.cheerTalksBlockedInfinite(payload));
-
-export const useSuspenseInfiniteLeagueCheerTalkReport = (payload: LeagueCheerTalkPayload) =>
-  useSuspenseInfiniteQuery(leagueQueries.cheerTalksReportedInfinite(payload));
-
-export const useSuspenseInfiniteLeagueCheerTalks = (payload: LeagueCheerTalkPayload) =>
-  useSuspenseInfiniteQuery(leagueQueries.cheerTalksInfinite(payload));
-
-export const useLeagueTeams = (payload: LeagueTeamsPayload) =>
-  useQuery(leagueQueries.teams(payload));
-
-export const useSuspenseLeagueTeams = (payload: LeagueTeamsPayload) =>
-  useSuspenseQuery(leagueQueries.teams(payload));
-
-export const useSuspenseLeagueTeamsPlayers = (payload: LeagueTeamsPlayersPayload) =>
-  useSuspenseQuery(leagueQueries.teamsPlayers(payload));
-
-export const useSuspenseLeaguesHome = () => useSuspenseQuery(leagueQueries.home);
-
-export const useLeaguesLeague = () => useQuery(leagueQueries.league);
-
-export const useSuspenseLeaguesLeague = () => useSuspenseQuery(leagueQueries.league);

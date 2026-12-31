@@ -1,12 +1,12 @@
 import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
 import { sendGAEvent } from '@next/third-parties/google';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import type { PushFollowsType } from '~/api';
 
-import { replacePushFollows, usePushFollows, handleHTTPError, pushQueries } from '~/api';
+import { replacePushFollows, handleHTTPError, pushQueries } from '~/api';
 import {
   ensurePushDevice,
   getFcmToken,
@@ -39,7 +39,11 @@ export const useTeamNotification = (teamId: number) => {
 
   // 기기 설정에서 알림 권한을 끄면 서버 구독이 남아 있어도 꺼진 것으로 보여준다.
   const deviceKey = permission === 'granted' ? (device?.deviceKey ?? null) : null;
-  const { data: follows, error } = usePushFollows(deviceKey);
+  const { data: follows, error } = useQuery({
+    ...pushQueries.follows({ deviceKey: deviceKey ?? '' }),
+    // 등록된 기기가 없으면 요청하지 않는다
+    enabled: deviceKey !== null,
+  });
   const isFollowing = follows?.teamIds.includes(teamId) ?? false;
 
   // 토큰이 무효해져 서버가 기기를 지운 경우

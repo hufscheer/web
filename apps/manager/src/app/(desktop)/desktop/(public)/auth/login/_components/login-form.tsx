@@ -2,9 +2,10 @@
 
 import { HTTPError } from '@hcc/api-base';
 import { ErrorIcon, VisibilityIcon, VisibilityOffIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import { useLogin } from '~/api';
+import { memberMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
 
@@ -21,7 +22,7 @@ const loginErrorMessage = (error: unknown) => {
 };
 
 export const LoginForm = () => {
-  const { mutate: login, isPending, error } = useLogin();
+  const { mutate: login, isPending, error } = useMutation(memberMutations.login());
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);

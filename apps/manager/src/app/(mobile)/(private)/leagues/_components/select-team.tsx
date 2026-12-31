@@ -1,10 +1,11 @@
 'use client';
 
 import { Button } from '@hcc/ui';
+import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useDeferredValue, useMemo, useState } from 'react';
 
-import { useManagerTeams, useTeamUnits, type SportType } from '~/api';
+import { type SportType, teamQueries } from '~/api';
 import { KoFuzzy } from '~/utils/ko-fuzzy';
 
 type RegisteredTeam = {
@@ -48,9 +49,14 @@ export const SelectTeam = ({
   maxSelectCount,
   sportType,
 }: TeamCreationFormProps) => {
-  const { data: teamUnits = [], isLoading: isUnitsLoading } = useTeamUnits(sportType);
+  const { data: teamUnits = [], isLoading: isUnitsLoading } = useQuery(
+    teamQueries.units({ sportType }),
+  );
   const unitNames = useMemo(() => teamUnits.map((u) => u.unitName), [teamUnits]);
-  const { data: teams = [], isLoading: isTeamsLoading } = useManagerTeams(unitNames, sportType);
+  const { data: teams = [], isLoading: isTeamsLoading } = useQuery({
+    ...teamQueries.managerList({ units: unitNames, sportType }),
+    enabled: unitNames.length > 0,
+  });
   const isLoading = isUnitsLoading || isTeamsLoading;
   const deferredValue = useDeferredValue(value);
 
