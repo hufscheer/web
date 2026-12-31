@@ -1,4 +1,4 @@
-import { useQueryClient } from '@hcc/api-base';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 
 import { gameQueries } from '~/api';

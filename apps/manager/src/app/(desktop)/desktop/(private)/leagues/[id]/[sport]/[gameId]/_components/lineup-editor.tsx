@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameLineupPlayingType, GameLineupType } from '~/api';

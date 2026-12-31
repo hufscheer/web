@@ -1,10 +1,10 @@
+import { HTTPError } from '@hcc/api-base';
 import {
-  HTTPError,
   queryOptions,
   useQuery,
   useSuspenseInfiniteQuery,
   useSuspenseQuery,
-} from '@hcc/api-base';
+} from '@tanstack/react-query';
 
 import type { LeagueCheerTalkPayload } from '../cheer-talks/types';
 import type {

@@ -66,10 +66,6 @@
           {
             "paths": [
               {
-                "name": "@tanstack/react-query",
-                "message": "'@hcc/api-base'에서 import하세요. 버전과 기본 옵션을 한 곳에서 관리합니다."
-              },
-              {
                 "name": "ky",
                 "message": "요청은 'src/api'의 fetcher로, HTTPError는 '@hcc/api-base'에서 가져오세요."
               }

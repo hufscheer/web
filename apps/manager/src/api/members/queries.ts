@@ -1,4 +1,4 @@
-import { queryOptions, useQuery } from '@hcc/api-base';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 
 import type { MemberInfoType } from './types';
 

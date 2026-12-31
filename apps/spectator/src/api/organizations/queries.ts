@@ -1,4 +1,4 @@
-import { queryOptions, useSuspenseQuery } from '@hcc/api-base';
+import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 
 import type { OrganizationType } from './types';
 

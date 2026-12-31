@@ -1,4 +1,4 @@
-import { useMutation } from '@hcc/api-base';
+import { useMutation } from '@tanstack/react-query';
 
 import { fetcher } from '../fetcher';
 

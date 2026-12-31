@@ -6,7 +6,7 @@
 
 | 위치 | 역할 |
 | --- | --- |
-| `packages/api-base` | fetcher 생성, QueryClient 기본 옵션, TanStack Query와 `HTTPError` 재수출 |
+| `packages/api-base` | fetcher 생성, QueryClient 기본 옵션, `HTTPError` 재수출 |
 | `src/api/fetcher.ts` | 앱의 기본 URL과 공통 응답 처리(manager의 401). `src/api` 안에서만 쓴다 |
 | `src/api/<도메인>/queries.ts` | 쿼리 정의(`gameQueries`)와 그 정의를 쓰는 조회 훅, 서버용 `fetch*` 함수 |
 | `src/api/<도메인>/mutations.ts` | 요청 함수와 mutation 훅 |
@@ -19,7 +19,8 @@
 - 새 파일은 `src/api/index.ts`에 추가한다. 타입만 있는 파일은 `export type *`로 내보낸다. 밖에서 쓰지 않는 요청 함수와 payload 타입은 export하지 않는다.
 - `src/api` 밖에서는 `~/api`에서만 import한다. `~/api/games/queries` 같은 하위 경로는 쓰지 않는다.
 - `src/api` 안에서는 상대 경로를 쓴다(`./types`, `../fetcher`, `../games/queries`). `index.ts`를 거치지 않는다.
-- TanStack Query와 `HTTPError`는 `@hcc/api-base`에서 가져온다. `ky`를 직접 쓰는 곳은 S3에 바로 올리는 `useUploadImage` 하나다.
+- TanStack Query는 `@tanstack/react-query`에서 바로 가져온다. 버전은 `pnpm-workspace.yaml`의 `catalog` 한 곳에서 정한다. 앱과 `api-base`의 버전이 갈리면 QueryClient context를 공유하지 못한다.
+- `HTTPError`는 `@hcc/api-base`에서 가져온다. fetcher가 던지는 것과 같은 클래스여야 `instanceof`가 맞다. `ky`를 직접 쓰는 곳은 S3에 바로 올리는 `useUploadImage` 하나다.
 
 ## 쿼리 정의
 
@@ -66,7 +67,7 @@ detail: (payload: GameDetailPayload) =>
 
 | 규칙 | 강제 수단 |
 | --- | --- |
-| 앱에서 `@tanstack/react-query`, `ky`, `~/api/*` 하위 경로를 import하지 않는다 | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
+| 앱에서 `ky`, `~/api/*` 하위 경로를 import하지 않는다 | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
 | 쿼리 데이터 타입은 `queryFn`에서 나온다 | `queryOptions` 추론 (`pnpm typecheck`, CI) |
 | 서버와 브라우저의 QueryClient 기본 옵션, fetcher 동작 | `packages/api-base`의 테스트 (`pnpm test:run`, CI) |
 | 단일 조회는 훅으로, 무효화 범위, 이름 | 강제 수단 없음. 리뷰에서 확인 |

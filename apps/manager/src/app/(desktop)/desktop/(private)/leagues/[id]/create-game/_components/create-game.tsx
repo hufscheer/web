@@ -1,7 +1,7 @@
 'use client';
 
-import { useSuspenseQueries } from '@hcc/api-base';
 import { SettingsIcon } from '@hcc/icons';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 
 import { leagueQueries } from '~/api';

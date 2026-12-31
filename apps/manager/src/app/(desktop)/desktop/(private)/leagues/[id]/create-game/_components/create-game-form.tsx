@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
+import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';

@@ -1,7 +1,7 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
 import { CheckSmallIcon, CloseIcon, HCCBigLogo } from '@hcc/icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 

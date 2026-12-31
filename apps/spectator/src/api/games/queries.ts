@@ -1,9 +1,5 @@
-import {
-  getQueryClient,
-  infiniteQueryOptions,
-  queryOptions,
-  useSuspenseQuery,
-} from '@hcc/api-base';
+import { getQueryClient } from '@hcc/api-base';
+import { infiniteQueryOptions, queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 
 import type { CheerTalkListResponse, CheerTalkPayload } from '../cheer-talks/types';
 import type { TimelinePayload, TimelineResponseType } from './timeline-types';

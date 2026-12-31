@@ -1,4 +1,5 @@
-import { getQueryClient, queryOptions, useQuery, useSuspenseQuery } from '@hcc/api-base';
+import { getQueryClient } from '@hcc/api-base';
+import { queryOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 
 import type { GameListResponse } from '../games/types';
 import type {

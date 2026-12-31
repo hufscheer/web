@@ -1,7 +1,7 @@
 'use client';
 
-import { useQueryClient, useSuspenseQueries } from '@hcc/api-base';
 import { AddIcon, ChevronForwardIcon, SettingsIcon, SmsIcon } from '@hcc/icons';
+import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 

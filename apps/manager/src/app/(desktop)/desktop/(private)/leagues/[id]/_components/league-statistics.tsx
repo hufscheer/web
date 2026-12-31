@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueries } from '@hcc/api-base';
+import { useQueries } from '@tanstack/react-query';
 
 import type { LeagueStatisticsTeamType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';

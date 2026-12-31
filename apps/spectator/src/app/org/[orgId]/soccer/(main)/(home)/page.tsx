@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-import { dehydrate, getQueryClient, HydrationBoundary } from '@hcc/api-base';
+import { getQueryClient } from '@hcc/api-base';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { redirect } from 'next/navigation';
 
 import { fetchLeagueRecentGames } from '~/api';

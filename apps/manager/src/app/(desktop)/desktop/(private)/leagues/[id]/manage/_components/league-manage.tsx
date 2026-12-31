@@ -1,6 +1,6 @@
 'use client';
 
-import { useSuspenseQueries } from '@hcc/api-base';
+import { useSuspenseQueries } from '@tanstack/react-query';
 
 import { leagueQueries, teamQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';

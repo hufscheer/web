@@ -1,6 +1,6 @@
 'use client';
 
-import { useSuspenseQueries } from '@hcc/api-base';
+import { useSuspenseQueries } from '@tanstack/react-query';
 
 import type { SportType } from '~/app/(desktop)/_types';
 

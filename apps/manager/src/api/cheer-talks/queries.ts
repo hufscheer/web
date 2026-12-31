@@ -1,4 +1,4 @@
-import { queryOptions, useSuspenseInfiniteQuery } from '@hcc/api-base';
+import { queryOptions, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import type { CheerTalkListResponse, CheerTalkPayload } from './types';
 

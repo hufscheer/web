@@ -1,4 +1,4 @@
-import { queryOptions, useQuery, useSuspenseQuery } from '@hcc/api-base';
+import { queryOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 
 import type { PlayerType } from '../players/types';
 import type { TeamDetailPayload, TeamDetailType, TeamType, TeamUnitType } from './types';

@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 
 import type { ProgressAvailableAction, QuarterScoreType } from '~/api';

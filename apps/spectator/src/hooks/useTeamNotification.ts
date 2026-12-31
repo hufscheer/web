@@ -1,6 +1,7 @@
-import { HTTPError, useQueryClient } from '@hcc/api-base';
+import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
 import { sendGAEvent } from '@next/third-parties/google';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import type { PushFollowsType } from '~/api';

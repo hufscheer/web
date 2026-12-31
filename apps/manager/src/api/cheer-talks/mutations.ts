@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@hcc/api-base';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { fetcher } from '../fetcher';
 import { gameQueries } from '../games/queries';

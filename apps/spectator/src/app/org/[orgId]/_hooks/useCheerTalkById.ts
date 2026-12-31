@@ -1,4 +1,4 @@
-import { useSuspenseInfiniteQuery } from '@hcc/api-base';
+import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 
 import { gameQueries } from '~/api';
 

@@ -5,7 +5,7 @@ import {
   useQuery,
   useSuspenseInfiniteQuery,
   useSuspenseQuery,
-} from '@hcc/api-base';
+} from '@tanstack/react-query';
 
 import type {
   PlayerDetailPayload,

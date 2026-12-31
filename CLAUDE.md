@@ -9,7 +9,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - **Monorepo**: Turborepo + pnpm (`pnpm@10`, `node >= 20`)
 - **Frontend**: React 19, Next.js 16 (App Router), TypeScript
 - **Styling**: 앱은 Tailwind CSS 4, `@hcc/ui`는 vanilla-extract(일부 기존 컴포넌트는 CSS Modules)
-- **Data**: TanStack Query, `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
+- **Data**: TanStack Query(버전은 pnpm `catalog`), `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
 - **Tooling**: oxlint, oxfmt, Vitest(`packages/api-base`, `packages/toolkit`, `apps/manager`)
 - **Deploy**: Vercel
 
@@ -111,7 +111,7 @@ CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm 
 | 화면에서 종목 이름을 비교하지 않는다(`sportType === 'SOCCER'`, `isBasketball`). 값 차이는 `satisfies Record<SportType, …>` 설정에, UI·동작 차이는 종목별 컴포넌트에 두고 설정에서 고른다. 서버 값으로 구분되면 `record.type`으로 분기한다. `[sport]`의 `page.tsx`는 파라미터 검증과 조립만 한다. 새 코드에 적용하며, 기존 위반은 [#664](https://github.com/hufscheer/web/issues/664)에서 고친다. | `Record`에서 빠진 종목은 `pnpm typecheck` (CI). 종목 이름 비교와 page 역할은 아직 잡는 도구가 없어 리뷰에서 확인(비교 검사는 #664에서 추가 예정). |
 | `src/api/<도메인>/types.ts`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
 | spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 조직 화면용 `routes.*` 헬퍼는 타입으로 `orgId`를 요구한다. 리터럴 사용은 리뷰에서 확인. |
-| 앱에서는 `@tanstack/react-query`와 `ky`를 직접 import하지 않고, API 코드는 `~/api`에서만 가져온다([`docs/API.md`](docs/API.md)). | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
+| 앱에서는 `ky`를 직접 import하지 않고, API 코드는 `~/api`에서만 가져온다([`docs/API.md`](docs/API.md)). | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
 | manager의 세션 만료(401) 처리는 `apps/manager/src/api/fetcher.ts` 한 곳에 둔다. 화면별 토큰 검사를 추가하지 않는다. | 강제 수단 없음. 리뷰에서 확인. |
 | 콘솔 출력은 `console.warn`·`console.error`만 쓴다. 훅은 조건문·반복문 밖에서 호출한다. | oxlint `no-console`, `rules-of-hooks` (`pnpm lint`, CI) |
 | 커밋 메시지는 Conventional Commits를 따른다. | commitlint (`commit-msg` 훅) |

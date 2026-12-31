@@ -2,3 +2,7 @@ packages:
   - 'apps/*'
   - 'packages/*'
   - 'tooling/*'
+
+# 앱과 api-base가 같은 버전을 써야 QueryClient context를 공유한다
+catalog:
+  '@tanstack/react-query': ^5.109.0

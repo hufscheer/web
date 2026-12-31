@@ -21,6 +21,7 @@
     "@hcc/ui": "workspace:*",
     "@stomp/stompjs": "^7.2.0",
     "@suspensive/react": "^3.10.1",
+    "@tanstack/react-query": "catalog:",
     "@vercel/analytics": "^1.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

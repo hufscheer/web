@@ -1,6 +1,6 @@
-import type { QueryKey } from '@hcc/api-base';
+import type { QueryKey } from '@tanstack/react-query';
 
-import { useMutation, useQueryClient } from '@hcc/api-base';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type {
   FoulType,

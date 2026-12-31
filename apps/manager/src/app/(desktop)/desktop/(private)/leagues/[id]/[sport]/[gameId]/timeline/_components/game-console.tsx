@@ -1,8 +1,8 @@
 'use client';
 
-import type { QueryFunction, QueryFunctionContext, QueryKey } from '@hcc/api-base';
+import type { QueryFunction, QueryFunctionContext, QueryKey } from '@tanstack/react-query';
 
-import { useSuspenseQueries } from '@hcc/api-base';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import type { GameLineupPlayingType, SportType } from '~/api';

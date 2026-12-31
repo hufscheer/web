@@ -1,7 +1,7 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
 import { HCCBigLogo } from '@hcc/icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 import type { CheckDuplicateNLResponse } from '~/api';

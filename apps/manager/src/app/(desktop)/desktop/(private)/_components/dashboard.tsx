@@ -1,7 +1,7 @@
 'use client';
 
-import { useQueries, useSuspenseQueries } from '@hcc/api-base';
 import { ChevronForwardIcon } from '@hcc/icons';
+import { useQueries, useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 
 import type { GameLineupType } from '~/api';
