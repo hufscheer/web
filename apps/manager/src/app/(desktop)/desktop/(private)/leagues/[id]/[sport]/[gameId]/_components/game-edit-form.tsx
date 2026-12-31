@@ -81,7 +81,7 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
       push('경기 정보가 수정되었어요');
       router.push(routes.league(game.leagueId));
     } catch (e) {
-      setError(await parseHTTPError(e, '경기를 수정하지 못했어요.'));
+      setError(parseHTTPError(e, '경기를 수정하지 못했어요.'));
       setPending(false);
     }
   };
@@ -92,7 +92,7 @@ export const GameEditForm = ({ game, quarter, maxRound, thirdPlaceAvailable }: P
       await deleteGame({ leagueId: game.leagueId, gameId: game.gameId });
       router.push(routes.league(game.leagueId));
     } catch (e) {
-      pushError(await parseHTTPError(e, '경기를 삭제하지 못했어요.'));
+      pushError(parseHTTPError(e, '경기를 삭제하지 못했어요.'));
       setPending(false);
       setConfirming(false);
     }

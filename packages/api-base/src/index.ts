@@ -1,4 +1,4 @@
-export { HTTPError } from 'ky';
+export { HTTPError, NetworkError } from './errors';
 
 export * from './fetcher';
 export * from './QueryClientProvider';

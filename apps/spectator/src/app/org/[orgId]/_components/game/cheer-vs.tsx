@@ -6,14 +6,9 @@ import { debounce } from 'es-toolkit/function';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import {
-  type GameCheerType,
-  type GameTeamType,
-  gameQueries,
-  gameMutations,
-  handleHTTPError,
-} from '~/api';
+import { type GameCheerType, type GameTeamType, gameQueries, gameMutations } from '~/api';
 import { cn } from '~/utils/cn';
+import { handleHTTPError } from '~/utils/http-error';
 
 type Props = {
   gameId: number;

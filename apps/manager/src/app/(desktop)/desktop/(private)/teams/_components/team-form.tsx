@@ -83,7 +83,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
     try {
       setLogoImageUrl(await uploadImage(file));
     } catch (e) {
-      pushError(await parseHTTPError(e, '이미지를 올리지 못했어요.'));
+      pushError(parseHTTPError(e, '이미지를 올리지 못했어요.'));
     } finally {
       setUploading(false);
     }
@@ -97,7 +97,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       setLogoImageUrl('');
       push('로고를 삭제했어요');
     } catch (e) {
-      pushError(await parseHTTPError(e, '로고를 삭제하지 못했어요.'));
+      pushError(parseHTTPError(e, '로고를 삭제하지 못했어요.'));
     }
   };
 
@@ -143,7 +143,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
           });
         });
         if (failures.length > 0) {
-          const detail = await parseHTTPError(failures[0].reason, '');
+          const detail = parseHTTPError(failures[0].reason, '');
           setError(
             `${failures.map((f) => f.name).join(', ')} 선수는 빼지 못했어요.${detail ? ` ${detail}` : ''}`,
           );
@@ -155,7 +155,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       push(isEdit ? '팀이 수정되었어요' : '팀이 생성되었어요');
       router.push(routes.teams(sportType));
     } catch (e) {
-      setError(await parseHTTPError(e, '요청을 처리하지 못했어요.'));
+      setError(parseHTTPError(e, '요청을 처리하지 못했어요.'));
       setPending(false);
     }
   };

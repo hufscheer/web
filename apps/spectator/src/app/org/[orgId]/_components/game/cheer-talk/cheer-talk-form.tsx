@@ -3,7 +3,8 @@ import { useMutation } from '@tanstack/react-query';
 import { type FormEvent, useCallback, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import { type GameStateType, type GameTeamType, cheerTalkMutations, handleHTTPError } from '~/api';
+import { type GameStateType, type GameTeamType, cheerTalkMutations } from '~/api';
+import { handleHTTPError } from '~/utils/http-error';
 
 interface CheerTalkFormProps {
   gameTeams: GameTeamType[];

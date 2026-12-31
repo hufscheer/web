@@ -140,9 +140,9 @@ export default function CheerTalksClient({ leagues = [], scope, initialFilter }:
       { leagueId: targetLeagueId, cheerTalkId: talk.cheerTalkId, gameId },
       {
         onSuccess: () => push(unblocking ? '차단을 해제했어요' : '응원톡을 차단했어요'),
-        onError: async (error) =>
+        onError: (error) =>
           pushError(
-            await parseHTTPError(error, unblocking ? '해제하지 못했어요.' : '차단하지 못했어요.'),
+            parseHTTPError(error, unblocking ? '해제하지 못했어요.' : '차단하지 못했어요.'),
           ),
       },
     );

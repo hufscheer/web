@@ -88,7 +88,7 @@ export const BracketForm = ({
       await saveBracket({ leagueId: league.leagueId, size, entries });
       router.push(routes.league(league.leagueId));
     } catch (e) {
-      setError(await parseHTTPError(e, '대진표를 저장하지 못했어요.'));
+      setError(parseHTTPError(e, '대진표를 저장하지 못했어요.'));
       setPending(false);
     }
   };

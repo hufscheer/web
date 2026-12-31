@@ -38,7 +38,7 @@ export const FormSection = ({ id }: Props) => {
       toast.success('팀이 수정되었어요');
       router.back();
     } catch (error) {
-      toast.error(await parseHTTPError(error, '팀 수정에 실패했어요'));
+      toast.error(parseHTTPError(error, '팀 수정에 실패했어요'));
     }
   };
 

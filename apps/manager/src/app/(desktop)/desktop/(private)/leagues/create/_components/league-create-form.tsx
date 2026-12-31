@@ -97,7 +97,7 @@ export const LeagueCreateForm = () => {
           push('대회가 생성되었어요');
           router.push(routes.leagues);
         },
-        onError: async (e) => setError(await parseHTTPError(e, '대회를 생성하지 못했어요.')),
+        onError: (e) => setError(parseHTTPError(e, '대회를 생성하지 못했어요.')),
       },
     );
   };

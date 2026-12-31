@@ -100,7 +100,7 @@ export const LeagueManageForm = ({
       push('대회 정보가 수정되었어요');
       router.push(routes.league(leagueId));
     } catch (e) {
-      setError(await parseHTTPError(e, '대회를 수정하지 못했어요.'));
+      setError(parseHTTPError(e, '대회를 수정하지 못했어요.'));
       setPending(false);
     }
   };

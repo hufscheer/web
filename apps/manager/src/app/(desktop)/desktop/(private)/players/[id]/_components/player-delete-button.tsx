@@ -29,8 +29,8 @@ export const PlayerDeleteButton = ({
       { id: playerId },
       {
         onSuccess: () => router.push(routes.players),
-        onError: async (error) => {
-          pushError(await parseHTTPError(error, '선수를 삭제하지 못했어요.'));
+        onError: (error) => {
+          pushError(parseHTTPError(error, '선수를 삭제하지 못했어요.'));
           setOpen(false);
         },
       },

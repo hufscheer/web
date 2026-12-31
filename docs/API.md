@@ -6,7 +6,7 @@
 
 | 위치                            | 역할                                                                   |
 | ------------------------------- | ---------------------------------------------------------------------- |
-| `packages/api-base`             | fetcher 생성, QueryClient 기본 옵션, `HTTPError` 재수출                |
+| `packages/api-base`             | fetcher 생성, QueryClient 기본 옵션, `HTTPError`와 `NetworkError`      |
 | `src/api/fetcher.ts`            | 앱의 기본 URL과 공통 응답 처리(manager의 401). `src/api` 안에서만 쓴다 |
 | `src/api/<도메인>/queries.ts`   | 쿼리 정의(`gameQueries`)                                               |
 | `src/api/<도메인>/mutations.ts` | 요청 함수와 mutation 정의(`gameMutations`)                             |
@@ -82,9 +82,21 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 
 ## 오류 처리
 
-- fetcher는 실패한 응답을 `HTTPError`로, 연결 끊김과 시간 초과를 `NetworkError`로 던지고 다시 시도하지 않는다. 둘 다 `@hcc/api-base`에서 가져온다. 연결 문제를 `TypeError`로 판별하지 않는다. 코드 버그도 `TypeError`다.
-- 조회 오류는 Error Boundary가 처리한다. 경계를 두는 방법은 [`ASYNC_UI.md`](ASYNC_UI.md)에 있다.
-- mutation 오류 문구는 spectator는 `handleHTTPError`, manager는 `parseHTTPError`로 만든다. 응답을 받지 못한 오류(네트워크 끊김, 시간 초과)도 안내한다. 화면에서 응답의 `message`를 직접 읽지 않는다. 4xx의 `message`는 보여 줄 수 있지만, 5xx의 `message`는 내부 오류 문구일 수 있어 두 함수가 숨긴다.
+fetcher가 응답을 해석해 두 종류로 던지고, 화면은 종류와 문구만 본다. 다시 시도하지는 않는다.
+
+```text
+요청 → fetcher
+  ├─ NetworkError  응답을 받지 못함(연결 끊김, 시간 초과)
+  └─ HTTPError     response.status, userMessage(보여 줘도 되는 서버 문구. 없으면 undefined)
+       ├─ 401      → manager `src/api/fetcher.ts`가 로그인 화면으로 보낸다
+       ├─ 조회     → Error Boundary (ASYNC_UI.md)
+       └─ mutation → spectator `handleHTTPError`, manager `parseHTTPError` (`src/utils/http-error.ts`)
+```
+
+- 둘 다 `@hcc/api-base`에서 가져온다. 연결 문제를 `TypeError`로 판별하지 않는다. 코드 버그도 `TypeError`다.
+- **화면에서 `error.response`의 본문을 읽지 않는다.** fetcher가 이미 읽어 다시 읽을 수 없다. 서버 문구는 `userMessage`를 쓴다. `displayMessage`와 4xx의 `message`만 담긴다. 5xx의 `message`는 내부 오류 문구일 수 있어 버린다.
+- `api-base`는 화면 문구를 정하지 않는다. 서버 문구가 없을 때의 문구는 화면이 넘긴다. 응답을 받지 못한 오류도 안내한다.
+- 조회 오류의 경계를 두는 방법은 [`ASYNC_UI.md`](ASYNC_UI.md)에 있다.
 
 ## 강제 수단
 

@@ -162,7 +162,7 @@ export const LiveConsole = ({
         push('기록을 삭제했어요');
         void refetchConsole('scores');
       } catch (error) {
-        pushError(await parseHTTPError(error, '기록을 삭제하지 못했어요'));
+        pushError(parseHTTPError(error, '기록을 삭제하지 못했어요'));
         void refetchConsole('all');
       } finally {
         setDeleting(false);

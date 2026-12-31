@@ -201,7 +201,7 @@ export const CreateGameForm = ({
       push('경기가 생성되었어요');
       router.push(routes.league(league.leagueId));
     } catch (e) {
-      setError(await parseHTTPError(e, '경기를 생성하지 못했어요.'));
+      setError(parseHTTPError(e, '경기를 생성하지 못했어요.'));
       setPending(false);
     }
   };

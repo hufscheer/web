@@ -35,7 +35,7 @@ const toNotice = ({ sourceType, truncated }: ExtractNLResponse) =>
     .filter(Boolean)
     .join(' ');
 
-const toErrorMessage = async (error: unknown) =>
+const toErrorMessage = (error: unknown) =>
   error instanceof HTTPError && error.response.status === 429
     ? parseHTTPError(error, RATE_LIMITED_MESSAGE)
     : parseHTTPError(error, FAILED_MESSAGE);
@@ -82,7 +82,7 @@ export const RosterTextInput = ({
       setNotice(toNotice(result));
       textareaRef.current?.focus();
     } catch (e) {
-      setError(await toErrorMessage(e));
+      setError(toErrorMessage(e));
     } finally {
       setReading(false);
     }

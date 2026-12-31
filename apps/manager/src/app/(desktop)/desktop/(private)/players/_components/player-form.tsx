@@ -72,7 +72,7 @@ export const PlayerForm = ({ playerId, initialName, initialStudentNumber, teamNa
       push(isEdit ? '선수가 수정되었어요' : '선수가 등록되었어요');
       router.push(routes.players);
     } catch (e) {
-      pushError(await parseHTTPError(e, '요청을 처리하지 못했어요.'));
+      pushError(parseHTTPError(e, '요청을 처리하지 못했어요.'));
       setPending(false);
     }
   };

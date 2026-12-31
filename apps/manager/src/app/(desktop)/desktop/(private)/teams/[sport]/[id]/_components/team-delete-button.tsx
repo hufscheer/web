@@ -34,8 +34,8 @@ export const TeamDeleteButton = ({
       { id: teamId },
       {
         onSuccess: () => router.push(routes.teams(sportType)),
-        onError: async (error) => {
-          pushError(await parseHTTPError(error, '팀을 삭제하지 못했어요.'));
+        onError: (error) => {
+          pushError(parseHTTPError(error, '팀을 삭제하지 못했어요.'));
           setOpen(false);
         },
       },

@@ -262,7 +262,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       });
       push('라인업을 저장했어요');
     } catch (e) {
-      const message = await parseHTTPError(e, '라인업을 저장하지 못했어요.');
+      const message = parseHTTPError(e, '라인업을 저장하지 못했어요.');
       pushError(message);
       setError(
         `${message} 라인업이 일부만 저장됐을 수 있어요. 화면을 서버 상태로 다시 불러왔어요.`,

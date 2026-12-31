@@ -83,7 +83,7 @@ export const RosterAssistant = ({
     try {
       await job();
     } catch (e) {
-      setError(await parseHTTPError(e, '요청을 처리하지 못했어요.'));
+      setError(parseHTTPError(e, '요청을 처리하지 못했어요.'));
     } finally {
       setPending(false);
     }

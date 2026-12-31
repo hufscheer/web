@@ -64,7 +64,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
       // 이미 있는 선수는 처음부터 빼 둔다. 넣어도 서버가 학번 중복으로 막는다
       setExcluded(result.players.filter((p) => p.status !== 'NEW').map((p) => p.studentNumber));
     } catch (e) {
-      pushError(await parseHTTPError(e, '명단을 읽지 못했어요'));
+      pushError(parseHTTPError(e, '명단을 읽지 못했어요'));
     } finally {
       setParsing(false);
     }
@@ -82,9 +82,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
       try {
         await postPlayers({ name: player.name, studentNumber: player.studentNumber });
       } catch (e) {
-        failures.push(
-          `${player.name}(${player.studentNumber}) — ${await parseHTTPError(e, '실패')}`,
-        );
+        failures.push(`${player.name}(${player.studentNumber}) — ${parseHTTPError(e, '실패')}`);
       }
       setProgress({ done: i + 1, total: targets.length });
     }

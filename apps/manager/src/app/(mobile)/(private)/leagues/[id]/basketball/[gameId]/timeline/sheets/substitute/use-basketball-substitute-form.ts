@@ -111,8 +111,8 @@ export function useBasketballSubstituteForm({ leagueId, gameId, onSubmitted }: P
         toast.success('교체가 등록되었어요');
         onSubmitted();
       },
-      onError: async (error) => {
-        toast.error(await parseHTTPError(error, '교체 등록에 실패했어요 다시 시도해주세요'));
+      onError: (error) => {
+        toast.error(parseHTTPError(error, '교체 등록에 실패했어요 다시 시도해주세요'));
       },
     });
   };

@@ -13,6 +13,7 @@ import type { SportType, ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerDa
 import { nlMutations } from '~/api';
 import hccLogo from '~/app/icon.png';
 import { useImageUpload } from '~/hooks';
+import { parseHTTPError } from '~/utils/http-error';
 
 import { ChatMessage } from './chat-message';
 import { TypingIndicator } from './loading/typing-indicator';
@@ -165,18 +166,12 @@ export const AddPlayerBottomSheet = ({
               setStage('final-list');
             }
           },
-          onError: async (error) => {
+          onError: (error) => {
             console.error('[CheckDuplicateNL Error]', error);
-            let errorMessage = '죄송해요. 중복 확인 중 오류가 발생했어요. 다시 시도해주세요.';
-            try {
-              const { response } = error as { response?: Response };
-              const body = await response?.json();
-              if (body?.displayMessage) errorMessage = body.displayMessage;
-              else if (body?.message && response && response.status < 500)
-                errorMessage = body.message;
-            } catch {
-              /* ignore */
-            }
+            const errorMessage = parseHTTPError(
+              error,
+              '죄송해요. 중복 확인 중 오류가 발생했어요. 다시 시도해주세요.',
+            );
             setDisplayMessages((prev) => [
               ...prev,
               {
@@ -332,17 +327,12 @@ export const AddPlayerBottomSheet = ({
           router.push(`/teams/${sportPath}`);
         }, 500);
       },
-      onError: async (error) => {
+      onError: (error) => {
         console.error('[RegisterNL Error]', error);
-        let errorMessage = '죄송해요. 등록 중 오류가 발생했어요. 다시 시도해주세요.';
-        try {
-          const { response } = error as { response?: Response };
-          const body = await response?.json();
-          if (body?.displayMessage) errorMessage = body.displayMessage;
-          else if (body?.message && response && response.status < 500) errorMessage = body.message;
-        } catch {
-          /* ignore */
-        }
+        const errorMessage = parseHTTPError(
+          error,
+          '죄송해요. 등록 중 오류가 발생했어요. 다시 시도해주세요.',
+        );
         setDisplayMessages((prev) => [
           ...prev,
           {

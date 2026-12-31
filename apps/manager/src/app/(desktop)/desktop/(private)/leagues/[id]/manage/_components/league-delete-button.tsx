@@ -29,8 +29,8 @@ export const LeagueDeleteButton = ({
       { leagueId },
       {
         onSuccess: () => router.push(routes.leagues),
-        onError: async (error) => {
-          pushError(await parseHTTPError(error, '대회를 삭제하지 못했어요.'));
+        onError: (error) => {
+          pushError(parseHTTPError(error, '대회를 삭제하지 못했어요.'));
           setOpen(false);
         },
       },

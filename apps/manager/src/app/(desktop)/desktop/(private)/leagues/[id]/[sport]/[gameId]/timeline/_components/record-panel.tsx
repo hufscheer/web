@@ -107,7 +107,7 @@ export const RecordPanel = ({
         onToast(done);
         onSaved(true);
       } catch (error) {
-        onError(await parseHTTPError(error, '기록을 저장하지 못했어요.'));
+        onError(parseHTTPError(error, '기록을 저장하지 못했어요.'));
         onSaved(false);
       }
     });

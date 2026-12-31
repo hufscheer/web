@@ -19,7 +19,7 @@ export const FormSection = () => {
       toast.success('선수가 생성되었어요');
       router.back();
     } catch (error) {
-      toast.error(await parseHTTPError(error, '선수 생성에 실패했어요'));
+      toast.error(parseHTTPError(error, '선수 생성에 실패했어요'));
     }
   };
 

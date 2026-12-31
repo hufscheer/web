@@ -6,7 +6,8 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import type { PushFollowsType } from '~/api';
 
-import { replacePushFollows, handleHTTPError, pushQueries } from '~/api';
+import { replacePushFollows, pushQueries } from '~/api';
+import { handleHTTPError } from '~/utils/http-error';
 import {
   ensurePushDevice,
   getFcmToken,
