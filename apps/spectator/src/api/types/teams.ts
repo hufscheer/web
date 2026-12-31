@@ -1,5 +1,4 @@
-import type { GameType } from '~/api';
-
+import type { GameType } from './games';
 import type { SportType } from './leagues';
 
 export type TeamType = {

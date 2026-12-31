@@ -1,4 +1,5 @@
 import { useMutation } from '@hcc/api-base';
+// eslint-disable-next-line no-restricted-imports -- S3 presigned URL로 직접 올린다. fetcher의 기본 URL, 쿠키, JSON 헤더가 붙으면 안 된다
 import ky from 'ky';
 
 type Request = {

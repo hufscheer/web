@@ -20,7 +20,10 @@ export const useDeleteGameTeamsLineup = () => {
   return useMutation({
     mutationFn: deleteGameTeamsLineup,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.games.allLineup });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.games.allLineup }),
+        qc.invalidateQueries({ queryKey: queryKeys.games.allLineupPlaying }),
+      ]);
     },
   });
 };

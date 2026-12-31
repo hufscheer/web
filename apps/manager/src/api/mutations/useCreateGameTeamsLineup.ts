@@ -16,7 +16,10 @@ export const useCreateGameTeamsLineup = () => {
   return useMutation({
     mutationFn: postGameTeamsLineup,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.games.allLineup });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.games.allLineup }),
+        qc.invalidateQueries({ queryKey: queryKeys.games.allLineupPlaying }),
+      ]);
     },
   });
 };

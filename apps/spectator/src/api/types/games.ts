@@ -1,6 +1,5 @@
-import type { GameTeamType } from '~/api';
-
 import type { SportType } from './leagues';
+import type { GameTeamType } from './teams';
 
 const quarters = [
   { key: 'PRE_GAME', label: '경기전' },
