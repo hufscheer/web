@@ -1,11 +1,11 @@
-import { createQueryKeys, mergeQueryKeys } from '@lukemorales/query-key-factory';
-import { HTTPError } from 'ky';
+import type { InfiniteData, QueryKey } from '@hcc/api-base';
+
+import { HTTPError, infiniteQueryOptions, queryOptions } from '@hcc/api-base';
 
 import type {
   BracketType,
   CheerTalkListResponse,
   CheerTalkPayload,
-  CheerTalkType,
   GameCheerTalkPayload,
   GameDetailPayload,
   GameDetailType,
@@ -51,129 +51,176 @@ const nullIfNotFound = async <T>(request: Promise<T>) => {
   }
 };
 
-const leagueQueryKeys = createQueryKeys('leagues', {
-  home: {
-    queryKey: null,
-    queryFn: () => fetcher.get<LeagueType[]>('leagues/manager'),
-  },
-  league: {
-    queryKey: null,
-    queryFn: () => fetcher.get<LeagueDetailType[]>('leagues/manager/manage'),
-  },
-  detail: (payload: LeagueDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<LeagueDetailType>(`leagues/${payload.leagueId}`),
-  }),
-  bracket: (payload: LeagueDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () => nullIfNotFound(fetcher.get<BracketType>(`leagues/${payload.leagueId}/bracket`)),
-  }),
-  statistics: (payload: LeagueDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      nullIfNotFound(fetcher.get<LeagueStatisticsType>(`leagues/${payload.leagueId}/statistics`)),
-  }),
-  topScorers: (payload: LeagueDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<LeagueTopScorerType[]>(`leagues/${payload.leagueId}/top-scorers`),
-  }),
-  cheerCount: (payload: LeagueDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<LeagueCheerCountType>(`leagues/${payload.leagueId}/cheer-count`),
-  }),
-  teams: (payload: LeagueTeamsPayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      fetcher.get<LeagueTeamType[]>(`leagues/${payload.leagueId}/teams`, {
-        searchParams: {
-          round: payload.round,
-          third_place_match: payload.thirdPlaceMatch,
-        },
+type CheerTalkSizePayload = Pick<CheerTalkPayload, 'size'>;
+
+/** 서버는 첫 페이지를 빈 커서로 받는다 */
+const toCursor = (pageParam: number) => (pageParam > 0 ? pageParam : '');
+
+const nextCursorOf = (lastPage: { hasNext: boolean; nextCursor: number | null }) =>
+  lastPage.hasNext ? lastPage.nextCursor : null;
+
+const flattenPlayers = (data: InfiniteData<PlayerListResponse>) =>
+  data.pages.flatMap((page) => page.content);
+
+/** 페이지가 겹쳐도 같은 응원톡은 한 번만 보여준다 */
+const uniqueCheerTalks = (data: InfiniteData<CheerTalkListResponse>) => [
+  ...new Map(
+    data.pages.flatMap((page) => page.content).map((talk) => [talk.cheerTalkId, talk]),
+  ).values(),
+];
+
+const cheerTalkPages = <TQueryKey extends QueryKey>(
+  queryKey: TQueryKey,
+  pathname: string,
+  size: number,
+) =>
+  infiniteQueryOptions({
+    queryKey,
+    queryFn: ({ pageParam }) =>
+      fetcher.get<CheerTalkListResponse>(pathname, {
+        searchParams: { cursor: toCursor(pageParam), size },
       }),
-  }),
-  teamsPlayers: (payload: LeagueTeamsPlayersPayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      fetcher.get<LeagueTeamsPlayerType[]>(`leagues/teams/${payload.leagueTeamId}/players`),
-  }),
-  cheerTalksBlocked: (payload: LeagueCheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const cursor = payload.cursor || '';
-      return fetcher.get<CheerTalkType[]>(`leagues/${payload.leagueId}/cheer-talks/blocked`, {
-        searchParams: { cursor, size: payload.size },
-      });
-    },
-  }),
-  cheerTalksBlockedInfinite: ({ leagueId, size }: LeagueCheerTalkPayload) => ({
-    queryKey: [{ leagueId, size }],
-  }),
-  cheerTalks: (payload: LeagueCheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const cursor = payload.cursor || '';
-      return fetcher.get<CheerTalkType[]>(`leagues/${payload.leagueId}/cheer-talks`, {
-        searchParams: { cursor, size: payload.size },
-      });
-    },
-  }),
-  cheerTalksInfinite: ({ leagueId, size }: LeagueCheerTalkPayload) => ({
-    queryKey: [{ leagueId, size }],
-  }),
-  cheerTalksReported: (payload: LeagueCheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const cursor = payload.cursor || '';
-      return fetcher.get<CheerTalkType[]>(`leagues/${payload.leagueId}/cheer-talks/reported`, {
-        searchParams: { cursor, size: payload.size },
-      });
-    },
-  }),
-  cheerTalksReportedInfinite: ({ leagueId, size }: LeagueCheerTalkPayload) => ({
-    queryKey: [{ leagueId, size }],
-  }),
-});
+    initialPageParam: 0,
+    getNextPageParam: nextCursorOf,
+    select: uniqueCheerTalks,
+  });
 
-const playerQueryKeys = createQueryKeys('players', {
-  detail: (payload: PlayerDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<PlayerType>(`players/${payload.id}`),
+const leagueQueryKeys = {
+  all: ['leagues'] as const,
+  home: queryOptions({
+    queryKey: ['leagues', 'home'],
+    queryFn: () => fetcher.get<LeagueType[]>('leagues/manager'),
   }),
-  infinite: ({ name, studentNumber }: PlayerListPayload) => ({
-    queryKey: [name, studentNumber],
+  league: queryOptions({
+    queryKey: ['leagues', 'league'],
+    queryFn: () => fetcher.get<LeagueDetailType[]>('leagues/manager/manage'),
   }),
-  search: (payload: PlayerSearchPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<PlayerListResponse>('players', { searchParams: payload }),
-  }),
-});
+  detail: (payload: LeagueDetailPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'detail', payload],
+      queryFn: () => fetcher.get<LeagueDetailType>(`leagues/${payload.leagueId}`),
+    }),
+  bracket: (payload: LeagueDetailPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'bracket', payload],
+      queryFn: () =>
+        nullIfNotFound(fetcher.get<BracketType>(`leagues/${payload.leagueId}/bracket`)),
+    }),
+  statistics: (payload: LeagueDetailPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'statistics', payload],
+      queryFn: () =>
+        nullIfNotFound(fetcher.get<LeagueStatisticsType>(`leagues/${payload.leagueId}/statistics`)),
+    }),
+  topScorers: (payload: LeagueDetailPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'topScorers', payload],
+      queryFn: () => fetcher.get<LeagueTopScorerType[]>(`leagues/${payload.leagueId}/top-scorers`),
+    }),
+  cheerCount: (payload: LeagueDetailPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'cheerCount', payload],
+      queryFn: () => fetcher.get<LeagueCheerCountType>(`leagues/${payload.leagueId}/cheer-count`),
+    }),
+  teams: (payload: LeagueTeamsPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'teams', payload],
+      queryFn: () =>
+        fetcher.get<LeagueTeamType[]>(`leagues/${payload.leagueId}/teams`, {
+          searchParams: {
+            round: payload.round,
+            third_place_match: payload.thirdPlaceMatch,
+          },
+        }),
+    }),
+  teamsPlayers: (payload: LeagueTeamsPlayersPayload) =>
+    queryOptions({
+      queryKey: ['leagues', 'teamsPlayers', payload],
+      queryFn: () =>
+        fetcher.get<LeagueTeamsPlayerType[]>(`leagues/teams/${payload.leagueTeamId}/players`),
+    }),
+  /** 전체·신고·차단 목록의 상위 key */
+  allCheerTalks: [
+    ['leagues', 'cheerTalksInfinite'],
+    ['leagues', 'cheerTalksReportedInfinite'],
+    ['leagues', 'cheerTalksBlockedInfinite'],
+  ] as const,
+  cheerTalksInfinite: ({ leagueId, size }: LeagueCheerTalkPayload) =>
+    cheerTalkPages(
+      ['leagues', 'cheerTalksInfinite', { leagueId, size }],
+      `leagues/${leagueId}/cheer-talks`,
+      size,
+    ),
+  cheerTalksReportedInfinite: ({ leagueId, size }: LeagueCheerTalkPayload) =>
+    cheerTalkPages(
+      ['leagues', 'cheerTalksReportedInfinite', { leagueId, size }],
+      `leagues/${leagueId}/cheer-talks/reported`,
+      size,
+    ),
+  cheerTalksBlockedInfinite: ({ leagueId, size }: LeagueCheerTalkPayload) =>
+    cheerTalkPages(
+      ['leagues', 'cheerTalksBlockedInfinite', { leagueId, size }],
+      `leagues/${leagueId}/cheer-talks/blocked`,
+      size,
+    ),
+};
 
-const teamQueryKeys = createQueryKeys('teams', {
-  detail: (payload: { id: number }) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<TeamDetailType>(`teams/${payload.id}`),
-  }),
-  teamplayers: (payload: { id: number }) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<PlayerType[]>(`teams/${payload.id}/players`),
-  }),
-  manager: {
-    queryKey: null,
+const playerQueryKeys = {
+  all: ['players'] as const,
+  detail: (payload: PlayerDetailPayload) =>
+    queryOptions({
+      queryKey: ['players', 'detail', payload],
+      queryFn: () => fetcher.get<PlayerType>(`players/${payload.id}`),
+    }),
+  infinite: ({ name, studentNumber, size }: PlayerListPayload) =>
+    infiniteQueryOptions({
+      queryKey: ['players', 'infinite', name, studentNumber, size],
+      queryFn: ({ pageParam }) =>
+        fetcher.get<PlayerListResponse>('players', {
+          searchParams: { cursor: toCursor(pageParam), size, name, studentNumber },
+        }),
+      initialPageParam: 0,
+      getNextPageParam: nextCursorOf,
+      select: flattenPlayers,
+    }),
+  search: (payload: PlayerSearchPayload) =>
+    queryOptions({
+      queryKey: ['players', 'search', payload],
+      queryFn: () => fetcher.get<PlayerListResponse>('players', { searchParams: payload }),
+    }),
+};
+
+const teamQueryKeys = {
+  all: ['teams'] as const,
+  detail: (payload: { id: number }) =>
+    queryOptions({
+      queryKey: ['teams', 'detail', payload],
+      queryFn: () => fetcher.get<TeamDetailType>(`teams/${payload.id}`),
+    }),
+  teamplayers: (payload: { id: number }) =>
+    queryOptions({
+      queryKey: ['teams', 'teamplayers', payload],
+      queryFn: () => fetcher.get<PlayerType[]>(`teams/${payload.id}/players`),
+    }),
+  manager: queryOptions({
+    queryKey: ['teams', 'manager'],
     queryFn: () => fetcher.get<TeamType[]>('manager/teams'),
-  },
-  units: (payload: { sportType: string }) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<TeamUnitType[]>('manager/teams/units', { searchParams: payload }),
   }),
-  managerList: (payload: { units: string[]; sportType: string }) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const params = new URLSearchParams({ sportType: payload.sportType });
-      payload.units.forEach((unit) => params.append('units', unit));
-      return fetcher.get<TeamType[]>('manager/teams', { searchParams: params });
-    },
-  }),
-});
+  units: (payload: { sportType: string }) =>
+    queryOptions({
+      queryKey: ['teams', 'units', payload],
+      queryFn: () => fetcher.get<TeamUnitType[]>('manager/teams/units', { searchParams: payload }),
+    }),
+  managerList: (payload: { units: string[]; sportType: string }) =>
+    queryOptions({
+      queryKey: ['teams', 'managerList', payload],
+      queryFn: () => {
+        const params = new URLSearchParams({ sportType: payload.sportType });
+        payload.units.forEach((unit) => params.append('units', unit));
+        return fetcher.get<TeamType[]>('manager/teams', { searchParams: params });
+      },
+    }),
+};
 
 const MAX_GAME_PAGES = 20;
 
@@ -193,117 +240,108 @@ const fetchAllGames = async (payload: Omit<GameListPayload, 'cursor'>) => {
   return { content, nextCursor: null, hasNext: false } satisfies GamesListPageResponse;
 };
 
-const gameQueryKeys = createQueryKeys('games', {
-  list: (payload: GameListPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<GamesListPageResponse>('games', { searchParams: payload }),
-  }),
+const gameQueryKeys = {
+  all: ['games'] as const,
+  list: (payload: GameListPayload) =>
+    queryOptions({
+      queryKey: ['games', 'list', payload],
+      queryFn: () => fetcher.get<GamesListPageResponse>('games', { searchParams: payload }),
+    }),
   /** 커서를 끝까지 따라가 모든 페이지를 모은다. 학교 전체 목록을 걸러 쓸 때 잘리지 않게 한다 */
-  listAll: (payload: Omit<GameListPayload, 'cursor'>) => ({
-    queryKey: [payload],
-    queryFn: () => fetchAllGames(payload),
-  }),
-  timeline: (payload: TimelinePayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<TimelineResponseType>(`games/${payload.gameId}/timeline`),
-  }),
-  detail: (payload: GameDetailPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<GameDetailType>(`games/${payload.gameId}`),
-  }),
-  lineup: (payload: GameLineupPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<GameLineupType[]>(`games/${payload.gameId}/lineup`),
-  }),
-  lineupPlaying: (payload: GameLineupPayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<GameLineupPlayingType[]>(`games/${payload.gameId}/lineup/playing`),
-  }),
-  quarterScores: (payload: TimelinePayload) => ({
-    queryKey: [payload],
-    queryFn: () => fetcher.get<QuarterScoreType[]>(`games/${payload.gameId}/quarter-scores`),
-  }),
-  progressAvailable: (payload: TimelinePayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      fetcher.get<ProgressAvailableActionsResponse>(`games/${payload.gameId}/available-progress`),
-  }),
-  cheerTalksBlocked: (payload: GameCheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const cursor = payload.cursor || '';
-      return fetcher.get<CheerTalkType[]>(`games/${payload.gameId}/cheer-talks/blocked`, {
-        searchParams: { cursor, size: payload.size },
-      });
-    },
-  }),
-  cheerTalksBlockedInfinite: ({ gameId, size }: GameCheerTalkPayload) => ({
-    queryKey: [{ gameId, size }],
-  }),
-  cheerTalksInfinite: ({ gameId, size }: GameCheerTalkPayload) => ({
-    queryKey: [{ gameId, size }],
-  }),
-  cheerTalksReported: (payload: GameCheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const cursor = payload.cursor || '';
-      return fetcher.get<CheerTalkType[]>(`games/${payload.gameId}/cheer-talks/reported`, {
-        searchParams: { cursor, size: payload.size },
-      });
-    },
-  }),
-  cheerTalksReportedInfinite: ({ gameId, size }: GameCheerTalkPayload) => ({
-    queryKey: [{ gameId, size }],
-  }),
-});
+  listAll: (payload: Omit<GameListPayload, 'cursor'>) =>
+    queryOptions({
+      queryKey: ['games', 'listAll', payload],
+      queryFn: () => fetchAllGames(payload),
+    }),
+  timeline: (payload: TimelinePayload) =>
+    queryOptions({
+      queryKey: ['games', 'timeline', payload],
+      queryFn: () => fetcher.get<TimelineResponseType>(`games/${payload.gameId}/timeline`),
+    }),
+  detail: (payload: GameDetailPayload) =>
+    queryOptions({
+      queryKey: ['games', 'detail', payload],
+      queryFn: () => fetcher.get<GameDetailType>(`games/${payload.gameId}`),
+    }),
+  allLineup: ['games', 'lineup'] as const,
+  lineup: (payload: GameLineupPayload) =>
+    queryOptions({
+      queryKey: ['games', 'lineup', payload],
+      queryFn: () => fetcher.get<GameLineupType[]>(`games/${payload.gameId}/lineup`),
+    }),
+  allLineupPlaying: ['games', 'lineupPlaying'] as const,
+  lineupPlaying: (payload: GameLineupPayload) =>
+    queryOptions({
+      queryKey: ['games', 'lineupPlaying', payload],
+      queryFn: () => fetcher.get<GameLineupPlayingType[]>(`games/${payload.gameId}/lineup/playing`),
+    }),
+  quarterScores: (payload: TimelinePayload) =>
+    queryOptions({
+      queryKey: ['games', 'quarterScores', payload],
+      queryFn: () => fetcher.get<QuarterScoreType[]>(`games/${payload.gameId}/quarter-scores`),
+    }),
+  progressAvailable: (payload: TimelinePayload) =>
+    queryOptions({
+      queryKey: ['games', 'progressAvailable', payload],
+      queryFn: () =>
+        fetcher.get<ProgressAvailableActionsResponse>(`games/${payload.gameId}/available-progress`),
+    }),
+  /** 전체·신고·차단 목록의 상위 key */
+  allCheerTalks: [
+    ['games', 'cheerTalksInfinite'],
+    ['games', 'cheerTalksReportedInfinite'],
+    ['games', 'cheerTalksBlockedInfinite'],
+  ] as const,
+  cheerTalksInfinite: ({ gameId, size }: GameCheerTalkPayload) =>
+    cheerTalkPages(
+      ['games', 'cheerTalksInfinite', { gameId, size }],
+      `games/${gameId}/cheer-talks`,
+      size,
+    ),
+  cheerTalksReportedInfinite: ({ gameId, size }: GameCheerTalkPayload) =>
+    cheerTalkPages(
+      ['games', 'cheerTalksReportedInfinite', { gameId, size }],
+      `games/${gameId}/cheer-talks/reported`,
+      size,
+    ),
+  cheerTalksBlockedInfinite: ({ gameId, size }: GameCheerTalkPayload) =>
+    cheerTalkPages(
+      ['games', 'cheerTalksBlockedInfinite', { gameId, size }],
+      `games/${gameId}/cheer-talks/blocked`,
+      size,
+    ),
+};
 
-const cheerTalkQueryKeys = createQueryKeys('cheertalks', {
-  list: (payload: CheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      fetcher.get<CheerTalkListResponse>('cheer-talks', {
-        searchParams: { cursor: payload.cursor || '', size: payload.size },
-      }),
-  }),
-  listInfinite: (size: number) => ({
-    queryKey: [size],
-  }),
-  reported: (payload: CheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () =>
-      fetcher.get<CheerTalkListResponse>('cheer-talks/reported', {
-        searchParams: { cursor: payload.cursor || '', size: payload.size },
-      }),
-  }),
-  reportedInfinite: (size: number) => ({
-    queryKey: [size],
-  }),
-  blocked: (payload: CheerTalkPayload) => ({
-    queryKey: [payload],
-    queryFn: () => {
-      const cursor = payload.cursor || '';
-      return fetcher.get<CheerTalkType[]>('cheer-talks/blocked', {
-        searchParams: { cursor, size: payload.size },
-      });
-    },
-  }),
-  blockedInfinite: (size: number) => ({
-    queryKey: [size],
-  }),
-});
+const cheerTalkQueryKeys = {
+  all: ['cheertalks'] as const,
+  reported: (payload: CheerTalkPayload) =>
+    queryOptions({
+      queryKey: ['cheertalks', 'reported', payload],
+      queryFn: () =>
+        fetcher.get<CheerTalkListResponse>('cheer-talks/reported', {
+          searchParams: { cursor: payload.cursor || '', size: payload.size },
+        }),
+    }),
+  listInfinite: ({ size }: CheerTalkSizePayload) =>
+    cheerTalkPages(['cheertalks', 'listInfinite', size], 'cheer-talks', size),
+  reportedInfinite: ({ size }: CheerTalkSizePayload) =>
+    cheerTalkPages(['cheertalks', 'reportedInfinite', size], 'cheer-talks/reported', size),
+  blockedInfinite: ({ size }: CheerTalkSizePayload) =>
+    cheerTalkPages(['cheertalks', 'blockedInfinite', size], 'cheer-talks/blocked', size),
+};
 
-const memberQueryKeys = createQueryKeys('members', {
-  info: {
-    queryKey: null,
+const memberQueryKeys = {
+  info: queryOptions({
+    queryKey: ['members', 'info'],
     queryFn: () => fetcher.get<MemberInfoType>('members/info'),
-  },
-});
+  }),
+};
 
-export const queryKeys = mergeQueryKeys(
-  leagueQueryKeys,
-  playerQueryKeys,
-  teamQueryKeys,
-  cheerTalkQueryKeys,
-  gameQueryKeys,
-  memberQueryKeys,
-);
+export const queryKeys = {
+  leagues: leagueQueryKeys,
+  players: playerQueryKeys,
+  teams: teamQueryKeys,
+  cheertalks: cheerTalkQueryKeys,
+  games: gameQueryKeys,
+  members: memberQueryKeys,
+};

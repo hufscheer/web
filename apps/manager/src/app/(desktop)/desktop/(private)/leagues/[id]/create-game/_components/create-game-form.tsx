@@ -88,7 +88,7 @@ export const CreateGameForm = ({
     try {
       return {
         rows: toTeamPlayerRows(
-          await queryClient.fetchQuery(queryKeys.teams.teamplayers({ id: teamId })),
+          await queryClient.query(queryKeys.teams.teamplayers({ id: teamId })),
         ),
         failed: false,
       };

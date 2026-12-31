@@ -5,10 +5,9 @@ import { Typography } from '@hcc/ui';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
-import { useManagerTeams } from '~/api/queries/useManagerTeams';
-import { useTeamUnits } from '~/api/queries/useTeamUnits';
+import { useManagerTeams, useTeamUnits } from '~/api';
 import { routes } from '~/constants/routes';
 
 import { TeamDeleteDialog } from './team-delete-dialog';

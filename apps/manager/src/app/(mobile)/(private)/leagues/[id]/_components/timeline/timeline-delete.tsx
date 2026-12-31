@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 import type { TimelineRecord } from '~/api';
 
-import { useDeleteTimeline } from '~/api/mutations/useDeleteTimeline';
+import { useDeleteTimeline } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 import { useTimelineDeleteMode } from './timeline-delete-context';

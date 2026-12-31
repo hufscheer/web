@@ -1,17 +1,15 @@
 'use client';
 
-import { useSuspenseQuery } from '@hcc/api-base';
-
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { useSuspenseTeamUnits } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { TeamForm } from '~/app/(desktop)/desktop/(private)/teams/_components/team-form';
 import { getSportConfig } from '~/constants/sports';
 
 export const TeamCreate = ({ sportType }: { sportType: SportType }) => {
-  const { data: units } = useSuspenseQuery(queryKeys.teams.units({ sportType }));
+  const { data: units } = useSuspenseTeamUnits(sportType);
 
   return (
     <div className="flex flex-col">

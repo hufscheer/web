@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { ProgressStateType } from '~/api';
+import type { ProgressStateType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export const postTimelineProgress = ({ gameId, ...request }: ProgressStateType) => {
   return fetcher.post<void>(`games/${gameId}/timelines/progress`, {
@@ -11,19 +11,25 @@ export const postTimelineProgress = ({ gameId, ...request }: ProgressStateType) 
   });
 };
 
-export const useCreateTimelinesProgress = ({ gameId }: { gameId: number }) => {
+export const useCreateTimelineProgress = ({ gameId }: { gameId: number }) => {
   const qc = useQueryClient();
 
   return useMutation({
     mutationFn: postTimelineProgress,
     onSuccess: async () => {
       await Promise.all([
-        qc.refetchQueries({ queryKey: queryKeys.games.timeline({ gameId }).queryKey, type: 'all' }),
-        qc.refetchQueries({
-          queryKey: queryKeys.games.progressAvailable({ gameId }).queryKey,
-          type: 'all',
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.timeline({ gameId }).queryKey,
+          refetchType: 'all',
         }),
-        qc.refetchQueries({ queryKey: queryKeys.games.detail({ gameId }).queryKey, type: 'all' }),
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.progressAvailable({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.detail({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
       ]);
     },
   });

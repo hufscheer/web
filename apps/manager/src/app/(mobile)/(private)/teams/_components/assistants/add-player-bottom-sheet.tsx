@@ -7,12 +7,9 @@ import { useRouter } from 'next/navigation';
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import type { SportType } from '~/api/types/leagues';
-import type { ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerData } from '~/api/types/nl';
+import type { SportType, ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerData } from '~/api';
 
-import { useCheckDuplicateNL } from '~/api/mutations/useCheckDuplicateNL';
-import { useParseNL } from '~/api/mutations/useParseNL';
-import { useRegisterNL } from '~/api/mutations/useRegisterNL';
+import { useCheckDuplicateNL, useParseNL, useRegisterNL } from '~/api';
 import hccLogo from '~/app/icon.png';
 import { useImageUpload } from '~/hooks';
 

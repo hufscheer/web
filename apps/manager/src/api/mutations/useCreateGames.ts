@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { GameStateType } from '~/api';
+import type { GameStateType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export type GameFormTeamType = {
   teamId: number;
@@ -40,8 +40,8 @@ export const useCreateGames = () => {
     mutationFn: postGames,
     onSuccess: async () => {
       await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.leagues._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.games._def }),
+        qc.invalidateQueries({ queryKey: queryKeys.leagues.all }),
+        qc.invalidateQueries({ queryKey: queryKeys.games.all }),
       ]);
     },
   });

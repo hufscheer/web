@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { BracketEntryType } from '~/api/types';
+import type { BracketEntryType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 type Request = {
   leagueId: number;
@@ -21,7 +21,7 @@ export const useUpdateBracket = () => {
   return useMutation({
     mutationFn: putBracket,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.leagues._def });
+      await qc.invalidateQueries({ queryKey: queryKeys.leagues.all });
     },
   });
 };

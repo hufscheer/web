@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { ExecuteNLPayload, ExecuteNLResponse } from '~/api/types/nl';
+import type { ExecuteNLPayload, ExecuteNLResponse } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 const postExecuteNL = (payload: ExecuteNLPayload) => {
   return fetcher.post<ExecuteNLResponse>('nl/execute', { json: payload });
@@ -16,9 +16,9 @@ export const useExecuteNL = () => {
     mutationFn: postExecuteNL,
     onSuccess: async () => {
       await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.teams._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.players._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.leagues._def }),
+        qc.invalidateQueries({ queryKey: queryKeys.teams.all }),
+        qc.invalidateQueries({ queryKey: queryKeys.players.all }),
+        qc.invalidateQueries({ queryKey: queryKeys.leagues.all }),
       ]);
     },
   });

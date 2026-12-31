@@ -3,8 +3,7 @@
 import { toast } from '@hcc/ui';
 import { useRouter } from 'next/navigation';
 
-import type { TeamFormType } from '~/api';
-import type { SportType } from '~/api/types';
+import type { TeamFormType, SportType } from '~/api';
 
 import { useCreateTeams } from '~/api';
 import { TeamForm } from '~/app/(mobile)/(private)/teams/_components/team-form';

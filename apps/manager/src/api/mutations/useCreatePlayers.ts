@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { PlayerType } from '~/api';
+import type { PlayerType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export type PlayerFormType = Pick<PlayerType, 'name' | 'studentNumber'>;
 
@@ -17,7 +17,7 @@ export const useCreatePlayers = () => {
   return useMutation({
     mutationFn: postPlayers,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.players._def });
+      await qc.invalidateQueries({ queryKey: queryKeys.players.all });
     },
   });
 };

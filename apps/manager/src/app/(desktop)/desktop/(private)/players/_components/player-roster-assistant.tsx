@@ -92,7 +92,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
     setSaving(false);
     setProgress(null);
     // 한 명씩 다시 불러오지 않고 끝나고 한 번만 갱신한다
-    void qc.invalidateQueries({ queryKey: queryKeys.players._def });
+    void qc.invalidateQueries({ queryKey: queryKeys.players.all });
 
     if (failures.length === 0) {
       push(`${targets.length}명 등록했어요`);

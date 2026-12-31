@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { twMerge } from 'tailwind-merge';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { routes } from '~/constants/routes';
 import { getSportConfig, SportIcon } from '~/constants/sports';

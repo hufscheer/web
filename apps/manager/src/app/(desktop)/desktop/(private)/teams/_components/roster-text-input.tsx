@@ -2,7 +2,7 @@
 
 import type { ChangeEvent, ComponentProps, DragEvent } from 'react';
 
-import { HTTPError } from 'ky';
+import { HTTPError } from '@hcc/api-base';
 import { useRef, useState } from 'react';
 
 import type { ExtractNLResponse } from '~/api';

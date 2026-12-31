@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { PkType } from '~/api';
+import type { PkType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export const postTimelinePK = ({ gameId, ...request }: PkType) => {
   return fetcher.post<void>(`games/${gameId}/timelines/pk`, {
@@ -18,8 +18,14 @@ export const useCreateTimelinePK = ({ gameId }: { gameId: number }) => {
     mutationFn: postTimelinePK,
     onSuccess: async () => {
       await Promise.all([
-        qc.refetchQueries({ queryKey: queryKeys.games.timeline({ gameId }).queryKey, type: 'all' }),
-        qc.refetchQueries({ queryKey: queryKeys.games.detail({ gameId }).queryKey, type: 'all' }),
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.timeline({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.detail({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
       ]);
     },
   });

@@ -6,7 +6,7 @@ import { twMerge } from 'tailwind-merge';
 
 import type { TeamFormType } from '~/api';
 
-import { useTeamUnits } from '~/api/queries/useTeamUnits';
+import { useTeamUnits } from '~/api';
 import { ImageUploader } from '~/components/ui';
 import { colorPalette } from '~/constants/teams';
 
@@ -26,7 +26,7 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
       <div className="min-h-0 flex-1 overflow-y-auto">
         <Typography weight="semibold">팀 정보</Typography>
 
-        <div className="column mt-4 gap-3">
+        <div className="mt-4 column gap-3">
           <Controller
             name="logoImageUrl"
             control={control}
@@ -35,7 +35,7 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
                 <div className="flex w-full justify-between rounded-lg border border-neutral-100 p-4">
                   <ImageUploader onChange={(file) => field.onChange(file)}>
                     {(src) => (
-                      <span className="center relative h-20 w-20 cursor-pointer overflow-hidden rounded-lg bg-neutral-50">
+                      <span className="relative center h-20 w-20 cursor-pointer overflow-hidden rounded-lg bg-neutral-50">
                         <FilterHdrIcon size={40} />
 
                         <span

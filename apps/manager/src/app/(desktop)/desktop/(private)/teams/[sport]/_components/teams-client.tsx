@@ -1,13 +1,12 @@
 'use client';
 
-import { useQuery } from '@hcc/api-base';
 import { AddIcon, SettingsIcon } from '@hcc/icons';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
 import type { SportType, Team } from '~/app/(desktop)/_types';
 
-import { queryKeys, useSuspenseManagerAllTeams } from '~/api';
+import { useSuspenseManagerAllTeams, useTeamPlayers } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Button } from '~/app/(desktop)/_components/ui/button';
@@ -40,10 +39,7 @@ export default function TeamsClient({ initialSport = 'SOCCER' }: { initialSport?
   );
 
   // 팀마다 키가 달라서, 팀을 바꾼 직후 이전 팀 선수가 남지 않는다
-  const { data: roster } = useQuery({
-    ...queryKeys.teams.teamplayers({ id: selectedTeam?.teamId ?? 0 }),
-    enabled: selectedTeam !== null,
-  });
+  const { data: roster } = useTeamPlayers(selectedTeam?.teamId ?? null);
   const teamPlayers = selectedTeam ? toTeamPlayerRows(roster) : [];
 
   const handleSportChange = (nextSport: SportType) => {

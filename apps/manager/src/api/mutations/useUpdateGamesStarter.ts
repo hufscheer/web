@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 type Request = {
   gameId: number;
@@ -22,7 +22,10 @@ export const useUpdateGamesStarter = () => {
   return useMutation({
     mutationFn: patchLineupPlayerToStarter,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.games.lineup._def });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: queryKeys.games.allLineup }),
+        qc.invalidateQueries({ queryKey: queryKeys.games.allLineupPlaying }),
+      ]);
     },
   });
 };

@@ -1,6 +1,6 @@
 'use client';
 
-import { useSuspenseInfiniteLeagueCheerTalkBlock } from '~/api/queries/useLeagueCheerTalkBlock';
+import { useSuspenseInfiniteLeagueCheerTalkBlock } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 
 type Props = { leagueId: number };

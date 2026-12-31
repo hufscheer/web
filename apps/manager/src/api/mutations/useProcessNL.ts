@@ -1,8 +1,8 @@
 import { useMutation } from '@hcc/api-base';
 
-import type { ProcessNLPayload, ProcessNLResponse } from '~/api/types/nl';
+import type { ProcessNLPayload, ProcessNLResponse } from '../types';
 
-import { fetcher } from '~/api/fetcher';
+import { fetcher } from '../fetcher';
 
 const postProcessNL = (payload: ProcessNLPayload) => {
   return fetcher.post<ProcessNLResponse>('nl/process', { json: payload });

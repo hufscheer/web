@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { GameQuarterType, GameStateType } from '~/api';
+import type { GameQuarterType, GameStateType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export type GameUpdateFormType = {
   leagueId: number;
@@ -28,8 +28,8 @@ export const useUpdateGames = () => {
     mutationFn: putGames,
     onSuccess: async () => {
       await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.leagues._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.games._def }),
+        qc.invalidateQueries({ queryKey: queryKeys.leagues.all }),
+        qc.invalidateQueries({ queryKey: queryKeys.games.all }),
       ]);
     },
   });

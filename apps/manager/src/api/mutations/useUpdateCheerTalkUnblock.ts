@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 type Request = {
   leagueId: number;
@@ -19,21 +19,12 @@ export const useUpdateCheerTalkUnblock = () => {
   return useMutation({
     mutationFn: patchCheerTalkUnblock,
     onSuccess: async (_data, { gameId }) => {
-      await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.cheertalks._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.leagues.cheerTalksBlocked._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.leagues.cheerTalksInfinite._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.leagues.cheerTalksReportedInfinite._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.leagues.cheerTalksBlockedInfinite._def }),
-        ...(gameId
-          ? [
-              qc.invalidateQueries({ queryKey: queryKeys.games.cheerTalksBlocked._def }),
-              qc.invalidateQueries({ queryKey: queryKeys.games.cheerTalksInfinite._def }),
-              qc.invalidateQueries({ queryKey: queryKeys.games.cheerTalksReportedInfinite._def }),
-              qc.invalidateQueries({ queryKey: queryKeys.games.cheerTalksBlockedInfinite._def }),
-            ]
-          : []),
-      ]);
+      const keys = [
+        queryKeys.cheertalks.all,
+        ...queryKeys.leagues.allCheerTalks,
+        ...(gameId ? queryKeys.games.allCheerTalks : []),
+      ];
+      await Promise.all(keys.map((queryKey) => qc.invalidateQueries({ queryKey })));
     },
   });
 };

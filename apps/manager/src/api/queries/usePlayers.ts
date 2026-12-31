@@ -1,24 +1,8 @@
 import { useSuspenseInfiniteQuery } from '@hcc/api-base';
 
-import type { PlayerListPayload, PlayerListResponse } from '~/api';
+import type { PlayerListPayload } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { queryKeys } from '../queryKey';
 
 export const useSuspenseInfinitePlayers = (payload: PlayerListPayload) =>
-  useSuspenseInfiniteQuery({
-    queryKey: queryKeys.players.infinite(payload).queryKey,
-    queryFn: ({ pageParam }: { pageParam: number }) =>
-      fetcher.get<PlayerListResponse>('players', {
-        searchParams: {
-          cursor: pageParam > 0 ? pageParam : '',
-          size: payload.size,
-          name: payload.name,
-          studentNumber: payload.studentNumber,
-        },
-      }),
-    initialPageParam: 0,
-    getNextPageParam: (lastPage: PlayerListResponse) =>
-      lastPage.hasNext ? lastPage.nextCursor : null,
-    select: (data) => data.pages.flatMap((page) => page.content),
-  });
+  useSuspenseInfiniteQuery(queryKeys.players.infinite(payload));

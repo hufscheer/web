@@ -1,7 +1,7 @@
 'use client';
 
+import { HTTPError } from '@hcc/api-base';
 import { ErrorIcon, VisibilityIcon, VisibilityOffIcon } from '@hcc/icons';
-import { HTTPError } from 'ky';
 import { useState } from 'react';
 
 import { useLogin } from '~/api';

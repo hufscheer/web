@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 type Request = {
   gameId: number;
@@ -21,17 +21,26 @@ export const useDeleteTimeline = ({ gameId }: { gameId: number }) => {
     mutationFn: deleteTimeline,
     onSuccess: async () => {
       await Promise.all([
-        qc.refetchQueries({ queryKey: queryKeys.games.timeline({ gameId }).queryKey, type: 'all' }),
-        qc.refetchQueries({
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.timeline({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
+        qc.invalidateQueries({
           queryKey: queryKeys.games.progressAvailable({ gameId }).queryKey,
-          type: 'all',
+          refetchType: 'all',
         }),
-        qc.refetchQueries({ queryKey: queryKeys.games.lineup({ gameId }).queryKey, type: 'all' }),
-        qc.refetchQueries({
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.lineup({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
+        qc.invalidateQueries({
           queryKey: queryKeys.games.lineupPlaying({ gameId }).queryKey,
-          type: 'all',
+          refetchType: 'all',
         }),
-        qc.refetchQueries({ queryKey: queryKeys.games.detail({ gameId }).queryKey, type: 'all' }),
+        qc.invalidateQueries({
+          queryKey: queryKeys.games.detail({ gameId }).queryKey,
+          refetchType: 'all',
+        }),
       ]);
     },
   });

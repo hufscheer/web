@@ -1,8 +1,8 @@
 import { useMutation } from '@hcc/api-base';
 
-import type { ExtractNLPayload, ExtractNLResponse } from '~/api/types/nl';
+import type { ExtractNLPayload, ExtractNLResponse } from '../types';
 
-import { fetcher } from '~/api/fetcher';
+import { fetcher } from '../fetcher';
 
 // fetcher 는 Content-Type: application/json 을 기본으로 붙인다. multipart 는 boundary 가 붙은 값을
 // 브라우저가 정해야 하므로 이 요청만 헤더를 뺀다 (undefined 로 덮으면 ky 가 지운다)

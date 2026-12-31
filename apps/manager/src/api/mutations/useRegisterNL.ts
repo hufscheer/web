@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { RegisterNLResponse, RegisterNLPayload } from '~/api/types/nl';
+import type { RegisterNLResponse, RegisterNLPayload } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 const postRegisterNL = (payload: RegisterNLPayload) => {
   return fetcher.post<RegisterNLResponse>(`nl/register-team`, { json: payload });
@@ -16,8 +16,8 @@ export const useRegisterNL = () => {
     mutationFn: postRegisterNL,
     onSuccess: async () => {
       await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.teams._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.players._def }),
+        qc.invalidateQueries({ queryKey: queryKeys.teams.all }),
+        qc.invalidateQueries({ queryKey: queryKeys.players.all }),
       ]);
     },
   });

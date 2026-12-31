@@ -213,7 +213,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       if (teamId !== null) {
         try {
           rows = toTeamPlayerRows(
-            await queryClient.fetchQuery(queryKeys.teams.teamplayers({ id: teamId })),
+            await queryClient.query(queryKeys.teams.teamplayers({ id: teamId })),
           );
         } catch {
           didFail = true;
@@ -282,11 +282,11 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       // 성공이든 실패든 서버 상태를 다시 읽어 편집 화면을 그 상태로 다시 시작한다
       try {
         const [freshLineups, freshPlaying] = await Promise.all([
-          queryClient.fetchQuery({
+          queryClient.query({
             ...queryKeys.games.lineup({ gameId: game.gameId }),
             staleTime: 0,
           }),
-          queryClient.fetchQuery({
+          queryClient.query({
             ...queryKeys.games.lineupPlaying({ gameId: game.gameId }),
             staleTime: 0,
           }),

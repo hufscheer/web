@@ -1,14 +1,11 @@
 'use client';
 
+import type { QueryFunction, QueryFunctionContext, QueryKey } from '@hcc/api-base';
+
 import { useSuspenseQueries } from '@hcc/api-base';
 import { useMemo } from 'react';
 
-import type {
-  GameLineupPlayingType,
-  ProgressAvailableActionsResponse,
-  QuarterScoreType,
-  SportType,
-} from '~/api';
+import type { GameLineupPlayingType, SportType } from '~/api';
 import type { Lineup, LineupPlayer, Position } from '~/app/(desktop)/_types';
 
 import { queryKeys } from '~/api';
@@ -24,13 +21,18 @@ import { LiveConsole } from './live-console';
 const POLL_INTERVAL_MS = 30_000;
 const fresh = { staleTime: 0, refetchInterval: POLL_INTERVAL_MS };
 
-const orFallback = async <T,>(load: () => T | Promise<T>, fallback: T) => {
-  try {
-    return await load();
-  } catch {
-    return fallback;
-  }
-};
+const orFallback =
+  <TData, TQueryKey extends QueryKey>(
+    { queryFn }: { queryFn?: QueryFunction<TData, TQueryKey> },
+    fallback: TData,
+  ) =>
+  async (context: QueryFunctionContext<TQueryKey>) => {
+    try {
+      return (await queryFn?.(context)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
 
 /**
  * 전체 라인업 조회는 관객 기준으로 포지션을 가린다(선발 전원이 입력하기 전, 후보). 매니저가 방금
@@ -72,16 +74,12 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
       {
         ...quarterScoresQuery,
         ...fresh,
-        queryFn: (context: Parameters<typeof quarterScoresQuery.queryFn>[0]) =>
-          orFallback(() => quarterScoresQuery.queryFn(context), [] as QuarterScoreType[]),
+        queryFn: orFallback(quarterScoresQuery, []),
       },
       {
         ...progressQuery,
         ...fresh,
-        queryFn: (context: Parameters<typeof progressQuery.queryFn>[0]) =>
-          orFallback<ProgressAvailableActionsResponse>(() => progressQuery.queryFn(context), {
-            availableActions: [],
-          }),
+        queryFn: orFallback(progressQuery, { availableActions: [] }),
       },
     ],
   });

@@ -1,7 +1,11 @@
 export {
   dehydrate,
   HydrationBoundary,
+  type InfiniteData,
   infiniteQueryOptions,
+  type QueryFunction,
+  type QueryFunctionContext,
+  type QueryKey,
   queryOptions,
   useMutation,
   useQueries,

@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import type { GameTeamLineupCreateRequest } from '../types';
 
-import type { GameTeamLineupCreateRequest } from '../types/games';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export const postGameTeamsLineup = ({ gameTeamId, ...request }: GameTeamLineupCreateRequest) => {
   // 서버가 새 lineupPlayerId 를 JSON 숫자로 돌려준다
@@ -16,7 +16,7 @@ export const useCreateGameTeamsLineup = () => {
   return useMutation({
     mutationFn: postGameTeamsLineup,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.games.lineup._def });
+      await qc.invalidateQueries({ queryKey: queryKeys.games.allLineup });
     },
   });
 };

@@ -1,7 +1,6 @@
 'use client';
 
-import { useSuspenseInfiniteCheerTalkReport } from '~/api/queries/useCheerTalkReport';
-import { useSuspenseInfiniteCheerTalks } from '~/api/queries/useCheerTalks';
+import { useSuspenseInfiniteCheerTalkReport, useSuspenseInfiniteCheerTalks } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 import { CheerTalkTabs as CheerTalkTabsBase } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-tabs';
 

@@ -32,6 +32,8 @@ function GameStateBadge({ state }: { state: Game['state'] }) {
   return <Badge variant="primary">예정</Badge>;
 }
 
+const noop = () => {};
+
 /** 통계는 실패해도 페이지가 떠야 해서 따로 받는다. 본문을 기다리지 않게 먼저 요청해 둔다 */
 const usePrefetchStatistics = (leagueId: number) => {
   const queryClient = useQueryClient();
@@ -41,9 +43,12 @@ const usePrefetchStatistics = (leagueId: number) => {
   const topScorers = queryKeys.leagues.topScorers(payload);
   const cheerCount = queryKeys.leagues.cheerCount(payload);
 
-  if (!queryClient.getQueryState(statistics.queryKey)) void queryClient.prefetchQuery(statistics);
-  if (!queryClient.getQueryState(topScorers.queryKey)) void queryClient.prefetchQuery(topScorers);
-  if (!queryClient.getQueryState(cheerCount.queryKey)) void queryClient.prefetchQuery(cheerCount);
+  if (!queryClient.getQueryState(statistics.queryKey))
+    void queryClient.query(statistics).catch(noop);
+  if (!queryClient.getQueryState(topScorers.queryKey))
+    void queryClient.query(topScorers).catch(noop);
+  if (!queryClient.getQueryState(cheerCount.queryKey))
+    void queryClient.query(cheerCount).catch(noop);
 };
 
 export const LeagueDetail = ({ leagueId }: { leagueId: number }) => {

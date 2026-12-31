@@ -4,7 +4,7 @@ import { Button, tokens, Typography } from '@hcc/ui';
 import { useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import type { ParseFailedLine, PlayerData } from '~/api/types/nl';
+import type { ParseFailedLine, PlayerData } from '~/api';
 
 /* -------------------------------------------------------------------------------------------------
  * Shared helpers

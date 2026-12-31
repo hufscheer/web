@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { Drawer } from 'vaul';
 
-import { type LeagueFormType, useCreateLeagues } from '~/api/mutations/useCreateLeagues';
+import { type LeagueFormType, useCreateLeagues } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 import { SelectTeam } from '../_components/select-team';

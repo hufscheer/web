@@ -1,6 +1,6 @@
 'use client';
 
-import { useSuspenseInfiniteCheerTalkBlock } from '~/api/queries/useCheerTalkBlock';
+import { useSuspenseInfiniteCheerTalkBlock } from '~/api';
 import { CheerTalkList } from '~/app/(mobile)/(private)/_components/cheertalk/cheertalk-list';
 
 export const BlockedList = () => {

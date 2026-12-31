@@ -7,8 +7,7 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { GameQuarterType, GameTeamType, GameType } from '~/api';
-import type { GameStateType, SportType } from '~/api/types';
+import type { GameQuarterType, GameTeamType, GameType, GameStateType, SportType } from '~/api';
 
 import { stateOptions } from '~/constants/leagues';
 import { routes } from '~/constants/routes';
@@ -47,7 +46,7 @@ const GameHeader = ({
 };
 
 const GameTeamGroup = ({ children }: PropsWithChildren) => {
-  return <div className="column mt-4 gap-2">{children}</div>;
+  return <div className="mt-4 column gap-2">{children}</div>;
 };
 
 const GameTeam = ({ gameTeamName, logoImageUrl, score }: GameTeamType) => {
@@ -79,7 +78,7 @@ const GameMenu = ({ leagueId, id, sportType, state }: GameMenuProps) => {
   const isFinished = state === 'FINISHED';
 
   return (
-    <div className="row-between mt-4 gap-2.5">
+    <div className="mt-4 row-between gap-2.5">
       {isFinished ? (
         <Typography color="var(--color-neutral-500)" fontSize={14}>
           경기가 종료되어 진행 및 정보 수정이 불가능합니다.

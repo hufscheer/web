@@ -1,7 +1,7 @@
 'use client';
 
+import { HTTPError } from '@hcc/api-base';
 import { ErrorIcon } from '@hcc/icons';
-import { HTTPError } from 'ky';
 import Link from 'next/link';
 
 import { Button } from '~/app/(desktop)/_components/ui/button';

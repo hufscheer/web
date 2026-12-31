@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { WarningType } from '~/api';
+import type { WarningType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export const postTimelineWarning = ({ gameId, ...request }: WarningType) => {
   return fetcher.post<void>(`games/${gameId}/timelines/warning-card`, {
@@ -11,15 +11,15 @@ export const postTimelineWarning = ({ gameId, ...request }: WarningType) => {
   });
 };
 
-export const useCreateTimelinesWarning = ({ gameId }: { gameId: number }) => {
+export const useCreateTimelineWarning = ({ gameId }: { gameId: number }) => {
   const qc = useQueryClient();
 
   return useMutation({
     mutationFn: postTimelineWarning,
     onSuccess: async () => {
-      await qc.refetchQueries({
+      await qc.invalidateQueries({
         queryKey: queryKeys.games.timeline({ gameId }).queryKey,
-        type: 'all',
+        refetchType: 'all',
       });
     },
   });

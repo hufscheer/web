@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { LeagueDetailType } from '~/api';
+import type { LeagueDetailType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export type LeagueFormType = Pick<
   LeagueDetailType,
@@ -27,7 +27,7 @@ export const useCreateLeagues = () => {
   return useMutation({
     mutationFn: postLeagues,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.leagues._def });
+      await qc.invalidateQueries({ queryKey: queryKeys.leagues.all });
     },
   });
 };

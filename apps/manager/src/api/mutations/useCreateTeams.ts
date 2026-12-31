@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import type { TeamType } from '~/api';
+import type { TeamType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export type TeamFormType = Pick<
   TeamType,
@@ -22,7 +22,7 @@ export const useCreateTeams = () => {
   return useMutation({
     mutationFn: postTeams,
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: queryKeys.teams._def });
+      await qc.invalidateQueries({ queryKey: queryKeys.teams.all });
     },
   });
 };

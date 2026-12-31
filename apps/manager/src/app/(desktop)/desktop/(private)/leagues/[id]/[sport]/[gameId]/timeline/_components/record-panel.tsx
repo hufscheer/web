@@ -17,9 +17,9 @@ import {
   useCreateTimelineFoul,
   useCreateTimelinePK,
   useCreateTimelineScore,
-  useCreateTimelinesProgress,
-  useCreateTimelinesReplace,
-  useCreateTimelinesWarning,
+  useCreateTimelineProgress,
+  useCreateTimelineReplacement,
+  useCreateTimelineWarning,
 } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { recordCopy } from '~/app/(desktop)/_utils/convert';
@@ -86,11 +86,11 @@ export const RecordPanel = ({
   const [saving, startSaving] = useTransition();
   const byGame = { gameId: game.gameId };
   const { mutateAsync: createScore } = useCreateTimelineScore(byGame);
-  const { mutateAsync: createReplacement } = useCreateTimelinesReplace(byGame);
+  const { mutateAsync: createReplacement } = useCreateTimelineReplacement(byGame);
   const { mutateAsync: createFoul } = useCreateTimelineFoul(byGame);
-  const { mutateAsync: createWarning } = useCreateTimelinesWarning(byGame);
+  const { mutateAsync: createWarning } = useCreateTimelineWarning(byGame);
   const { mutateAsync: createPk } = useCreateTimelinePK(byGame);
-  const { mutateAsync: createProgress } = useCreateTimelinesProgress(byGame);
+  const { mutateAsync: createProgress } = useCreateTimelineProgress(byGame);
 
   const base = {
     gameId: game.gameId,

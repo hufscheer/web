@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@hcc/api-base';
 
-import type { TimelinePayload } from '~/api/types';
+import type { TimelinePayload } from '../types';
 
 import { queryKeys } from '../queryKey';
 

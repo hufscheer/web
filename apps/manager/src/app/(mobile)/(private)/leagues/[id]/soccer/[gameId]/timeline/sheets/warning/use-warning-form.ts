@@ -3,12 +3,15 @@
 import { toast } from '@hcc/ui';
 import { useState } from 'react';
 
-import type { WarningType } from '~/api/types';
+import type { WarningType } from '~/api';
 
-import { useCreateTimelinesWarning } from '~/api/mutations/useCreateTimelineWarning';
-import { useSuspenseGameLineupPlaying } from '~/api/queries/useGameLineupPlaying';
-import { useSuspenseLeague } from '~/api/queries/useLeague';
-import { CARD_TYPE, QUARTER_TYPE } from '~/api/types';
+import {
+  useCreateTimelineWarning,
+  useSuspenseGameLineupPlaying,
+  useSuspenseLeague,
+  CARD_TYPE,
+  QUARTER_TYPE,
+} from '~/api';
 import {
   type SelectOption,
   usePlayerSelection,
@@ -43,7 +46,7 @@ type Params = {
 export function useWarningForm({ leagueId, gameId, onSubmitted }: Params) {
   const { data: league } = useSuspenseLeague({ leagueId });
   const { data: lineup } = useSuspenseGameLineupPlaying({ gameId });
-  const { mutate: createWarning, isPending } = useCreateTimelinesWarning({ gameId });
+  const { mutate: createWarning, isPending } = useCreateTimelineWarning({ gameId });
 
   const { teamId, playerId, playerOptions, isDisabled, onChangeTeam, onChangePlayer } =
     usePlayerSelection(lineup);

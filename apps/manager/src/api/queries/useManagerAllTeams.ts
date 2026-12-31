@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@hcc/api-base';
 
-import { queryKeys } from '~/api/queryKey';
+import { queryKeys } from '../queryKey';
 
 export const useSuspenseManagerAllTeams = () => useSuspenseQuery(queryKeys.teams.manager);

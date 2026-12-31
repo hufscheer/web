@@ -6,7 +6,7 @@ import { Suspense } from '@suspensive/react';
 import Link from 'next/link';
 import { notFound, useParams, useSearchParams } from 'next/navigation';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';

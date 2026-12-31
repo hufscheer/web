@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
+import { fetcher } from '../fetcher';
+import { queryKeys } from '../queryKey';
 
 export type Request = {
   leagueId: number;
@@ -19,8 +19,8 @@ export const useDeleteGames = () => {
     mutationFn: deleteGames,
     onSuccess: async () => {
       await Promise.all([
-        qc.invalidateQueries({ queryKey: queryKeys.leagues._def }),
-        qc.invalidateQueries({ queryKey: queryKeys.games._def }),
+        qc.invalidateQueries({ queryKey: queryKeys.leagues.all }),
+        qc.invalidateQueries({ queryKey: queryKeys.games.all }),
       ]);
     },
   });
