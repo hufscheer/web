@@ -1,4 +1,3 @@
-import { getQueryClient } from '@hcc/api-base';
 import { queryOptions } from '@tanstack/react-query';
 
 import type { GameType } from '../games/types';
@@ -59,6 +58,3 @@ export const teamQueries = {
         fetcher.get<TeamUnitAvailabilityType[]>('teams/units', { searchParams: payload }),
     }),
 };
-
-export const fetchTeam = (payload: TeamDetailPayload) =>
-  getQueryClient().query(teamQueries.detail(payload));

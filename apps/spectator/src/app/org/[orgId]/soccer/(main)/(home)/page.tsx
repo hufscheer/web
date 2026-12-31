@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 
 import { getQueryClient } from '@hcc/api-base';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary, noop } from '@tanstack/react-query';
 import { redirect } from 'next/navigation';
 
-import { fetchLeagueRecentGames } from '~/api';
+import { leagueQueries } from '~/api';
 import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
 import { RecentTabSkeleton } from '~/app/org/[orgId]/_components/home/recent-tab-skeleton';
 import { InstallGuidePopup } from '~/app/org/[orgId]/_components/install-guide-popup';
@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
     redirect('/welcome');
   }
 
-  await fetchLeagueRecentGames({ sportType: SPORT_TYPE, organizationId });
+  await qc.query(leagueQueries.recentGames({ sportType: SPORT_TYPE, organizationId })).catch(noop);
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-3">

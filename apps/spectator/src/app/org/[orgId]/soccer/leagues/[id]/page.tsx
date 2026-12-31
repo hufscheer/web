@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 
+import { getQueryClient } from '@hcc/api-base';
 import { Suspense } from '@suspensive/react';
 import { redirect } from 'next/navigation';
 
 import type { LeagueDetailType, LeagueTeamType } from '~/api';
 
-import { fetchLeague, fetchLeagueTeams } from '~/api';
+import { leagueQueries } from '~/api';
 import { RoundFilter } from '~/app/org/[orgId]/_components/leagues/round-filter';
 import { TeamFilter } from '~/app/org/[orgId]/_components/leagues/team-filter';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
@@ -31,17 +32,21 @@ const Page = async ({ searchParams, params }: Props) => {
     redirect(routes.home({ orgId, sport: SPORT_TYPE }));
   }
 
-  const league: LeagueDetailType = await fetchLeague({ leagueId: id });
+  const league: LeagueDetailType = await getQueryClient().query(
+    leagueQueries.detail({ leagueId: id }),
+  );
 
   const { round: _round, teams: _teams, third_place_match: _thirdPlaceMatch } = await searchParams;
   // const round = Number(_round) || league.inProgressRound;
   const round = Number(_round) || league.maxRound;
   const thirdPlaceMatch = _thirdPlaceMatch === 'true';
-  const teams: LeagueTeamType[] = await fetchLeagueTeams({
-    leagueId: id,
-    round,
-    thirdPlaceMatch,
-  });
+  const teams: LeagueTeamType[] = await getQueryClient().query(
+    leagueQueries.teams({
+      leagueId: id,
+      round,
+      thirdPlaceMatch,
+    }),
+  );
   const selectedTeams = _teams ? _teams.split(',').map(Number).filter(Boolean) : [];
 
   return (
@@ -76,7 +81,9 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 
   if (!_id || Number.isNaN(id) || id <= 0) return {};
 
-  const league: LeagueDetailType = await fetchLeague({ leagueId: id });
+  const league: LeagueDetailType = await getQueryClient().query(
+    leagueQueries.detail({ leagueId: id }),
+  );
   const title = league ? league.name : '';
   const url = routes.league({ orgId, id, sport: SPORT_TYPE });
 

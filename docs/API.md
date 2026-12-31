@@ -8,7 +8,7 @@
 | ------------------------------- | ---------------------------------------------------------------------- |
 | `packages/api-base`             | fetcher 생성, QueryClient 기본 옵션, `HTTPError` 재수출                |
 | `src/api/fetcher.ts`            | 앱의 기본 URL과 공통 응답 처리(manager의 401). `src/api` 안에서만 쓴다 |
-| `src/api/<도메인>/queries.ts`   | 쿼리 정의(`gameQueries`)와 서버용 `fetch*` 함수                        |
+| `src/api/<도메인>/queries.ts`   | 쿼리 정의(`gameQueries`)                                               |
 | `src/api/<도메인>/mutations.ts` | 요청 함수와 mutation 정의(`gameMutations`)                             |
 | `src/api/<도메인>/types.ts`     | 요청·응답 타입                                                         |
 | `src/api/index.ts`              | 앱에 공개하는 이름                                                     |
@@ -57,7 +57,9 @@ const { data: teams = [] } = useQuery({
 
 ## 서버에서 조회 (spectator)
 
-- 서버 컴포넌트는 `fetchLeague` 같은 함수로 조회한다. `getQueryClient()`는 요청마다 하나이고 `staleTime`이 60초라서, 한 요청 안의 같은 조회(`generateMetadata`와 `page`)는 캐시를 함께 쓴다.
+- 서버 컴포넌트도 쿼리 정의를 그대로 써서 `getQueryClient().query(leagueQueries.detail({ leagueId }))`로 조회한다. 이 호출을 감싼 `fetch*` 함수를 만들지 않는다.
+- `getQueryClient()`는 요청마다 하나이고 `staleTime`이 60초라서, 한 요청 안의 같은 조회(`generateMetadata`와 `page`)는 캐시를 함께 쓴다.
+- 결과를 서버에서 바로 쓰면 오류를 그대로 던지거나 화면에 맞게 처리한다. `HydrationBoundary`로 넘기려고 미리 불러오기만 하면 `.catch(noop)`을 붙인다. 붙이지 않으면 요청이 실패할 때 페이지 전체가 오류가 되고, 페이지 안의 `ErrorBoundary`가 잡지 못한다. `noop`은 `@tanstack/react-query`에서 가져온다.
 - `HydrationBoundary`는 서버에서 받은 데이터를 클라이언트 훅이 같은 key로 읽을 때만 쓴다. props로 넘기면 필요 없다.
 
 ## mutation

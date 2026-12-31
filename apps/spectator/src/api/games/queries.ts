@@ -1,4 +1,3 @@
-import { getQueryClient } from '@hcc/api-base';
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 
 import type { CheerTalkListResponse, CheerTalkPayload } from '../cheer-talks/types';
@@ -66,6 +65,3 @@ export const gameQueries = {
       queryFn: () => fetcher.get<GameQuarterScoresType>(`games/${payload.gameId}/quarter-scores`),
     }),
 };
-
-export const fetchGame = (payload: GameDetailPayload) =>
-  getQueryClient().query(gameQueries.detail(payload));

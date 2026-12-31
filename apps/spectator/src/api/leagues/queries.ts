@@ -1,4 +1,3 @@
-import { getQueryClient } from '@hcc/api-base';
 import { queryOptions } from '@tanstack/react-query';
 
 import type { GameListResponse } from '../games/types';
@@ -72,12 +71,3 @@ export const leagueQueries = {
         }),
     }),
 };
-
-export const fetchLeague = (payload: LeagueDetailPayload) =>
-  getQueryClient().query(leagueQueries.detail(payload));
-
-export const fetchLeagueRecentGames = (payload?: LeagueRecentGamesPayload) =>
-  getQueryClient().query(leagueQueries.recentGames(payload));
-
-export const fetchLeagueTeams = (payload: LeagueTeamsPayload) =>
-  getQueryClient().query(leagueQueries.teams(payload));

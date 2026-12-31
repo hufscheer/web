@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 
+import { getQueryClient } from '@hcc/api-base';
 import * as Tabs from '@radix-ui/react-tabs';
 import { Suspense } from '@suspensive/react';
 import { redirect } from 'next/navigation';
 
 import type { GameType } from '~/api';
 
-import { fetchGame } from '~/api';
+import { gameQueries } from '~/api';
 import { GameLiveSync } from '~/app/org/[orgId]/_components/game-live-sync';
 import { GameTabsRoot } from '~/app/org/[orgId]/_components/game-tabs-root';
 import { CheerVS } from '~/app/org/[orgId]/_components/game/cheer-vs';
@@ -112,7 +113,9 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
   if (!_id || Number.isNaN(id) || id <= 0) return {};
 
   // 캐시(ISR)되는 페이지는 메타데이터 오류가 곧 페이지 오류(500)가 된다. 전처럼 제목 없이 그리고 본문은 클라이언트가 가져온다
-  const game: GameType | null = await fetchGame({ gameId: id }).catch(() => null);
+  const game: GameType | null = await getQueryClient()
+    .query(gameQueries.detail({ gameId: id }))
+    .catch(() => null);
   if (!game) return {};
 
   const teamNames = game.gameTeams.map((t) => t.gameTeamName);

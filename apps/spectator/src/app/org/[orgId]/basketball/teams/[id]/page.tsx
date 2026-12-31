@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 
+import { getQueryClient } from '@hcc/api-base';
 import { Suspense } from '@suspensive/react';
 import { redirect } from 'next/navigation';
 
 import type { TeamDetailType } from '~/api';
 
-import { fetchTeam } from '~/api';
+import { teamQueries } from '~/api';
 import { TeamInfo, TeamInfoSkeleton } from '~/app/org/[orgId]/_components/team-detail/team-info';
 import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { Header } from '~/components/layout';
@@ -52,7 +53,9 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
   if (!_id || Number.isNaN(id) || id <= 0) return {};
 
   // 캐시(ISR)되는 페이지는 메타데이터 오류가 곧 페이지 오류(500)가 된다. 전처럼 제목 없이 그리고 본문은 클라이언트가 가져온다
-  const team: TeamDetailType | null = await fetchTeam({ id }).catch(() => null);
+  const team: TeamDetailType | null = await getQueryClient()
+    .query(teamQueries.detail({ id }))
+    .catch(() => null);
   if (!team) return {};
 
   const title = team.name;
