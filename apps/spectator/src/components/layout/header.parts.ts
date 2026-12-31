@@ -1,1 +1,1 @@
-export { Root, Arrow, LinkLogo } from './header';
+export { Root, Arrow, LinkLogo, Detail } from './header';

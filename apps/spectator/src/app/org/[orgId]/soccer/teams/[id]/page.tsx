@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation';
 import type { TeamDetailType } from '~/api';
 
 import { fetchTeam } from '~/api';
-import { Header } from '~/components/layout';
+import { Header, Screen } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
 import { SPORT_TYPE } from '../../_constants';
@@ -26,17 +26,14 @@ const Page = async ({ params }: Props) => {
   }
 
   return (
-    <div className="flex min-h-svh flex-col">
-      <Header.Root
-        left={<Header.Arrow />}
-        center={<Header.LinkLogo sport={SPORT_TYPE} orgId={orgId} />}
-      />
+    <Screen>
+      <Header.Detail sport={SPORT_TYPE} orgId={orgId} />
       <div className="flex flex-1 flex-col">
         <Suspense clientOnly fallback={<TeamInfoSkeleton />}>
           <TeamInfo id={id} />
         </Suspense>
       </div>
-    </div>
+    </Screen>
   );
 };
 

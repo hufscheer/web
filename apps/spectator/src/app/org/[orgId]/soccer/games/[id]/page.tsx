@@ -9,7 +9,7 @@ import type { GameType } from '~/api';
 import { fetchGame } from '~/api';
 import { GameLiveSync } from '~/app/org/[orgId]/_components/game-live-sync';
 import { GameTabsRoot } from '~/app/org/[orgId]/_components/game-tabs-root';
-import { Header } from '~/components/layout';
+import { Header, Screen } from '~/components/layout';
 import { TabTrigger } from '~/components/ui';
 import { routes } from '~/constants/routes';
 
@@ -35,13 +35,10 @@ const Page = async ({ params }: Props) => {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-white">
+    <Screen fixed>
       <GameLiveSync gameId={id} />
 
-      <Header.Root
-        left={<Header.Arrow />}
-        center={<Header.LinkLogo sport={SPORT_TYPE} orgId={orgId} />}
-      />
+      <Header.Detail sport={SPORT_TYPE} orgId={orgId} />
 
       <Suspense clientOnly fallback={<BannerSkeleton />}>
         <Banner gameId={id} />
@@ -96,7 +93,7 @@ const Page = async ({ params }: Props) => {
           </Suspense>
         </Tabs.Content>
       </GameTabsRoot>
-    </div>
+    </Screen>
   );
 };
 

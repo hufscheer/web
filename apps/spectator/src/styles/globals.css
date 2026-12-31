@@ -20,7 +20,8 @@
   --color-greyscale-25: #f5f5f7;
   --color-white: #ffffff;
 
-  --spacing-navbar-height: 4rem;
+  --spacing-safe-bottom: 0px;
+  --spacing-navbar-height: calc(4rem + var(--spacing-safe-bottom));
   --animate-shimmer: shimmer 1.5s ease-in-out infinite;
   --animate-bell-ring: bell-ring 0.7s ease-in-out;
 
@@ -63,7 +64,16 @@
   }
 }
 
+/* 홈 화면에 추가한 웹앱에서만 하단 Safe Area를 적용한다. 브라우저 접속은 0px를 유지한다. */
+@media (display-mode: standalone) {
+  :root {
+    --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
 body {
+  /* 공유 스타일의 env() 여백을 끈다. 하단 여백은 화면별로 safe-bottom을 쓴다. */
+  padding-bottom: 0;
   font-family:
     'Pretendard Variable',
     Pretendard,
