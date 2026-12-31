@@ -114,6 +114,7 @@ CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm 
 | spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 조직 화면용 `routes.*` 헬퍼는 타입으로 `orgId`를 요구한다. 리터럴 사용은 리뷰에서 확인. |
 | 앱에서는 `ky`를 직접 import하지 않고, API 코드는 `~/api`에서만 가져온다([`docs/API.md`](docs/API.md)). | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
 | `Suspense`에는 `fallback`을 주고, 한 함수에서 `useSuspenseQuery`를 이어 부르지 않는다. mutation 정의를 펼친 뒤 `onSuccess`를 덮어쓰지 않는다. | oxlint `hcc/*` (`scripts/oxlint-plugin-hcc.mjs`, `pnpm lint`, CI) |
+| 화면에서 `error.response`의 본문을 읽지 않는다. 서버 문구는 `HTTPError.userMessage`를, 저장 실패 문구는 앱의 `src/utils/http-error.ts`를 쓴다([`docs/API.md`](docs/API.md)). | 강제 수단 없음. 리뷰에서 확인. |
 | manager의 세션 만료(401) 처리는 `apps/manager/src/api/fetcher.ts` 한 곳에 둔다. 화면별 토큰 검사를 추가하지 않는다. | 강제 수단 없음. 리뷰에서 확인. |
 | 콘솔 출력은 `console.warn`·`console.error`만 쓴다. 훅은 조건문·반복문 밖에서 호출한다. | oxlint `no-console`, `rules-of-hooks` (`pnpm lint`, CI) |
 | 커밋 메시지는 Conventional Commits를 따른다. | commitlint (`commit-msg` 훅) |
