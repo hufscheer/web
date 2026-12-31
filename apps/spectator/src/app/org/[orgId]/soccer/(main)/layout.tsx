@@ -1,6 +1,5 @@
 import type { ComponentProps, PropsWithChildren } from 'react';
 
-import '@hcc/ui/styles.css';
 import '~/styles/globals.css';
 import { Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
