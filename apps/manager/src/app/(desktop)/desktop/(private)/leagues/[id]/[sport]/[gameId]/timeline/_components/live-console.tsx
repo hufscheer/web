@@ -20,7 +20,9 @@ type Props = {
   game: Game;
   serverLineups: [Lineup, Lineup];
   serverRecords: TimelineRecord[];
-  progressActions: ProgressAvailableAction[];
+  /** 아직 받지 못했으면 undefined 다. 빈 배열은 기록할 진행이 없다는 뜻이다 */
+  progressActions: ProgressAvailableAction[] | undefined;
+  hasProgressError: boolean;
   quarterScores: QuarterScoreType[];
 };
 
@@ -56,6 +58,7 @@ export const LiveConsole = ({
   serverLineups,
   serverRecords,
   progressActions,
+  hasProgressError,
   quarterScores,
 }: Props) => {
   const qc = useQueryClient();
@@ -204,6 +207,7 @@ export const LiveConsole = ({
           onAddRecord={addRecord}
           onSubstitute={substitute}
           progressActions={progressActions}
+          hasProgressError={hasProgressError}
           onToast={push}
           onError={pushError}
           onSaved={settle}

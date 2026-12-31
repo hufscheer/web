@@ -66,7 +66,7 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
     ],
   });
   const { data: quarterScores } = useQuery({ ...quarterScoresQuery, ...optional });
-  const { data: progress } = useQuery({ ...progressQuery, ...optional });
+  const { data: progress, isError: hasProgressError } = useQuery({ ...progressQuery, ...optional });
 
   const game = useMemo(() => toGame(detail.data, sportType), [detail.data, sportType]);
   const serverLineups = useMemo(
@@ -83,7 +83,8 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
       game={game}
       serverLineups={serverLineups}
       serverRecords={serverRecords}
-      progressActions={progress?.availableActions ?? []}
+      progressActions={progress && (progress.availableActions ?? [])}
+      hasProgressError={hasProgressError}
       quarterScores={quarterScores ?? []}
     />
   );
