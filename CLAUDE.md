@@ -10,7 +10,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - **Frontend**: React 19, Next.js 16 (App Router), TypeScript
 - **Styling**: 앱은 Tailwind CSS 4, `@hcc/ui`는 vanilla-extract(일부 기존 컴포넌트는 CSS Modules)
 - **Data**: TanStack Query, `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
-- **Tooling**: oxlint, oxfmt, Vitest(`packages/toolkit`, `apps/manager`)
+- **Tooling**: oxlint, oxfmt, Vitest(`packages/api-base`, `packages/toolkit`, `apps/manager`)
 - **Deploy**: Vercel
 
 > **대회(League) · 게임(Game) · 응원톡(CheerTalk) 같은 도메인 명사가 등장하면** `docs/DOMAIN.md`에서 정의를 먼저 확인한다. 영문 표기는 코드·타입·라우트에 그대로 사용된다.
@@ -30,7 +30,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 - 요청된 도메인 범위 안에서만 변경한다. 무관 파일은 건드리지 않는다.
 - 로직은 앱의 `src/`에 둔다. spectator와 manager가 실제로 함께 쓸 때만 `packages/*`로 옮긴다.
-- API 호출은 `@hcc/api-base`와 각 앱의 `src/api/` 레이어 컨벤션을 따른다.
+- API 호출, 쿼리, mutation을 추가하거나 고치기 전에 [`docs/API.md`](docs/API.md)를 읽고 따른다.
 - 재사용 컴포넌트는 `@hcc/ui`에 두고, 앱별 화면은 그걸 조립해 구성한다. manager 데스크톱도 같다. 데스크톱의 기존 자체 컴포넌트(`_components/ui`)는 [#663](https://github.com/hufscheer/web/issues/663)에서 옮기는 중이므로, 새 화면은 `@hcc/ui`에 있는 것을 쓰고 같은 역할의 컴포넌트를 새로 만들지 않는다.
 
 ## Code conventions
@@ -111,6 +111,7 @@ CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm 
 | 화면에서 종목 이름을 비교하지 않는다(`sportType === 'SOCCER'`, `isBasketball`). 값 차이는 `satisfies Record<SportType, …>` 설정에, UI·동작 차이는 종목별 컴포넌트에 두고 설정에서 고른다. 서버 값으로 구분되면 `record.type`으로 분기한다. `[sport]`의 `page.tsx`는 파라미터 검증과 조립만 한다. 새 코드에 적용하며, 기존 위반은 [#664](https://github.com/hufscheer/web/issues/664)에서 고친다. | `Record`에서 빠진 종목은 `pnpm typecheck` (CI). 종목 이름 비교와 page 역할은 아직 잡는 도구가 없어 리뷰에서 확인(비교 검사는 #664에서 추가 예정). |
 | `src/api/types`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
 | spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 조직 화면용 `routes.*` 헬퍼는 타입으로 `orgId`를 요구한다. 리터럴 사용은 리뷰에서 확인. |
+| 앱에서는 `@tanstack/react-query`와 `ky`를 직접 import하지 않고, API 코드는 `~/api`에서만 가져온다([`docs/API.md`](docs/API.md)). | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
 | manager의 세션 만료(401) 처리는 `apps/manager/src/api/fetcher.ts` 한 곳에 둔다. 화면별 토큰 검사를 추가하지 않는다. | 강제 수단 없음. 리뷰에서 확인. |
 | 콘솔 출력은 `console.warn`·`console.error`만 쓴다. 훅은 조건문·반복문 밖에서 호출한다. | oxlint `no-console`, `rules-of-hooks` (`pnpm lint`, CI) |
 | 커밋 메시지는 Conventional Commits를 따른다. | commitlint (`commit-msg` 훅) |
@@ -119,5 +120,6 @@ CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm 
 ## 추가 참고
 
 - 도메인 용어·엔티티 관계: [`docs/DOMAIN.md`](docs/DOMAIN.md)
+- API 레이어 규칙: [`docs/API.md`](docs/API.md)
 - 화면 변경을 dev API로 확인할 때: `.claude/skills/`의 `verify-manager`, `verify-spectator`
 - 디자인·Next.js·React 성능 작업: `.agents/skills/`의 해당 skill을 먼저 읽는다.

@@ -59,6 +59,36 @@
       }
     },
     {
+      "files": ["apps/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@tanstack/react-query",
+                "message": "'@hcc/api-base'에서 import하세요. 버전과 기본 옵션을 한 곳에서 관리합니다."
+              },
+              {
+                "name": "ky",
+                "message": "요청은 'src/api'의 fetcher로, HTTPError는 '@hcc/api-base'에서 가져오세요."
+              }
+            ],
+            "patterns": [
+              {
+                "regex": "^\\.\\./\\.\\.(/|$)",
+                "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              },
+              {
+                "regex": "^(~|\\.\\.?)/api/",
+                "message": "API 레이어 밖에서는 '~/api'에서, 안에서는 상대 경로로 import하세요. fetcher는 'src/api' 안에서만 씁니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["**/*.stories.tsx"],
       "rules": {
         "eslint/no-console": "off",
