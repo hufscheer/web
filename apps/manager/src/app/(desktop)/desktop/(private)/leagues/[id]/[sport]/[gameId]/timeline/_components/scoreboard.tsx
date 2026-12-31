@@ -1,9 +1,9 @@
+import { SmsIcon } from '@hcc/icons';
 import Link from 'next/link';
 
 import type { QuarterScoreType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
-import { SmsIcon } from '~/app/(desktop)/_components/icons';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';
 import { Button } from '~/app/(desktop)/_components/ui/button';

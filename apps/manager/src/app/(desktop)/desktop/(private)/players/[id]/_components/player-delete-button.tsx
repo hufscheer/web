@@ -1,10 +1,10 @@
 'use client';
 
+import { DeleteOutlineIcon } from '@hcc/icons';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { useDeletePlayers } from '~/api';
-import { DeleteOutlineIcon } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';

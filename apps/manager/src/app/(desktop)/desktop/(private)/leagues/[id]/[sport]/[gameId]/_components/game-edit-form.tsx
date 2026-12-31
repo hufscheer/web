@@ -1,5 +1,6 @@
 'use client';
 
+import { DeleteOutlineIcon } from '@hcc/icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -8,7 +9,6 @@ import type { GameUpdateFormType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
 import { useDeleteGames, useUpdateGames } from '~/api';
-import { DeleteOutlineIcon } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { DateTimeInput } from '~/app/(desktop)/_components/ui/date-time-input';

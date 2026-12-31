@@ -1,5 +1,13 @@
 'use client';
 
+import {
+  AddCircleIcon,
+  ErrorIcon,
+  FoulMonoIcon,
+  SettingsIcon,
+  SportsAndOutdoorsIcon,
+  TradeMonoIcon,
+} from '@hcc/icons';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 
 import type { ProgressAvailableAction } from '~/api';
@@ -13,14 +21,6 @@ import {
   useCreateTimelinesReplace,
   useCreateTimelinesWarning,
 } from '~/api';
-import {
-  AddCircleIcon,
-  ErrorIcon,
-  FoulIcon,
-  SettingsIcon,
-  SportsAndOutdoorsIcon,
-  TradeIcon,
-} from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { recordCopy } from '~/app/(desktop)/_utils/convert';
 import { cn } from '~/utils/cn';
@@ -178,12 +178,12 @@ export const RecordPanel = ({
     { key: 'progress', label: '상태 변경', accent: 'var(--color-primary-600)', Icon: SettingsIcon },
   ];
   const secondaryTabs: typeof primaryTabs = [
-    { key: 'sub', label: '교체', accent: 'var(--color-neutral-600)', Icon: TradeIcon },
+    { key: 'sub', label: '교체', accent: 'var(--color-neutral-600)', Icon: TradeMonoIcon },
     {
       key: 'sanction',
       label: isBasketball ? '파울' : '경고',
       accent: 'var(--color-danger-600)',
-      Icon: isBasketball ? FoulIcon : ErrorIcon,
+      Icon: isBasketball ? FoulMonoIcon : ErrorIcon,
     },
     ...(isBasketball
       ? []

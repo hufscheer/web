@@ -1,9 +1,9 @@
 'use client';
 
+import { ErrorIcon } from '@hcc/icons';
 import { HTTPError } from 'ky';
 import Link from 'next/link';
 
-import { ErrorIcon } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
 

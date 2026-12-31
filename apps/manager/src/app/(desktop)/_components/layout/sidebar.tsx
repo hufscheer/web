@@ -1,10 +1,5 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useSyncExternalStore } from 'react';
-
-import { useMemberInfo } from '~/api';
 import {
   BasketballIcon,
   CloseIcon,
@@ -15,7 +10,12 @@ import {
   RewardedAdsIcon,
   SmsIcon,
   SportsAndOutdoorsIcon,
-} from '~/app/(desktop)/_components/icons';
+} from '@hcc/icons';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
+
+import { useMemberInfo } from '~/api';
 import { openCommandPalette } from '~/app/(desktop)/_components/layout/command-palette';
 import { BASE, routes } from '~/app/(desktop)/_constants/routes';
 import { useMyLiveGames } from '~/app/(desktop)/_hooks/useMyGames';

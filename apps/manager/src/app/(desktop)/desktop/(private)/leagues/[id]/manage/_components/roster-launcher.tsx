@@ -1,11 +1,11 @@
 'use client';
 
+import { HCCBigLogo } from '@hcc/icons';
 import { useState } from 'react';
 
 import type { LeagueTeamType } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { HCCBigLogo } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { RosterAssistant } from '~/app/(desktop)/desktop/(private)/teams/_components/roster-assistant';

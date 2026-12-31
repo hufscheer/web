@@ -1,8 +1,9 @@
 'use client';
 
+import { AddIcon, CaptainIcon, CloseIcon } from '@hcc/icons';
+
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { AddIcon, CaptainIcon, CloseIcon } from '~/app/(desktop)/_components/icons';
 import { PositionSelect } from '~/app/(desktop)/_components/position-select';
 import { cn } from '~/utils/cn';
 

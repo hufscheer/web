@@ -1,4 +1,4 @@
-import { Trophy2Icon } from '@hcc/icons';
+import { TrophyGoldIcon } from '@hcc/icons';
 import { Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
@@ -28,7 +28,7 @@ export const WinnerRecord = ({ winner, isHome }: Props) => {
         </Typography>
       </div>
 
-      <Trophy2Icon size={24} className="text-amber-500" aria-hidden />
+      <TrophyGoldIcon size={24} />
 
       <div className={twMerge('column', isHome ? 'items-start' : 'items-end')}>
         <Typography fontSize={14} weight="semibold" lineHeight="none">

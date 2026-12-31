@@ -1,12 +1,12 @@
 'use client';
 
+import { AddIcon } from '@hcc/icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import type { ManagerLeague, SportType } from '~/app/(desktop)/_types';
 
-import { AddIcon } from '~/app/(desktop)/_components/icons';
 import { SportIcon, SportTag } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';
 import { Button } from '~/app/(desktop)/_components/ui/button';

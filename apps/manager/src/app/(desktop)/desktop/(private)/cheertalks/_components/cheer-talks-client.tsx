@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 
+import { CheckSmallIcon, DeleteOutlineIcon, ErrorIcon } from '@hcc/icons';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { useState } from 'react';
 
@@ -19,7 +20,6 @@ import {
   useUpdateCheerTalkUnblock,
 } from '~/api';
 import { ErrorState } from '~/app/(desktop)/_components/error-state';
-import { CheckSmallIcon, DeleteOutlineIcon, ErrorIcon } from '~/app/(desktop)/_components/icons';
 import { PageHeader, type Crumb } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {

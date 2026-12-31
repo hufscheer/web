@@ -1,8 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-
 import {
   AddIcon,
   GroupIcon,
@@ -10,7 +7,10 @@ import {
   RewardedAdsIcon,
   SmsIcon,
   TimerOutlineIcon,
-} from '~/app/(desktop)/_components/icons';
+} from '@hcc/icons';
+import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { matchup } from '~/app/(desktop)/_constants/sports';
 import { useMyLiveGames } from '~/app/(desktop)/_hooks/useMyGames';

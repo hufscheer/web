@@ -1,4 +1,4 @@
-import { HCCBigLogo } from '~/app/(desktop)/_components/icons';
+import { HCCBigLogo } from '@hcc/icons';
 
 import { LoginForm } from './_components/login-form';
 

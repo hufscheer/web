@@ -1,9 +1,9 @@
+import { AddIcon, TrophyIcon } from '@hcc/icons';
 import Link from 'next/link';
 import { Fragment } from 'react';
 
 import type { Bracket, BracketMatch, BracketTeam, Game, SportType } from '~/app/(desktop)/_types';
 
-import { AddIcon, TrophyIcon } from '~/app/(desktop)/_components/icons';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { roundLabel } from '~/app/(desktop)/_constants/sports';
 import { monthDay, timeOf } from '~/app/(desktop)/_utils/date';

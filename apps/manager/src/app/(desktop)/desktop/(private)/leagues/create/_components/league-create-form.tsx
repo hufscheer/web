@@ -1,12 +1,12 @@
 'use client';
 
+import { CheckSmallIcon } from '@hcc/icons';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import type { SportType } from '~/app/(desktop)/_types';
 
 import { useCreateLeagues, useSuspenseManagerAllTeams } from '~/api';
-import { CheckSmallIcon } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import {

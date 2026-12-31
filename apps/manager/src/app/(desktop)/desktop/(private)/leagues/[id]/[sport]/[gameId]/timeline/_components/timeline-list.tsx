@@ -1,16 +1,16 @@
 'use client';
 
+import {
+  BasketballIcon,
+  DeleteOutlineIcon,
+  FoulMonoIcon,
+  SportsAndOutdoorsIcon,
+  TradeMonoIcon,
+} from '@hcc/icons';
 import { Fragment } from 'react';
 
 import type { Game, TimelineRecord } from '~/app/(desktop)/_types';
 
-import {
-  BasketballIcon,
-  DeleteOutlineIcon,
-  FoulIcon,
-  SportsAndOutdoorsIcon,
-  TradeIcon,
-} from '~/app/(desktop)/_components/icons';
 import { cn } from '~/utils/cn';
 
 type Props = {
@@ -43,7 +43,7 @@ const RecordIcon = ({ record, basketball }: { record: TimelineRecord; basketball
       );
     case 'SOCCER_REPLACEMENT':
     case 'BASKETBALL_REPLACEMENT':
-      return <TradeIcon size={18} className="shrink-0 text-[var(--color-rec-swap)]" />;
+      return <TradeMonoIcon size={18} className="shrink-0 text-[var(--color-rec-swap)]" />;
     case 'WARNING_CARD':
       return (
         <span
@@ -57,7 +57,7 @@ const RecordIcon = ({ record, basketball }: { record: TimelineRecord; basketball
         />
       );
     case 'FOUL':
-      return <FoulIcon size={18} className="shrink-0 text-[var(--color-rec-foul)]" />;
+      return <FoulMonoIcon size={18} className="shrink-0 text-[var(--color-rec-foul)]" />;
     default:
       return null;
   }

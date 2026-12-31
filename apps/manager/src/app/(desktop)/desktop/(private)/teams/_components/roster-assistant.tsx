@@ -1,5 +1,6 @@
 'use client';
 
+import { CloseIcon, HCCBigLogo } from '@hcc/icons';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -7,7 +8,6 @@ import type { NLPlayerInput, NLPlayerStatus, ParseFailedLine } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
 import { useCheckDuplicateNL, useExecuteNL, useParseNL, useProcessNL, useRegisterNL } from '~/api';
-import { CloseIcon, HCCBigLogo } from '~/app/(desktop)/_components/icons';
 import { Badge } from '~/app/(desktop)/_components/ui/badge';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText } from '~/app/(desktop)/_components/ui/field';

@@ -1,6 +1,7 @@
+import { BasketballIcon, SportsAndOutdoorsIcon } from '@hcc/icons';
+
 import type { SportType } from '~/api';
 
-import { BasketballIcon, SportsAndOutdoorsIcon } from '~/app/(desktop)/_components/icons';
 import { SPORT_COLOR, SPORT_COLOR_SOFT } from '~/app/(desktop)/_constants/sports';
 import { getSportConfig } from '~/constants/sports';
 

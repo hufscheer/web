@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery, useSuspenseQuery } from '@hcc/api-base';
+import { AddIcon, ChevronForwardIcon } from '@hcc/icons';
 import { HTTPError } from 'ky';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -8,7 +9,6 @@ import { useMemo, useState } from 'react';
 import type { Player, SportType } from '~/app/(desktop)/_types';
 
 import { queryKeys } from '~/api';
-import { AddIcon, ChevronForwardIcon } from '~/app/(desktop)/_components/icons';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Button } from '~/app/(desktop)/_components/ui/button';

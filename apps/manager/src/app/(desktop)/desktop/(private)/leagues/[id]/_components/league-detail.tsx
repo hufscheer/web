@@ -1,6 +1,7 @@
 'use client';
 
 import { useQueryClient, useSuspenseQueries } from '@hcc/api-base';
+import { AddIcon, ChevronForwardIcon, SettingsIcon, SmsIcon } from '@hcc/icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -8,12 +9,6 @@ import type { GameStateType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
 import { queryKeys } from '~/api';
-import {
-  AddIcon,
-  ChevronForwardIcon,
-  SettingsIcon,
-  SmsIcon,
-} from '~/app/(desktop)/_components/icons';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportTag } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';
