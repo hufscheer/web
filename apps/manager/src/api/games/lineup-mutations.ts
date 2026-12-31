@@ -1,10 +1,9 @@
-import type { QueryClient } from '@tanstack/react-query';
-
 import { mutationOptions } from '@tanstack/react-query';
 
 import type { GameTeamLineupCreateRequest } from './types';
 
 import { fetcher } from '../fetcher';
+import { invalidateOnce, runBatch } from '../invalidate-once';
 import { gameQueries } from './queries';
 
 type LineupPlayerPayload = {
@@ -48,46 +47,24 @@ const patchLineupPlayerPosition = ({ gameId, lineupPlayerId, position }: UpdateP
   });
 
 /** 라인업과 출전 선수 응답에 같은 선수의 상태가 들어 있어 항상 함께 다시 받는다 */
-const invalidateLineup = (client: QueryClient) =>
-  Promise.all([
-    client.invalidateQueries({ queryKey: gameQueries.allLineup }),
-    client.invalidateQueries({ queryKey: gameQueries.allLineupPlaying }),
-  ]);
+const invalidateLineup = invalidateOnce(gameQueries.allLineup, [
+  gameQueries.allLineup,
+  gameQueries.allLineupPlaying,
+]);
 
 export const lineupMutations = {
-  createPlayer: () =>
-    mutationOptions({
-      mutationFn: postLineupPlayer,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
-  deletePlayer: () =>
-    mutationOptions({
-      mutationFn: deleteLineupPlayer,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
+  /** 라인업 저장 한 번에 보내는 요청들을 묶는다. 라인업은 모두 끝난 뒤 한 번만 다시 받는다 */
+  batch: () => mutationOptions({ mutationFn: runBatch, ...invalidateLineup }),
+  createPlayer: () => mutationOptions({ mutationFn: postLineupPlayer, ...invalidateLineup }),
+  deletePlayer: () => mutationOptions({ mutationFn: deleteLineupPlayer, ...invalidateLineup }),
   updateToStarter: () =>
-    mutationOptions({
-      mutationFn: patchLineupPlayerToStarter,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
+    mutationOptions({ mutationFn: patchLineupPlayerToStarter, ...invalidateLineup }),
   updateToCandidate: () =>
-    mutationOptions({
-      mutationFn: patchLineupPlayerToCandidate,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
+    mutationOptions({ mutationFn: patchLineupPlayerToCandidate, ...invalidateLineup }),
   registerCaptain: () =>
-    mutationOptions({
-      mutationFn: putLineupPlayerCaptainRegister,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
+    mutationOptions({ mutationFn: putLineupPlayerCaptainRegister, ...invalidateLineup }),
   revokeCaptain: () =>
-    mutationOptions({
-      mutationFn: patchLineupPlayerCaptainRevoke,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
+    mutationOptions({ mutationFn: patchLineupPlayerCaptainRevoke, ...invalidateLineup }),
   updatePosition: () =>
-    mutationOptions({
-      mutationFn: patchLineupPlayerPosition,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) => invalidateLineup(client),
-    }),
+    mutationOptions({ mutationFn: patchLineupPlayerPosition, ...invalidateLineup }),
 };

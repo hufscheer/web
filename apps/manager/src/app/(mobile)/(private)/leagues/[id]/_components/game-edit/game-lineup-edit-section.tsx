@@ -2,7 +2,7 @@
 
 import { Button, Spinner, toast } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 
 import {
@@ -53,10 +53,15 @@ const initializeSelection = (
 };
 
 const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
-  const { data: lineup } = useSuspenseQuery(gameQueries.lineup({ gameId }));
-  const { data: leagueTeams } = useSuspenseQuery(leagueQueries.teams({ leagueId }));
+  const [{ data: league }, { data: game }, { data: lineup }, { data: leagueTeams }] =
+    useSuspenseQueries({
+      queries: [
+        leagueQueries.detail({ leagueId }),
+        gameQueries.detail({ gameId }),
+        gameQueries.lineup({ gameId }),
+        leagueQueries.teams({ leagueId }),
+      ],
+    });
 
   const gameTeam1 = game.gameTeams?.[0];
   const gameTeam2 = game.gameTeams?.[1];
@@ -78,16 +83,12 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
   const leagueTeam1 = findLeagueTeam(gameTeam1, team1Name);
   const leagueTeam2 = findLeagueTeam(gameTeam2, team2Name);
 
-  const { data: team1Players } = useSuspenseQuery(
-    leagueQueries.teamsPlayers({
-      leagueTeamId: leagueTeam1?.leagueTeamId ?? 0,
-    }),
-  );
-  const { data: team2Players } = useSuspenseQuery(
-    leagueQueries.teamsPlayers({
-      leagueTeamId: leagueTeam2?.leagueTeamId ?? 0,
-    }),
-  );
+  const [{ data: team1Players }, { data: team2Players }] = useSuspenseQueries({
+    queries: [
+      leagueQueries.teamsPlayers({ leagueTeamId: leagueTeam1?.leagueTeamId ?? 0 }),
+      leagueQueries.teamsPlayers({ leagueTeamId: leagueTeam2?.leagueTeamId ?? 0 }),
+    ],
+  });
 
   const team1PlayerByPlayerId = useMemo(() => {
     const map = new Map<number, LeagueTeamsPlayerType>();
@@ -119,6 +120,7 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
   const [activeTab, setActiveTab] = useState<1 | 2>(1);
   const [saving, setSaving] = useState(false);
 
+  const { mutateAsync: saveLineup } = useMutation(lineupMutations.batch());
   const { mutateAsync: createLineup } = useMutation(lineupMutations.createPlayer());
   const { mutateAsync: deleteLineupPlayer } = useMutation(lineupMutations.deletePlayer());
   const { mutateAsync: patchStarter } = useMutation(lineupMutations.updateToStarter());
@@ -252,8 +254,10 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
     if (!gameTeam1 || !gameTeam2) return;
     setSaving(true);
     try {
-      await applyTeamChanges(gameTeam1.gameTeamId, originalTeam1Selection, team1Selection);
-      await applyTeamChanges(gameTeam2.gameTeamId, originalTeam2Selection, team2Selection);
+      await saveLineup(async () => {
+        await applyTeamChanges(gameTeam1.gameTeamId, originalTeam1Selection, team1Selection);
+        await applyTeamChanges(gameTeam2.gameTeamId, originalTeam2Selection, team2Selection);
+      });
 
       toast.success('라인업을 수정했어요');
       onNext();

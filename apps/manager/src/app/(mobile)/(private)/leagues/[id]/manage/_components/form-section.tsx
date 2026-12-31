@@ -12,6 +12,7 @@ export const LeagueEditContainer = ({ leagueId }: { leagueId: number }) => {
 
   const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
   const { data: teams } = useQuery(leagueQueries.teams({ leagueId }));
+  const { mutateAsync: saveLeague } = useMutation(leagueMutations.batch());
   const { mutateAsync: updateLeague } = useMutation(leagueMutations.update());
   const { mutateAsync: updateLeagueTeams } = useMutation(leagueMutations.addTeams());
   const { mutateAsync: deleteLeagueTeams } = useMutation(leagueMutations.deleteTeams());
@@ -28,13 +29,15 @@ export const LeagueEditContainer = ({ leagueId }: { leagueId: number }) => {
         .map((t) => t.teamId)
         .filter((id) => !submittedTeamIds.has(id));
 
-      await Promise.all([
-        updateLeague({ leagueId, ...data }),
-        ...(newTeamIds.length > 0 ? [updateLeagueTeams({ leagueId, teamIds: newTeamIds })] : []),
-        ...(removedTeamIds.length > 0
-          ? [deleteLeagueTeams({ leagueId, teamIds: removedTeamIds })]
-          : []),
-      ]);
+      await saveLeague(async () => {
+        await Promise.all([
+          updateLeague({ leagueId, ...data }),
+          ...(newTeamIds.length > 0 ? [updateLeagueTeams({ leagueId, teamIds: newTeamIds })] : []),
+          ...(removedTeamIds.length > 0
+            ? [deleteLeagueTeams({ leagueId, teamIds: removedTeamIds })]
+            : []),
+        ]);
+      });
       toast.success('대회 정보가 수정되었어요');
       router.push(`/leagues/${leagueId}`);
     } catch (_error) {

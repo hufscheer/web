@@ -3,19 +3,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameCheerTalkWithTeamInfo } from '~/api';
 
 type Params = {
-  socketTalkList: GameCheerTalkWithTeamInfo[];
+  messages: GameCheerTalkWithTeamInfo[];
   isNearBottom: () => boolean;
   scrollToBottom: () => void;
 };
 
-export const useNewMessageNotifier = ({ socketTalkList, isNearBottom, scrollToBottom }: Params) => {
+export const useNewMessageNotifier = ({ messages, isNearBottom, scrollToBottom }: Params) => {
   const [preview, setPreview] = useState<GameCheerTalkWithTeamInfo | null>(null);
   const lastSeenIdRef = useRef<number | null>(null);
   const followNextRef = useRef(false);
 
   useEffect(() => {
-    if (socketTalkList.length === 0) return;
-    const last = socketTalkList[socketTalkList.length - 1];
+    if (messages.length === 0) return;
+    const last = messages[messages.length - 1];
     if (lastSeenIdRef.current === last.cheerTalkId) return;
     lastSeenIdRef.current = last.cheerTalkId;
 
@@ -26,7 +26,7 @@ export const useNewMessageNotifier = ({ socketTalkList, isNearBottom, scrollToBo
     } else {
       setPreview(last);
     }
-  }, [socketTalkList, isNearBottom, scrollToBottom]);
+  }, [messages, isNearBottom, scrollToBottom]);
 
   const dismiss = useCallback(() => {
     setPreview(null);

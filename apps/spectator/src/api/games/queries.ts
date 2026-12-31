@@ -1,6 +1,6 @@
-import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions, skipToken } from '@tanstack/react-query';
 
-import type { CheerTalkListResponse, CheerTalkPayload } from '../cheer-talks/types';
+import type { CheerTalkListResponse, CheerTalkPayload, CheerTalkType } from '../cheer-talks/types';
 import type { TimelinePayload, TimelineResponseType } from './timeline-types';
 import type {
   GameCheerPayload,
@@ -58,6 +58,12 @@ export const gameQueries = {
         }),
       initialPageParam: 0,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : null),
+    }),
+  /** 소켓으로 받은 응원톡. 요청하지 않고 `useGameCheerTalkSocket`이 채운다 */
+  cheertalkLive: (payload: CheerTalkPayload) =>
+    queryOptions<CheerTalkType[]>({
+      queryKey: ['games', 'cheertalkLive', payload],
+      queryFn: skipToken,
     }),
   quarterScores: (payload: GameDetailPayload) =>
     queryOptions({

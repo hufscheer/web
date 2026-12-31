@@ -1,7 +1,7 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import { Fragment } from 'react';
 
 import { gameQueries } from '~/api';
@@ -16,8 +16,9 @@ type Props = {
 };
 
 export const TimelineTab = ({ gameId }: Props) => {
-  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
-  const { data } = useSuspenseQuery(gameQueries.timeline({ gameId }));
+  const [{ data: game }, { data }] = useSuspenseQueries({
+    queries: [gameQueries.detail({ gameId }), gameQueries.timeline({ gameId })],
+  });
   const { timelines, winner } = data;
 
   if (timelines.length === 0)

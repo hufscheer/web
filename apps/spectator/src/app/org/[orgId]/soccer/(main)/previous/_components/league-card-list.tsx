@@ -9,6 +9,7 @@ import type { SportType } from '~/api';
 import { leagueQueries } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import * as LeagueCard from '~/app/org/[orgId]/_components/previous/league-card';
+import { NearViewport } from '~/app/org/[orgId]/_components/previous/near-viewport';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
@@ -39,16 +40,18 @@ export const LeagueCardList = ({ year }: Props) => {
 
           <LeagueCard.Divider />
 
-          <ErrorBoundary fallback={() => <StatisticsErrorFallback />}>
-            <Suspense fallback={<StatisticsSkeleton />} clientOnly>
-              <LeagueCard.Teams />
+          <NearViewport fallback={<StatisticsSkeleton />}>
+            <ErrorBoundary fallback={() => <StatisticsErrorFallback />}>
+              <Suspense fallback={<StatisticsSkeleton />} clientOnly>
+                <LeagueCard.Teams />
 
-              <div className="column w-full gap-4">
-                <LeagueCard.Scorers limit={3} />
-                <LeagueCard.Statistics />
-              </div>
-            </Suspense>
-          </ErrorBoundary>
+                <div className="column w-full gap-4">
+                  <LeagueCard.Scorers limit={3} />
+                  <LeagueCard.Statistics />
+                </div>
+              </Suspense>
+            </ErrorBoundary>
+          </NearViewport>
         </LeagueCard.Root>
       ))}
     </div>

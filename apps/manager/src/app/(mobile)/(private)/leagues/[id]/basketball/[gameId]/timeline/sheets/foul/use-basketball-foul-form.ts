@@ -1,7 +1,7 @@
 'use client';
 
 import { toast } from '@hcc/ui';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { FoulType } from '~/api';
@@ -31,8 +31,9 @@ type Params = {
 };
 
 export function useBasketballFoulForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: lineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const [{ data: league }, { data: lineup }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), gameQueries.lineupPlaying({ gameId })],
+  });
   const { mutate: createFoul, isPending } = useMutation(timelineMutations.createFoul());
 
   const { teamId, playerId, playerOptions, isDisabled, onChangeTeam, onChangePlayer } =

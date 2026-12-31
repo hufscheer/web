@@ -1,7 +1,7 @@
 'use client';
 
 import { toast } from '@hcc/ui';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import type { ScoreType } from '~/api';
@@ -35,8 +35,9 @@ type Params = {
 };
 
 export function useAddScoreForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: lineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const [{ data: league }, { data: lineup }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), gameQueries.lineupPlaying({ gameId })],
+  });
   const { mutate: createScore, isPending: isScorePending } = useMutation(
     timelineMutations.createScore(),
   );

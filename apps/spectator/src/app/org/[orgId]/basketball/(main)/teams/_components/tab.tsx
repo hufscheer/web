@@ -1,7 +1,7 @@
 'use client';
 
 import { ErrorBoundary, Suspense } from '@suspensive/react';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { usePrefetchQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { SportType, TeamUnitType } from '~/api';
@@ -29,6 +29,8 @@ export const TeamTab = () => {
 
   const sport: SportType = SPORT_TYPE;
 
+  // TeamFilter 가 쓸 소속 목록을 팀 목록과 함께 받는다
+  usePrefetchQuery(teamQueries.units({ sportType: sport, organizationId }));
   const { data } = useSuspenseQuery(
     teamQueries.summary({
       units: selected as TeamUnitType[],

@@ -1,4 +1,4 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import { useFormContext } from 'react-hook-form';
 
 import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
@@ -15,8 +15,9 @@ export type TeamBucket = {
 };
 
 export const useLineupsData = (leagueId: number) => {
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: teams } = useSuspenseQuery(leagueQueries.teams({ leagueId }));
+  const [{ data: league }, { data: teams }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), leagueQueries.teams({ leagueId })],
+  });
 
   const { watch } = useFormContext<GameFormType>();
   const [team1Id, team2Id] = watch(['team1.leagueTeamId', 'team2.leagueTeamId']);
@@ -24,16 +25,12 @@ export const useLineupsData = (leagueId: number) => {
   const team1 = teams.find((t) => t.leagueTeamId === Number(team1Id));
   const team2 = teams.find((t) => t.leagueTeamId === Number(team2Id));
 
-  const { data: team1Players } = useSuspenseQuery(
-    leagueQueries.teamsPlayers({
-      leagueTeamId: team1?.leagueTeamId || 0,
-    }),
-  );
-  const { data: team2Players } = useSuspenseQuery(
-    leagueQueries.teamsPlayers({
-      leagueTeamId: team2?.leagueTeamId || 0,
-    }),
-  );
+  const [{ data: team1Players }, { data: team2Players }] = useSuspenseQueries({
+    queries: [
+      leagueQueries.teamsPlayers({ leagueTeamId: team1?.leagueTeamId || 0 }),
+      leagueQueries.teamsPlayers({ leagueTeamId: team2?.leagueTeamId || 0 }),
+    ],
+  });
 
   const teamBuckets: Record<TeamNum, TeamBucket> = {
     1: { info: team1, players: team1Players },

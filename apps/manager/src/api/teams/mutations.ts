@@ -3,6 +3,7 @@ import { mutationOptions } from '@tanstack/react-query';
 import type { TeamType } from './types';
 
 import { fetcher } from '../fetcher';
+import { invalidateOnce, runBatch } from '../invalidate-once';
 import { teamQueries } from './queries';
 
 export type TeamFormType = Pick<
@@ -51,18 +52,15 @@ const patchTeams = ({ id, ...request }: UpdateTeamsPayload) => {
 };
 
 export const teamMutations = {
+  /** 팀 정보와 빠진 선수를 함께 저장할 때 요청들을 묶는다 */
+  batch: () => mutationOptions({ mutationFn: runBatch, ...invalidateOnce(teamQueries.all) }),
   create: () =>
     mutationOptions({
       mutationFn: postTeams,
       onSuccess: (_data, _payload, _onMutateResult, { client }) =>
         client.invalidateQueries({ queryKey: teamQueries.all }),
     }),
-  update: () =>
-    mutationOptions({
-      mutationFn: patchTeams,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
-        client.invalidateQueries({ queryKey: teamQueries.all }),
-    }),
+  update: () => mutationOptions({ mutationFn: patchTeams, ...invalidateOnce(teamQueries.all) }),
   delete: () =>
     mutationOptions({
       mutationFn: deleteTeams,
@@ -76,9 +74,5 @@ export const teamMutations = {
         client.invalidateQueries({ queryKey: teamQueries.all }),
     }),
   deletePlayer: () =>
-    mutationOptions({
-      mutationFn: deleteTeamPlayer,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
-        client.invalidateQueries({ queryKey: teamQueries.all }),
-    }),
+    mutationOptions({ mutationFn: deleteTeamPlayer, ...invalidateOnce(teamQueries.all) }),
 };

@@ -49,15 +49,10 @@ export const SelectTeam = ({
   maxSelectCount,
   sportType,
 }: TeamCreationFormProps) => {
-  const { data: teamUnits = [], isLoading: isUnitsLoading } = useQuery(
-    teamQueries.units({ sportType }),
-  );
-  const unitNames = useMemo(() => teamUnits.map((u) => u.unitName), [teamUnits]);
-  const { data: teams = [], isLoading: isTeamsLoading } = useQuery({
-    ...teamQueries.managerList({ units: unitNames, sportType }),
-    enabled: unitNames.length > 0,
+  const { data: teams = [], isLoading } = useQuery({
+    ...teamQueries.manager,
+    select: (data) => data.filter((team) => team.sportType === sportType),
   });
-  const isLoading = isUnitsLoading || isTeamsLoading;
   const deferredValue = useDeferredValue(value);
 
   const groupedByUnit = useMemo(() => {

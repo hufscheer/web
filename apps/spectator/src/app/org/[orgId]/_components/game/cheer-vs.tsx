@@ -1,7 +1,7 @@
 'use client';
 
 import { tokens, Typography, toast } from '@hcc/ui';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { debounce } from 'es-toolkit/function';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -20,8 +20,9 @@ type Props = {
 };
 
 export const CheerVS = ({ gameId }: Props) => {
-  const { data: gameData } = useSuspenseQuery(gameQueries.detail({ gameId }));
-  const { data: cheerData } = useSuspenseQuery(gameQueries.cheer({ gameId }));
+  const [{ data: gameData }, { data: cheerData }] = useSuspenseQueries({
+    queries: [gameQueries.detail({ gameId }), gameQueries.cheer({ gameId })],
+  });
 
   const [homeTeamCheer, awayTeamCheer] = cheerData;
   const [homeTeam, awayTeam] = gameData.gameTeams;

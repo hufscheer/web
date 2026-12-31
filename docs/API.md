@@ -45,11 +45,12 @@ detail: (payload: GameDetailPayload) =>
 ```tsx
 const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
 const { data: teams = [] } = useQuery({
-  ...teamQueries.managerList({ units, sportType }),
-  enabled: units.length > 0,
+  ...teamQueries.manager,
+  select: (teams) => teams.filter((team) => team.sportType === sportType),
 });
 ```
 
+- 한 컴포넌트에서 서로 기다릴 필요가 없는 suspense 조회가 둘 이상이면 `useSuspenseQueries`로 묶는다. `useSuspenseQuery`를 이어 쓰면 앞 응답이 온 뒤에 다음 요청이 나간다. 자식이 쓸 조회는 부모에서 `usePrefetchQuery`로 함께 시작한다.
 - 옵션을 넘기는 것 말고 로직이 더 있을 때만 훅으로 만든다. 컴포넌트 하나에서 쓰면 그 파일 안에(`team-info.tsx`의 `useTeamWithSummaryPlaceholder`), 한 라우트의 여러 컴포넌트에서 쓰면 가까운 `_hooks/`에, 여러 라우트에서 쓰면 `src/hooks`에 둔다.
 - 무효화, `setQueryData`, `queryClient.query`에도 같은 정의를 쓴다.
 - 사용처가 없는 쿼리·mutation 정의는 두지 않는다.
@@ -66,6 +67,7 @@ const { data: teams = [] } = useQuery({
 
 - 요청 함수와 `<도메인 단수>Mutations` 객체를 `mutations.ts`에 둔다. 객체의 각 항목은 `mutationOptions`를 돌려주는 함수다. 요청 함수 이름은 HTTP 메서드로 시작하고(`postTimelineScore`), payload 타입 이름은 `<동작><대상>Payload`다.
 - 무효화는 `mutationOptions`의 `onSuccess`에 둔다. 네 번째 인자의 `client`를 쓰고 Promise를 돌려준다. 그래야 새 데이터가 온 뒤에 `isPending`이 풀린다.
+- 저장 한 번에 요청을 여러 개 보내면 `onSuccess` 대신 `invalidateOnce`(manager `src/api/invalidate-once.ts`)를 펼치고, 화면에서는 도메인의 `batch` mutation 안에서 보낸다. 모두 끝난 뒤 `onSettled`에서 한 번만 무효화하고, 일부만 성공해도 다시 받는다.
 - 토스트, 이동, 폼 초기화 같은 화면 동작은 화면에 둔다. `mutate`의 두 번째 인자로 넘기거나 `useMutation`에 `onError`를 덧붙인다.
 - **정의를 펼친 뒤 `onSuccess`를 다시 쓰지 않는다.** 정의의 `onSuccess`를 덮어써서 무효화가 오류 없이 사라진다.
 

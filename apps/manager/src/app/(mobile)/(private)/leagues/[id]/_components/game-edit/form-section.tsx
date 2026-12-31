@@ -2,7 +2,7 @@
 
 import { Button, Input, Spinner, Typography, toast } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, usePrefetchQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
@@ -172,6 +172,8 @@ const GameEditVideoStep = ({ onPrevious, onSubmit }: VideoStepProps) => {
 
 const FormSectionInner = ({ leagueId, gameId }: Props) => {
   const router = useRouter();
+  // 첫 단계(GameEditBasicStep)가 쓸 대회를 경기와 함께 받는다
+  usePrefetchQuery(leagueQueries.detail({ leagueId }));
   const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
 
   const [step, setStep] = useState<0 | 1 | 2>(0);

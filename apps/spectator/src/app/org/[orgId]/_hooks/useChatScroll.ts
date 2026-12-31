@@ -22,6 +22,8 @@ export const useChatScroll = ({
   const ref = useRef<HTMLDivElement>(null);
   const didInitialScrollRef = useRef(false);
   const prevScrollHeightRef = useRef<number | null>(null);
+  // 메시지가 붙은 뒤에 재면 여러 개가 한꺼번에 붙었을 때(재연결) 하단이 아닌 것으로 나온다
+  const isNearBottomRef = useRef(true);
 
   const scrollToBottom = useCallback(() => {
     const el = ref.current;
@@ -29,10 +31,7 @@ export const useChatScroll = ({
     scrollToEnd(el);
   }, []);
 
-  const isNearBottom = useCallback(() => {
-    const el = ref.current;
-    return el ? isNearBottomOf(el) : false;
-  }, []);
+  const isNearBottom = useCallback(() => isNearBottomRef.current, []);
 
   const loadPreviousMessages = useThrottle(() => {
     const el = ref.current;
@@ -43,6 +42,7 @@ export const useChatScroll = ({
   const onScroll = useCallback(() => {
     const el = ref.current;
     if (!el) return;
+    isNearBottomRef.current = isNearBottomOf(el);
     if (isNearTopOf(el) && hasNextPage && !isFetching && !isFetchingNextPage) {
       loadPreviousMessages();
     }

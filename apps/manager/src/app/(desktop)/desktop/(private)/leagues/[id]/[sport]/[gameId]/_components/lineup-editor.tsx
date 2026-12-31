@@ -164,6 +164,7 @@ type Props = {
 export const LineupEditor = ({ game, lineups, playing }: Props) => {
   const queryClient = useQueryClient();
   const { toasts, push, pushError } = useToasts();
+  const { mutateAsync: saveLineup } = useMutation(lineupMutations.batch());
   const { mutateAsync: addLineup } = useMutation(lineupMutations.createPlayer());
   const { mutateAsync: removeLineup } = useMutation(lineupMutations.deletePlayer());
   const { mutateAsync: toStarter } = useMutation(lineupMutations.updateToStarter());
@@ -180,7 +181,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
   const [seen, setSeen] = useState({ lineups, playing });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // 저장 중에는 각 요청이 라인업 쿼리를 새로 불러와 데이터가 계속 바뀐다. 끝난 뒤에 한 번만 다시 시작한다
+  // 저장이 끝나면 라인업 쿼리를 다시 받는다. 그 데이터로 save 가 화면을 한 번만 다시 시작한다
   const pendingRef = useRef(false);
 
   // 서버 데이터가 새로 오면 편집 중이던 내용을 버리고 그 상태로 다시 시작한다
@@ -248,15 +249,17 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       updatePosition,
     };
     try {
-      for (const side of [0, 1] as Side[]) {
-        await runPlan(
-          api,
-          game.gameId,
-          game.gameTeams[side].gameTeamId,
-          original[side],
-          plans[side],
-        );
-      }
+      await saveLineup(async () => {
+        for (const side of [0, 1] as Side[]) {
+          await runPlan(
+            api,
+            game.gameId,
+            game.gameTeams[side].gameTeamId,
+            original[side],
+            plans[side],
+          );
+        }
+      });
       push('라인업을 저장했어요');
     } catch (e) {
       const message = await parseHTTPError(
@@ -268,17 +271,12 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
         `${message} 라인업이 일부만 저장됐을 수 있어요. 화면을 서버 상태로 다시 불러왔어요.`,
       );
     } finally {
-      // 성공이든 실패든 서버 상태를 다시 읽어 편집 화면을 그 상태로 다시 시작한다
+      // 성공이든 실패든 저장이 끝나며 다시 받은 서버 상태로 편집 화면을 다시 시작한다. 그 조회가 실패했을 때만
+      // 무효화된 채로 남아 있어 여기서 한 번 더 요청한다
       try {
         const [freshLineups, freshPlaying] = await Promise.all([
-          queryClient.query({
-            ...gameQueries.lineup({ gameId: game.gameId }),
-            staleTime: 0,
-          }),
-          queryClient.query({
-            ...gameQueries.lineupPlaying({ gameId: game.gameId }),
-            staleTime: 0,
-          }),
+          queryClient.query(gameQueries.lineup({ gameId: game.gameId })),
+          queryClient.query(gameQueries.lineupPlaying({ gameId: game.gameId })),
         ]);
         setSeen({ lineups: freshLineups, playing: freshPlaying });
         setEdited(build(freshLineups, freshPlaying, game, rosters));

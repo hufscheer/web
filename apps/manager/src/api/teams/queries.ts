@@ -26,13 +26,4 @@ export const teamQueries = {
       queryKey: ['teams', 'units', payload],
       queryFn: () => fetcher.get<TeamUnitType[]>('manager/teams/units', { searchParams: payload }),
     }),
-  managerList: (payload: { units: string[]; sportType: string }) =>
-    queryOptions({
-      queryKey: ['teams', 'managerList', payload],
-      queryFn: () => {
-        const params = new URLSearchParams({ sportType: payload.sportType });
-        payload.units.forEach((unit) => params.append('units', unit));
-        return fetcher.get<TeamType[]>('manager/teams', { searchParams: params });
-      },
-    }),
 };

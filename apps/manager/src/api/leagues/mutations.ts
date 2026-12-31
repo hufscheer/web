@@ -3,6 +3,7 @@ import { mutationOptions } from '@tanstack/react-query';
 import type { BracketEntryType, LeagueDetailType } from './types';
 
 import { fetcher } from '../fetcher';
+import { invalidateOnce, runBatch } from '../invalidate-once';
 import { leagueQueries } from './queries';
 
 export type LeagueFormType = Pick<
@@ -65,18 +66,15 @@ const putLeagues = ({ leagueId, ...request }: UpdateLeaguesPayload) => {
 };
 
 export const leagueMutations = {
+  /** 대회 정보와 참가 팀을 함께 저장할 때 요청들을 묶는다 */
+  batch: () => mutationOptions({ mutationFn: runBatch, ...invalidateOnce(leagueQueries.all) }),
   create: () =>
     mutationOptions({
       mutationFn: postLeagues,
       onSuccess: (_data, _payload, _onMutateResult, { client }) =>
         client.invalidateQueries({ queryKey: leagueQueries.all }),
     }),
-  update: () =>
-    mutationOptions({
-      mutationFn: putLeagues,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
-        client.invalidateQueries({ queryKey: leagueQueries.all }),
-    }),
+  update: () => mutationOptions({ mutationFn: putLeagues, ...invalidateOnce(leagueQueries.all) }),
   delete: () =>
     mutationOptions({
       mutationFn: deleteLeagues,
@@ -84,17 +82,9 @@ export const leagueMutations = {
         client.invalidateQueries({ queryKey: leagueQueries.all }),
     }),
   addTeams: () =>
-    mutationOptions({
-      mutationFn: postLeagueTeams,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
-        client.invalidateQueries({ queryKey: leagueQueries.all }),
-    }),
+    mutationOptions({ mutationFn: postLeagueTeams, ...invalidateOnce(leagueQueries.all) }),
   deleteTeams: () =>
-    mutationOptions({
-      mutationFn: deleteLeagueTeams,
-      onSuccess: (_data, _payload, _onMutateResult, { client }) =>
-        client.invalidateQueries({ queryKey: leagueQueries.all }),
-    }),
+    mutationOptions({ mutationFn: deleteLeagueTeams, ...invalidateOnce(leagueQueries.all) }),
   updateBracket: () =>
     mutationOptions({
       mutationFn: putBracket,

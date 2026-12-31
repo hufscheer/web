@@ -43,6 +43,7 @@ export const LeagueManageForm = ({
 }: Props) => {
   const router = useRouter();
   const { toasts, push } = useToasts();
+  const { mutateAsync: saveLeague } = useMutation(leagueMutations.batch());
   const { mutateAsync: updateLeague } = useMutation(leagueMutations.update());
   const { mutateAsync: addLeagueTeams } = useMutation(leagueMutations.addTeams());
   const { mutateAsync: removeLeagueTeams } = useMutation(leagueMutations.deleteTeams());
@@ -81,18 +82,20 @@ export const LeagueManageForm = ({
     setPending(true);
     setError(null);
     try {
-      await updateLeague({
-        leagueId,
-        name: name.trim(),
-        maxRound,
-        startAt: toDateTime(startAt, league.startAt, '00:00:00'),
-        // 종료일은 그날 끝까지다. 00:00 이면 마지막 날 0시에 대회가 종료로 바뀐다
-        endAt: toDateTime(endAt, league.endAt, '23:59:59'),
-        thirdPlaceMatchEnabled: thirdPlaceAllowed && thirdPlace,
-      });
+      await saveLeague(async () => {
+        await updateLeague({
+          leagueId,
+          name: name.trim(),
+          maxRound,
+          startAt: toDateTime(startAt, league.startAt, '00:00:00'),
+          // 종료일은 그날 끝까지다. 00:00 이면 마지막 날 0시에 대회가 종료로 바뀐다
+          endAt: toDateTime(endAt, league.endAt, '23:59:59'),
+          thirdPlaceMatchEnabled: thirdPlaceAllowed && thirdPlace,
+        });
 
-      if (diff.added.length) await addLeagueTeams({ leagueId, teamIds: diff.added });
-      if (diff.removed.length) await removeLeagueTeams({ leagueId, teamIds: diff.removed });
+        if (diff.added.length) await addLeagueTeams({ leagueId, teamIds: diff.added });
+        if (diff.removed.length) await removeLeagueTeams({ leagueId, teamIds: diff.removed });
+      });
 
       push('대회 정보가 수정되었어요');
       router.push(routes.league(leagueId));

@@ -2,7 +2,7 @@
 
 import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import type { ReplacementType } from '~/api';
@@ -29,9 +29,13 @@ type Params = {
 };
 
 export function useBasketballSubstituteForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: lineup } = useSuspenseQuery(gameQueries.lineup({ gameId }));
-  const { data: playingLineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const [{ data: league }, { data: lineup }, { data: playingLineup }] = useSuspenseQueries({
+    queries: [
+      leagueQueries.detail({ leagueId }),
+      gameQueries.lineup({ gameId }),
+      gameQueries.lineupPlaying({ gameId }),
+    ],
+  });
   const { mutate: createReplacement, isPending } = useMutation(
     timelineMutations.createReplacement(),
   );

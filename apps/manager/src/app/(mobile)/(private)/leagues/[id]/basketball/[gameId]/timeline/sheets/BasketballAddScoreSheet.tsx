@@ -2,7 +2,7 @@
 
 import { AddCircleIcon, CancelIcon } from '@hcc/icons';
 import { Button, toast } from '@hcc/ui';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { ScoreType } from '~/api';
@@ -49,8 +49,9 @@ type Props = {
 };
 
 export default function BasketballAddScoreSheet({ leagueId, gameId, onClose }: Props) {
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: lineup } = useSuspenseQuery(gameQueries.lineupPlaying({ gameId }));
+  const [{ data: league }, { data: lineup }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), gameQueries.lineupPlaying({ gameId })],
+  });
   const { mutate: createScore, isPending } = useMutation(timelineMutations.createScore());
 
   const { teamId, playerId, playerOptions, isDisabled, onChangeTeam, onChangePlayer } =

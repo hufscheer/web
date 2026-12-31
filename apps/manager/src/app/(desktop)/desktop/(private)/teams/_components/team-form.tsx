@@ -60,6 +60,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
   const [uploading, setUploading] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const { uploadImage } = useImageUpload();
+  const { mutateAsync: saveTeam } = useMutation(teamMutations.batch());
   const { mutateAsync: createTeam } = useMutation(teamMutations.create());
   const { mutateAsync: updateTeam } = useMutation(teamMutations.update());
   const queryClient = useQueryClient();
@@ -118,26 +119,28 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       const changedLogo =
         logoImageUrl && logoImageUrl !== initial?.logoImageUrl ? logoImageUrl : null;
       if (isEdit) {
-        await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
-        // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
-        void queryClient.invalidateQueries({ queryKey: gameQueries.all });
-
-        // PATCH 는 명단을 upsert 만 한다. 빠진 선수는 따로 지워야 서버에서 사라진다
-        const rosterIds = new Set(roster.map((p) => p.playerId));
-        const removed = (initial?.teamPlayers ?? []).filter(
-          (p) =>
-            p.teamPlayerId != null &&
-            !rosterIds.has(p.playerId) &&
-            !removedTeamPlayerIds.current.has(p.teamPlayerId),
-        );
-        const results = await Promise.allSettled(
-          removed.map((p) => deleteTeamPlayer({ teamPlayerId: p.teamPlayerId as number })),
-        );
         const failures: { name: string; reason: unknown }[] = [];
-        results.forEach((result, i) => {
-          if (result.status === 'fulfilled')
-            removedTeamPlayerIds.current.add(removed[i].teamPlayerId as number);
-          else failures.push({ name: removed[i].name, reason: result.reason });
+        await saveTeam(async () => {
+          await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
+          // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
+          void queryClient.invalidateQueries({ queryKey: gameQueries.all });
+
+          // PATCH 는 명단을 upsert 만 한다. 빠진 선수는 따로 지워야 서버에서 사라진다
+          const rosterIds = new Set(roster.map((p) => p.playerId));
+          const removed = (initial?.teamPlayers ?? []).filter(
+            (p) =>
+              p.teamPlayerId != null &&
+              !rosterIds.has(p.playerId) &&
+              !removedTeamPlayerIds.current.has(p.teamPlayerId),
+          );
+          const results = await Promise.allSettled(
+            removed.map((p) => deleteTeamPlayer({ teamPlayerId: p.teamPlayerId as number })),
+          );
+          results.forEach((result, i) => {
+            if (result.status === 'fulfilled')
+              removedTeamPlayerIds.current.add(removed[i].teamPlayerId as number);
+            else failures.push({ name: removed[i].name, reason: result.reason });
+          });
         });
         if (failures.length > 0) {
           const detail = await parseHTTPError(failures[0].reason, '');

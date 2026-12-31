@@ -1,8 +1,6 @@
 'use client';
 
-import type { QueryFunction, QueryFunctionContext, QueryKey } from '@tanstack/react-query';
-
-import { useSuspenseQueries } from '@tanstack/react-query';
+import { usePrefetchQuery, useQuery, useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import type { GameLineupPlayingType, SportType } from '~/api';
@@ -14,25 +12,17 @@ import { toGame, toLineups, toTimeline } from '~/app/(desktop)/_utils/convert';
 
 import { LiveConsole } from './live-console';
 
+const POLL_INTERVAL_MS = 30_000;
+
 // 여러 매니저가 다른 기기에서 같은 경기를 기록한다. 들어올 때 서버 값을 다시 받고, 다른 기기의 기록은
 // 서버 WebSocket 알림을 받아 다시 받는다(useConsoleSync). 알림을 놓치는 경우(연결 끊김)와 알림이 없는
 // 라인업 직접 수정에 대비해 화면이 보이는 동안 30초마다도 다시 받는다. 탭이 가려지면 react-query 가
 // 멈춘다(refetchIntervalInBackground 기본값 false)
-const POLL_INTERVAL_MS = 30_000;
 const fresh = { staleTime: 0, refetchInterval: POLL_INTERVAL_MS };
 
-const orFallback =
-  <TData, TQueryKey extends QueryKey>(
-    { queryFn }: { queryFn?: QueryFunction<TData, TQueryKey> },
-    fallback: TData,
-  ) =>
-  async (context: QueryFunctionContext<TQueryKey>) => {
-    try {
-      return (await queryFn?.(context)) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  };
+// 쿼터별 점수·진행 후보는 곁다리다. 못 받아도 기록은 할 수 있어야 하므로 suspense 로 기다리지 않는다.
+// staleTime 이 0 이면 방금 미리 받은 값을 또 받는다
+const optional = { ...fresh, staleTime: 1_000 };
 
 /**
  * 전체 라인업 조회는 관객 기준으로 포지션을 가린다(선발 전원이 입력하기 전, 후보). 매니저가 방금
@@ -64,25 +54,19 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
 
   useConsoleSync(gameId);
 
-  const [detail, lineup, playing, timeline, quarterScores, progress] = useSuspenseQueries({
+  usePrefetchQuery(quarterScoresQuery);
+  usePrefetchQuery(progressQuery);
+
+  const [detail, lineup, playing, timeline] = useSuspenseQueries({
     queries: [
       { ...gameQueries.detail({ gameId }), ...fresh },
       { ...gameQueries.lineup({ gameId }), ...fresh },
       { ...gameQueries.lineupPlaying({ gameId }), ...fresh },
       { ...gameQueries.timeline({ gameId }), ...fresh },
-      // 쿼터별 점수·진행 후보는 곁다리다. 못 받아도 기록은 할 수 있어야 한다
-      {
-        ...quarterScoresQuery,
-        ...fresh,
-        queryFn: orFallback(quarterScoresQuery, []),
-      },
-      {
-        ...progressQuery,
-        ...fresh,
-        queryFn: orFallback(progressQuery, { availableActions: [] }),
-      },
     ],
   });
+  const { data: quarterScores } = useQuery({ ...quarterScoresQuery, ...optional });
+  const { data: progress } = useQuery({ ...progressQuery, ...optional });
 
   const game = useMemo(() => toGame(detail.data, sportType), [detail.data, sportType]);
   const serverLineups = useMemo(
@@ -99,8 +83,8 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
       game={game}
       serverLineups={serverLineups}
       serverRecords={serverRecords}
-      progressActions={progress.data.availableActions ?? []}
-      quarterScores={quarterScores.data ?? []}
+      progressActions={progress?.availableActions ?? []}
+      quarterScores={quarterScores ?? []}
     />
   );
 };

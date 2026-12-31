@@ -19,10 +19,9 @@ type Props = {
 };
 
 export const TeamList = ({ edit, sportType }: Props) => {
-  const { data: units = [] } = useQuery(teamQueries.units({ sportType }));
   const { data = [] } = useQuery({
-    ...teamQueries.managerList({ units: units.map((u) => u.unitName), sportType }),
-    enabled: units.length > 0,
+    ...teamQueries.manager,
+    select: (teams) => teams.filter((team) => team.sportType === sportType),
   });
 
   return (
