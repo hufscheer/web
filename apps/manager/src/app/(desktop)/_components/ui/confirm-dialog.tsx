@@ -32,6 +32,10 @@ export const ConfirmDialog = ({
   useEffect(() => {
     if (!open) return;
     confirmRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
 
     // Tab 을 다이얼로그 안에 가둔다. 새면 가려진 뒤 화면의 버튼을 Enter 로 누르게 된다
     const onKey = (e: KeyboardEvent) => {

@@ -135,6 +135,7 @@ export const RecordPanel = ({
   const [kickerId, setKickerId] = useState('');
   const [pkSuccess, setPkSuccess] = useState(true);
   const [pendingEndAction, setPendingEndAction] = useState<ProgressAvailableAction | null>(null);
+  const [ending, setEnding] = useState(false);
 
   const team = lineups[teamIndex];
   const playing = useMemo(
@@ -401,7 +402,15 @@ export const RecordPanel = ({
   const endActionAvailable = progressActions.some(
     (action) => action.gameProgressType === 'GAME_END',
   );
-  const activeEndAction = endActionAvailable ? pendingEndAction : null;
+  const busy = saving || ending;
+
+  // 다른 기기에서 먼저 종료하는 등으로 GAME_END 가 사라지면 모달 상태를 비워 나중에 저절로 다시 뜨지 않게 한다
+  useEffect(() => {
+    if (pendingEndAction && !ending && !endActionAvailable) {
+      setPendingEndAction(null);
+      onToast('진행 상태가 바뀌어 종료 확인을 닫았어요');
+    }
+  }, [pendingEndAction, ending, endActionAvailable, onToast]);
 
   const submitProgress = (action: ProgressAvailableAction) => {
     save(
@@ -426,6 +435,27 @@ export const RecordPanel = ({
         }),
       `${action.displayName} 기록했어요`,
     );
+  };
+
+  const confirmEndGame = async () => {
+    if (!pendingEndAction || ending) return;
+    const action = pendingEndAction;
+    setEnding(true);
+    try {
+      await createProgress({
+        ...base,
+        recordedQuarter: action.quarter,
+        gameProgressType: action.gameProgressType,
+      });
+      onToast(`${action.displayName} 기록했어요`);
+      onSaved(true);
+    } catch (error) {
+      onError(await parseHTTPError(error, '기록을 저장하지 못했어요.'));
+      onSaved(false);
+    } finally {
+      setEnding(false);
+      setPendingEndAction(null);
+    }
   };
 
   // 득점·교체·경고가 같은 시각 값을 쓴다. 입력칸이 득점 탭에만 있으면 다른 기록은 그 값을 말없이 가져간다
@@ -796,7 +826,7 @@ export const RecordPanel = ({
                     size="md"
                     color={isEnd ? 'danger' : 'black'}
                     variant="outline"
-                    disabled={saving}
+                    disabled={busy}
                     onClick={() => {
                       if (isEnd) {
                         setPendingEndAction(action);
@@ -815,19 +845,16 @@ export const RecordPanel = ({
       </div>
 
       <ConfirmDialog
-        open={activeEndAction !== null}
+        open={pendingEndAction !== null}
         title="경기를 종료할까요?"
-        description="종료하면 기록을 추가할 수 없어요. 마지막 기록이 경기 종료라면 타임라인에서 지워 되돌릴 수 있어요."
-        confirmLabel={activeEndAction?.displayName ?? '경기 종료'}
+        description={
+          "종료하면 기록을 추가할 수 없어요.\n잘못 눌렀다면 경기 기록에서 '경기 종료'를 지워 되돌릴 수 있어요."
+        }
+        confirmLabel={pendingEndAction?.displayName ?? '경기 종료'}
         confirmColor="danger"
-        pending={saving}
-        onConfirm={() => {
-          if (!activeEndAction) return;
-          const action = activeEndAction;
-          setPendingEndAction(null);
-          submitProgress(action);
-        }}
-        onClose={() => !saving && setPendingEndAction(null)}
+        pending={ending}
+        onConfirm={() => void confirmEndGame()}
+        onClose={() => !ending && setPendingEndAction(null)}
       />
     </section>
   );
