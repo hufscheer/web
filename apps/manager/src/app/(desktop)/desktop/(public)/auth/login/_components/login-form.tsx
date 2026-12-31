@@ -1,10 +1,10 @@
 'use client';
 
+import { ErrorIcon, VisibilityIcon, VisibilityOffIcon } from '@hcc/icons';
 import { HTTPError } from 'ky';
 import { useState } from 'react';
 
 import { useLogin } from '~/api';
-import { ErrorIcon, VisibilityIcon, VisibilityOffIcon } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
 

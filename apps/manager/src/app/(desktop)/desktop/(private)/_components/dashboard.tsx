@@ -1,13 +1,13 @@
 'use client';
 
 import { useQueries, useSuspenseQueries } from '@hcc/api-base';
+import { ChevronForwardIcon } from '@hcc/icons';
 import Link from 'next/link';
 
 import type { GameLineupType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
 import { queryKeys } from '~/api';
-import { ChevronForwardIcon } from '~/app/(desktop)/_components/icons';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';

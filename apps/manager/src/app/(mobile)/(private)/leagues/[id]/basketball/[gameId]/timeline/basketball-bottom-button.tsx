@@ -1,6 +1,6 @@
 'use client';
 
-import { AddCircleIcon, ErrorIcon, SettingsIcon, SmsIcon, TradeIcon } from '@hcc/icons';
+import { AddCircleIcon, FoulIcon, SettingsIcon, SmsIcon, TradeIcon } from '@hcc/icons';
 import { Button } from '@hcc/ui';
 import { useRouter } from 'next/navigation';
 
@@ -55,7 +55,7 @@ export function BasketballBottomButton({
           size="sm"
           onClick={() => onOpen('foul')}
         >
-          <ErrorIcon color="#FFDF2A" /> 파울
+          <FoulIcon /> 파울
         </Button>
         <Button
           className="flex-1 gap-1"

@@ -1,6 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@hcc/api-base';
+import { CheckSmallIcon, CloseIcon, HCCBigLogo } from '@hcc/icons';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
@@ -14,7 +15,6 @@ import {
   useDeleteTeamPlayer,
   useUpdateTeams,
 } from '~/api';
-import { CheckSmallIcon, CloseIcon, HCCBigLogo } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
   ErrorText,

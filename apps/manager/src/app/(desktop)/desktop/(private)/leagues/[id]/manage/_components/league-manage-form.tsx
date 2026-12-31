@@ -1,12 +1,12 @@
 'use client';
 
+import { CheckSmallIcon } from '@hcc/icons';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import type { League, Team } from '~/app/(desktop)/_types';
 
 import { useDeleteLeagueTeams, useUpdateLeagues, useUpdateLeagueTeams } from '~/api';
-import { CheckSmallIcon } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
   ErrorText,

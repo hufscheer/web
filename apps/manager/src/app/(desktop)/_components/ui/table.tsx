@@ -1,8 +1,8 @@
 'use client';
 
+import { MoreHorizIcon, SearchIcon } from '@hcc/icons';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 
-import { MoreHorizIcon, SearchIcon } from '~/app/(desktop)/_components/icons';
 import { cn } from '~/utils/cn';
 
 export const Chip = ({

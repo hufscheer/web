@@ -1,10 +1,10 @@
 'use client';
 
 import { useSuspenseQueries } from '@hcc/api-base';
+import { SettingsIcon } from '@hcc/icons';
 import Link from 'next/link';
 
 import { queryKeys } from '~/api';
-import { SettingsIcon } from '~/app/(desktop)/_components/icons';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
