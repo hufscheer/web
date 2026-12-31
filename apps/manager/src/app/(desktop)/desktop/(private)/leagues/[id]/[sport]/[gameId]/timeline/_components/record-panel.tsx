@@ -399,9 +399,8 @@ export const RecordPanel = ({
     );
   };
 
-  const endActionAvailable = progressActions.some(
-    (action) => action.gameProgressType === 'GAME_END',
-  );
+  const currentEndAction = progressActions.find((action) => action.gameProgressType === 'GAME_END');
+  const endActionAvailable = currentEndAction !== undefined;
   const busy = saving || ending;
 
   // 다른 기기에서 먼저 종료하는 등으로 GAME_END 가 사라지면 모달 상태를 비워 나중에 저절로 다시 뜨지 않게 한다
@@ -439,7 +438,13 @@ export const RecordPanel = ({
 
   const confirmEndGame = async () => {
     if (!pendingEndAction || ending) return;
-    const action = pendingEndAction;
+    // 모달을 연 사이 쿼터가 바뀌었을 수 있어 확인 시점의 최신 GAME_END 동작을 사용한다
+    const action = currentEndAction;
+    if (!action) {
+      setPendingEndAction(null);
+      onToast('진행 상태가 바뀌어 종료 확인을 닫았어요');
+      return;
+    }
     setEnding(true);
     try {
       await createProgress({
@@ -850,7 +855,7 @@ export const RecordPanel = ({
         description={
           "종료하면 기록을 추가할 수 없어요.\n잘못 눌렀다면 경기 기록에서 '경기 종료'를 지워 되돌릴 수 있어요."
         }
-        confirmLabel={pendingEndAction?.displayName ?? '경기 종료'}
+        confirmLabel={currentEndAction?.displayName ?? pendingEndAction?.displayName ?? '경기 종료'}
         confirmColor="danger"
         pending={ending}
         onConfirm={() => void confirmEndGame()}

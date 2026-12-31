@@ -50,11 +50,12 @@ export const ConfirmDialog = ({
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       const active = document.activeElement;
+      const outside = !Array.from(focusables).includes(active as HTMLElement);
 
-      if (e.shiftKey && (active === first || !panelRef.current?.contains(active))) {
+      if (e.shiftKey && (active === first || outside)) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && active === last) {
+      } else if (!e.shiftKey && (active === last || outside)) {
         e.preventDefault();
         first.focus();
       }
