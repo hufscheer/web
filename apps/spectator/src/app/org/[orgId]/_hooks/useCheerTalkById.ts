@@ -1,6 +1,6 @@
 import { useSuspenseInfiniteQuery } from '@hcc/api-base';
 
-import { queryKeys } from '~/api';
+import { gameQueries } from '~/api';
 
 import { useSuspenseGameTeamInfo } from './useGameTeamInfo';
 
@@ -8,7 +8,7 @@ export default function useCheerTalkById(gameId: number) {
   const { getTeamInfo } = useSuspenseGameTeamInfo(gameId);
 
   return useSuspenseInfiniteQuery({
-    ...queryKeys.games.cheertalk({ gameId }),
+    ...gameQueries.cheertalk({ gameId }),
     select: (data) => ({
       pages: data.pages
         .map((page) =>

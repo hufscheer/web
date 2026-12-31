@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { LeagueTeamType } from '~/api';
 import type { League, TeamPlayerRow } from '~/app/(desktop)/_types';
 
-import { queryKeys, useCreateGames } from '~/api';
+import { useCreateGames, teamQueries } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { DateTimeInput } from '~/app/(desktop)/_components/ui/date-time-input';
 import {
@@ -87,9 +87,7 @@ export const CreateGameForm = ({
   ): Promise<{ rows: TeamPlayerRow[]; failed: boolean }> => {
     try {
       return {
-        rows: toTeamPlayerRows(
-          await queryClient.query(queryKeys.teams.teamplayers({ id: teamId })),
-        ),
+        rows: toTeamPlayerRows(await queryClient.query(teamQueries.teamplayers({ id: teamId }))),
         failed: false,
       };
     } catch {

@@ -4,7 +4,7 @@ import { useSuspenseQueries } from '@hcc/api-base';
 
 import type { SportType } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { teamQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { TeamForm } from '~/app/(desktop)/desktop/(private)/teams/_components/team-form';
@@ -14,7 +14,7 @@ import { TeamDeleteButton } from './team-delete-button';
 
 export const TeamEdit = ({ teamId, sportType }: { teamId: number; sportType: SportType }) => {
   const [{ data: team }, { data: units }] = useSuspenseQueries({
-    queries: [queryKeys.teams.detail({ id: teamId }), queryKeys.teams.units({ sportType })],
+    queries: [teamQueries.detail({ id: teamId }), teamQueries.units({ sportType })],
   });
 
   return (

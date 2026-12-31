@@ -5,7 +5,7 @@ import { useQueries } from '@hcc/api-base';
 import type { LeagueStatisticsTeamType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { leagueQueries } from '~/api';
 
 const TeamCell = ({
   label,
@@ -55,9 +55,9 @@ export const LeagueStatisticsPanel = ({
   const isBasketball = sportType === 'BASKETBALL';
   const [statisticsQuery, topScorersQuery, cheerCountQuery] = useQueries({
     queries: [
-      queryKeys.leagues.statistics({ leagueId }),
-      queryKeys.leagues.topScorers({ leagueId }),
-      queryKeys.leagues.cheerCount({ leagueId }),
+      leagueQueries.statistics({ leagueId }),
+      leagueQueries.topScorers({ leagueId }),
+      leagueQueries.cheerCount({ leagueId }),
     ],
   });
 

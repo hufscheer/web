@@ -9,11 +9,11 @@ import type { TeamUnitType } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
 import {
-  queryKeys,
   useCreateTeams,
   useDeleteTeamLogo,
   useDeleteTeamPlayer,
   useUpdateTeams,
+  gameQueries,
 } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
@@ -126,7 +126,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       if (isEdit) {
         await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
         // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
-        void queryClient.invalidateQueries({ queryKey: queryKeys.games.all });
+        void queryClient.invalidateQueries({ queryKey: gameQueries.all });
 
         // PATCH 는 명단을 upsert 만 한다. 빠진 선수는 따로 지워야 서버에서 사라진다
         const rosterIds = new Set(roster.map((p) => p.playerId));

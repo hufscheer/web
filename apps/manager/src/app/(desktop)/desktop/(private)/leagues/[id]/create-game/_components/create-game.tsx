@@ -4,7 +4,7 @@ import { useSuspenseQueries } from '@hcc/api-base';
 import { SettingsIcon } from '@hcc/icons';
 import Link from 'next/link';
 
-import { queryKeys } from '~/api';
+import { leagueQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
@@ -14,7 +14,7 @@ import { CreateGameForm, type GamePrefill } from './create-game-form';
 
 export const CreateGame = ({ leagueId, prefill }: { leagueId: number; prefill?: GamePrefill }) => {
   const [{ data: leagueData }, { data: leagueTeams }] = useSuspenseQueries({
-    queries: [queryKeys.leagues.detail({ leagueId }), queryKeys.leagues.teams({ leagueId })],
+    queries: [leagueQueries.detail({ leagueId }), leagueQueries.teams({ leagueId })],
   });
 
   const league = toLeague(leagueData, leagueId);

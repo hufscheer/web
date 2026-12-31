@@ -5,7 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import type { PushFollowsType } from '~/api';
 
-import { replacePushFollows, usePushFollows, handleHTTPError, queryKeys } from '~/api';
+import { replacePushFollows, usePushFollows, handleHTTPError, pushQueries } from '~/api';
 import {
   ensurePushDevice,
   getFcmToken,
@@ -48,7 +48,7 @@ export const useTeamNotification = (teamId: number) => {
 
   const fetchFollows = async (key: string) => {
     try {
-      return await qc.query(queryKeys.push.follows({ deviceKey: key }));
+      return await qc.query(pushQueries.follows({ deviceKey: key }));
     } catch (error) {
       if (isPushDeviceNotFound(error)) return null;
       throw error;
@@ -58,7 +58,7 @@ export const useTeamNotification = (teamId: number) => {
   const saveTeamIds = async (key: string, current: PushFollowsType, teamIds: number[]) => {
     const next = { ...current, teamIds };
     await replacePushFollows({ deviceKey: key, ...next });
-    qc.setQueryData(queryKeys.push.follows({ deviceKey: key }).queryKey, next);
+    qc.setQueryData(pushQueries.follows({ deviceKey: key }).queryKey, next);
   };
 
   const subscribe = async () => {

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 
 import type { CheckDuplicateNLResponse } from '~/api';
 
-import { postPlayers, queryKeys, useCheckDuplicateNL, useParseNL } from '~/api';
+import { postPlayers, useCheckDuplicateNL, useParseNL, playerQueries } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { RosterTextInput } from '~/app/(desktop)/desktop/(private)/teams/_components/roster-text-input';
@@ -92,7 +92,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
     setSaving(false);
     setProgress(null);
     // 한 명씩 다시 불러오지 않고 끝나고 한 번만 갱신한다
-    void qc.invalidateQueries({ queryKey: queryKeys.players.all });
+    void qc.invalidateQueries({ queryKey: playerQueries.all });
 
     if (failures.length === 0) {
       push(`${targets.length}명 등록했어요`);

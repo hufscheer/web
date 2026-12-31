@@ -6,7 +6,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { ProgressAvailableAction, QuarterScoreType } from '~/api';
 import type { Game, Lineup, LineupPlayer, TimelineRecord } from '~/app/(desktop)/_types';
 
-import { queryKeys, useDeleteTimeline } from '~/api';
+import { useDeleteTimeline, gameQueries } from '~/api';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { withFoulCounts } from '~/app/(desktop)/_utils/foul-count';
@@ -101,13 +101,13 @@ export const LiveConsole = ({
       const payload = { gameId: game.gameId };
       const keys =
         scope === 'scores'
-          ? [queryKeys.games.quarterScores(payload).queryKey]
+          ? [gameQueries.quarterScores(payload).queryKey]
           : [
-              queryKeys.games.detail(payload).queryKey,
-              queryKeys.games.lineup(payload).queryKey,
-              queryKeys.games.timeline(payload).queryKey,
-              queryKeys.games.quarterScores(payload).queryKey,
-              queryKeys.games.progressAvailable(payload).queryKey,
+              gameQueries.detail(payload).queryKey,
+              gameQueries.lineup(payload).queryKey,
+              gameQueries.timeline(payload).queryKey,
+              gameQueries.quarterScores(payload).queryKey,
+              gameQueries.progressAvailable(payload).queryKey,
             ];
       return Promise.all(keys.map((queryKey) => qc.invalidateQueries({ queryKey })));
     },

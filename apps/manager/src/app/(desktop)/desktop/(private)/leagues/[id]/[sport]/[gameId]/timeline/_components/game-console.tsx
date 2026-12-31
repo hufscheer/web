@@ -8,7 +8,7 @@ import { useMemo } from 'react';
 import type { GameLineupPlayingType, SportType } from '~/api';
 import type { Lineup, LineupPlayer, Position } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { gameQueries } from '~/api';
 import { useConsoleSync } from '~/app/(desktop)/_hooks/useConsoleSync';
 import { toGame, toLineups, toTimeline } from '~/app/(desktop)/_utils/convert';
 
@@ -59,17 +59,17 @@ const withPlayingPositions = (lineups: [Lineup, Lineup], playing: GameLineupPlay
 };
 
 export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: SportType }) => {
-  const quarterScoresQuery = queryKeys.games.quarterScores({ gameId });
-  const progressQuery = queryKeys.games.progressAvailable({ gameId });
+  const quarterScoresQuery = gameQueries.quarterScores({ gameId });
+  const progressQuery = gameQueries.progressAvailable({ gameId });
 
   useConsoleSync(gameId);
 
   const [detail, lineup, playing, timeline, quarterScores, progress] = useSuspenseQueries({
     queries: [
-      { ...queryKeys.games.detail({ gameId }), ...fresh },
-      { ...queryKeys.games.lineup({ gameId }), ...fresh },
-      { ...queryKeys.games.lineupPlaying({ gameId }), ...fresh },
-      { ...queryKeys.games.timeline({ gameId }), ...fresh },
+      { ...gameQueries.detail({ gameId }), ...fresh },
+      { ...gameQueries.lineup({ gameId }), ...fresh },
+      { ...gameQueries.lineupPlaying({ gameId }), ...fresh },
+      { ...gameQueries.timeline({ gameId }), ...fresh },
       // 쿼터별 점수·진행 후보는 곁다리다. 못 받아도 기록은 할 수 있어야 한다
       {
         ...quarterScoresQuery,

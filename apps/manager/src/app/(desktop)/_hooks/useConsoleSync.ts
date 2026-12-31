@@ -1,7 +1,7 @@
 import { useQueryClient } from '@hcc/api-base';
 import { useEffect, useMemo } from 'react';
 
-import { queryKeys } from '~/api';
+import { gameQueries } from '~/api';
 
 import { useSocket } from './useSocket';
 
@@ -26,12 +26,12 @@ export const useConsoleSync = (gameId: number) => {
       const payload = { gameId };
       void Promise.all(
         [
-          queryKeys.games.detail(payload).queryKey,
-          queryKeys.games.lineup(payload).queryKey,
-          queryKeys.games.lineupPlaying(payload).queryKey,
-          queryKeys.games.timeline(payload).queryKey,
-          queryKeys.games.quarterScores(payload).queryKey,
-          queryKeys.games.progressAvailable(payload).queryKey,
+          gameQueries.detail(payload).queryKey,
+          gameQueries.lineup(payload).queryKey,
+          gameQueries.lineupPlaying(payload).queryKey,
+          gameQueries.timeline(payload).queryKey,
+          gameQueries.quarterScores(payload).queryKey,
+          gameQueries.progressAvailable(payload).queryKey,
         ].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
       );
     };

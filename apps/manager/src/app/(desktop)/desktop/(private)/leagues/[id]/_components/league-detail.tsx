@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import type { GameStateType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { gameQueries, leagueQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportTag } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';
@@ -24,7 +24,7 @@ import { LeagueStatisticsPanel } from './league-statistics';
 
 // `/leagues/{id}/games` 는 삭제된 팀을 가리키는 경기가 있으면 500 이라 상태별 목록으로 받는다
 const gamesOf = (leagueId: number, state: GameStateType) =>
-  queryKeys.games.list({ league_id: leagueId, state, size: 100 });
+  gameQueries.list({ league_id: leagueId, state, size: 100 });
 
 function GameStateBadge({ state }: { state: Game['state'] }) {
   if (state === 'PLAYING') return <LiveBadge />;
@@ -39,9 +39,9 @@ const usePrefetchStatistics = (leagueId: number) => {
   const queryClient = useQueryClient();
   const payload = { leagueId };
 
-  const statistics = queryKeys.leagues.statistics(payload);
-  const topScorers = queryKeys.leagues.topScorers(payload);
-  const cheerCount = queryKeys.leagues.cheerCount(payload);
+  const statistics = leagueQueries.statistics(payload);
+  const topScorers = leagueQueries.topScorers(payload);
+  const cheerCount = leagueQueries.cheerCount(payload);
 
   if (!queryClient.getQueryState(statistics.queryKey))
     void queryClient.query(statistics).catch(noop);
@@ -57,11 +57,11 @@ export const LeagueDetail = ({ leagueId }: { leagueId: number }) => {
 
   const [{ data: leagueData }, playing, scheduled, finished] = useSuspenseQueries({
     queries: [
-      queryKeys.leagues.detail({ leagueId }),
+      leagueQueries.detail({ leagueId }),
       gamesOf(leagueId, 'PLAYING'),
       gamesOf(leagueId, 'SCHEDULED'),
       gamesOf(leagueId, 'FINISHED'),
-      // queryKeys.leagues.bracket({ leagueId }),
+      // leagueQueries.bracket({ leagueId }),
     ],
   });
 

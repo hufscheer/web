@@ -7,7 +7,6 @@ import type { GameLineupPlayingType, GameLineupType } from '~/api';
 import type { Game, Lineup, TeamPlayerRow } from '~/app/(desktop)/_types';
 
 import {
-  queryKeys,
   useCreateGameTeamsLineup,
   useDeleteGameTeamsLineup,
   useUpdateGamesCandidate,
@@ -15,6 +14,8 @@ import {
   useUpdateGamesCaptainRevoke,
   useUpdateGamesPosition,
   useUpdateGamesStarter,
+  teamQueries,
+  gameQueries,
 } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText } from '~/app/(desktop)/_components/ui/field';
@@ -212,9 +213,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       let didFail = false;
       if (teamId !== null) {
         try {
-          rows = toTeamPlayerRows(
-            await queryClient.query(queryKeys.teams.teamplayers({ id: teamId })),
-          );
+          rows = toTeamPlayerRows(await queryClient.query(teamQueries.teamplayers({ id: teamId })));
         } catch {
           didFail = true;
         }
@@ -283,11 +282,11 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       try {
         const [freshLineups, freshPlaying] = await Promise.all([
           queryClient.query({
-            ...queryKeys.games.lineup({ gameId: game.gameId }),
+            ...gameQueries.lineup({ gameId: game.gameId }),
             staleTime: 0,
           }),
           queryClient.query({
-            ...queryKeys.games.lineupPlaying({ gameId: game.gameId }),
+            ...gameQueries.lineupPlaying({ gameId: game.gameId }),
             staleTime: 0,
           }),
         ]);

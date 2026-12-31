@@ -2,7 +2,7 @@ import { useQueryClient } from '@hcc/api-base';
 import { debounce } from 'es-toolkit/function';
 import { useEffect, useMemo } from 'react';
 
-import { queryKeys } from '~/api';
+import { gameQueries } from '~/api';
 import useSocket from '~/hooks/useSocket';
 
 const SYNC_DELAY_MS = 300;
@@ -20,12 +20,12 @@ export const useGameTimelineSync = (gameId: number) => {
       debounce(() => {
         const payload = { gameId };
         void Promise.all([
-          queryClient.invalidateQueries({ queryKey: queryKeys.games.detail(payload).queryKey }),
-          queryClient.invalidateQueries({ queryKey: queryKeys.games.timeline(payload).queryKey }),
+          queryClient.invalidateQueries({ queryKey: gameQueries.detail(payload).queryKey }),
+          queryClient.invalidateQueries({ queryKey: gameQueries.timeline(payload).queryKey }),
           queryClient.invalidateQueries({
-            queryKey: queryKeys.games.quarterScores(payload).queryKey,
+            queryKey: gameQueries.quarterScores(payload).queryKey,
           }),
-          queryClient.invalidateQueries({ queryKey: queryKeys.games.lineup(payload).queryKey }),
+          queryClient.invalidateQueries({ queryKey: gameQueries.lineup(payload).queryKey }),
         ]);
       }, SYNC_DELAY_MS),
     [queryClient, gameId],
