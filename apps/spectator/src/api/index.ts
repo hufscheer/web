@@ -1,4 +1,3 @@
-export * from './errors';
 export * from './cheer-talks/mutations';
 export type * from './cheer-talks/types';
 export * from './games/mutations';

@@ -58,7 +58,7 @@
   | 404                               | 찾을 수 없음. 다시 시도를 보여 주지 않는다 |
   | 그 밖의 `HTTPError`와 렌더링 오류 | 화면이 넘긴 문구, 다시 시도                |
 
-- 상태 코드마다 오류 클래스를 만들지 않는다. `error.response.status`로 구분한다. 화면에만 있는 상황은 `LineupNotRegisteredError`처럼 앱의 `src/api`에 정의하고 그 화면의 경계에서 `shouldCatch`로 받는다.
+- 상태 코드마다 오류 클래스를 만들지 않는다. `error.response.status`로 구분한다. 조회는 성공했지만 보여 줄 데이터가 없는 상황은 오류로 던지지 않고 조건문으로 빈 상태를 보여 준다(spectator `lineup-tab`).
 - 기기가 오프라인이면 조회는 실패하지 않고 멈췄다가, 연결되면 이어진다. 그동안은 루트 레이아웃의 `OfflineBanner`가 안내한다.
 - 다시 시도하면 실패한 영역만 다시 받는다. `window.location.reload()`를 쓰지 않는다.
 - 여러 영역이 같은 조회를 쓰면 그 조회의 오류는 바깥 경계에서 한 번만 안내한다(spectator `require-game.tsx`).

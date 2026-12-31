@@ -1,32 +1,25 @@
 'use client';
 
 import { Badge, Typography } from '@hcc/ui';
-import { useSuspenseQueries } from '@tanstack/react-query';
 import { Jersey_10 } from 'next/font/google';
 import Image from 'next/image';
 import { twMerge } from 'tailwind-merge';
 
-import { LineupNotRegisteredError, gameQueries } from '~/api';
+import type { GameLineupType, GameType } from '~/api';
+
 import { cn } from '~/utils/cn';
 
 const Jersey10 = Jersey_10({ weight: '400' });
 
 type Props = {
-  gameId: number;
+  gameTeams: GameType['gameTeams'];
+  lineup: GameLineupType[];
 };
 
-export const PlayerList = ({ gameId }: Props) => {
-  const [{ data: game }, { data: lineup }] = useSuspenseQueries({
-    queries: [gameQueries.detail({ gameId }), gameQueries.lineup({ gameId })],
-  });
-
-  if (game.gameTeams.length !== 2 || lineup.length !== 2) {
-    throw new LineupNotRegisteredError();
-  }
-
+export const PlayerList = ({ gameTeams, lineup }: Props) => {
   return (
     <div className="grid grid-cols-[1fr_1px_1fr] px-5 py-5">
-      {game.gameTeams.map((team, index) => (
+      {gameTeams.map((team, index) => (
         <div
           key={team.gameTeamId}
           className={twMerge('column w-full gap-4', index === 0 ? 'order-1 pr-5' : 'order-3 pl-5')}
