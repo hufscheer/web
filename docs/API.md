@@ -86,10 +86,12 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 
 ## 강제 수단
 
-| 규칙                                                  | 강제 수단                                          |
-| ----------------------------------------------------- | -------------------------------------------------- |
-| 앱에서 `ky`, `~/api/*` 하위 경로를 import하지 않는다  | oxlint `no-restricted-imports` (`pnpm lint`, CI)   |
-| 쿼리 데이터 타입은 `queryFn`에서 나온다               | `queryOptions` 추론 (`pnpm typecheck`, CI)         |
-| 서버와 브라우저의 QueryClient 기본 옵션, fetcher 동작 | `packages/api-base`의 테스트 (`pnpm test:run`, CI) |
-| `src/api`에 TanStack Query 훅을 두지 않는다           | oxlint `no-restricted-imports` (`pnpm lint`, CI)   |
-| `onSuccess`를 덮어쓰지 않는다, 무효화 범위, 이름      | 강제 수단 없음. 리뷰에서 확인                      |
+| 규칙                                                                                                  | 강제 수단                                                                      |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 앱에서 `ky`, `~/api/*` 하위 경로를 import하지 않는다                                                  | oxlint `no-restricted-imports` (`pnpm lint`, CI)                               |
+| 쿼리 데이터 타입은 `queryFn`에서 나온다                                                               | `queryOptions` 추론 (`pnpm typecheck`, CI)                                     |
+| 서버와 브라우저의 QueryClient 기본 옵션, fetcher 동작                                                 | `packages/api-base`의 테스트 (`pnpm test:run`, CI)                             |
+| `src/api`에 TanStack Query 훅을 두지 않는다                                                           | oxlint `no-restricted-imports` (`pnpm lint`, CI)                               |
+| `src/api`에서 `getQueryClient`를 쓰지 않는다(`fetch*` 래퍼 금지)                                      | oxlint `no-restricted-imports` (`pnpm lint`, CI)                               |
+| 결과를 쓰지 않는 `queryClient.query()`에 `.catch`를 붙인다. `Promise.all` 안의 호출은 검사하지 못한다 | oxlint `hcc/prefetch-catch` (`scripts/oxlint-plugin-hcc.mjs`, `pnpm lint`, CI) |
+| `onSuccess`를 덮어쓰지 않는다, 무효화 범위, 이름                                                      | 강제 수단 없음. 리뷰에서 확인                                                  |
