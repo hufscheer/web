@@ -72,12 +72,19 @@ export default function PlayersClient() {
       <PageHeader
         title="선수 관리"
         actions={
-          <Link href={routes.playerCreate}>
-            <Button size="md">
-              <AddIcon size={13} />
-              선수 등록
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href={routes.playersMissingStudentNumber}>
+              <Button size="md" color="black" variant="outline">
+                학번 미입력 보완
+              </Button>
+            </Link>
+            <Link href={routes.playerCreate}>
+              <Button size="md">
+                <AddIcon size={13} />
+                선수 등록
+              </Button>
+            </Link>
+          </div>
         }
       />
 
@@ -145,7 +152,11 @@ export default function PlayersClient() {
               >
                 <span className="text-t5 w-28 shrink-0 truncate font-medium">{player.name}</span>
                 <span className="tnum text-t6 w-28 shrink-0 text-[var(--color-neutral-500)]">
-                  {player.studentNumber}
+                  {player.studentNumber?.trim() ? (
+                    player.studentNumber
+                  ) : (
+                    <span className="text-[var(--color-neutral-400)]">미입력</span>
+                  )}
                 </span>
                 <span className="flex min-w-0 flex-1 items-center gap-4 overflow-hidden">
                   {player.teams.length === 0 ? (
