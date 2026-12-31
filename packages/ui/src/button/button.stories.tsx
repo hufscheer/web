@@ -50,7 +50,7 @@ export const Default: Meta<typeof Button> = {
 export const Loading: Meta<typeof Button> = {
   render: (args) => (
     <>
-      <Button loading left={<Spinner style={{ width: 12, height: 12 }} />} {...args}>
+      <Button loading left={<Spinner aria-hidden style={{ width: 12, height: 12 }} />} {...args}>
         Button
       </Button>
     </>

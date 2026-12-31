@@ -1,13 +1,13 @@
 import { tokens, Typography } from '@hcc/ui';
-import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { Suspense } from '@suspensive/react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
-import { GameList, GameListError } from './_components/game-list';
-import { LeagueOverview, LeagueOverviewError } from './_components/league-overview';
+import { LeagueSections } from './_components/league-sections';
 
 const CreateGameMenu = ({ id }: { id: number }) => (
   <Typography color={tokens.color.neutral[500]} weight="semibold" asChild>
@@ -30,35 +30,9 @@ const Page = async ({ params }: Props) => {
       <Header title="대회 내 경기 관리" menu={<CreateGameMenu id={id} />} arrow />
 
       <div className="column h-full overflow-y-auto">
-        <ErrorBoundary fallback={<LeagueOverviewError />}>
-          <Suspense fallback={null} clientOnly>
-            <LeagueOverview id={id} />
-          </Suspense>
-        </ErrorBoundary>
-
-        <hr className="h-0.5 w-full shrink-0 border-none bg-neutral-50" />
-
-        <ErrorBoundary fallback={<GameListError />}>
-          <Suspense fallback={null} clientOnly>
-            <GameList id={id} state="PLAYING" />
-          </Suspense>
-        </ErrorBoundary>
-
-        <hr className="h-0.5 w-full shrink-0 border-none bg-neutral-50" />
-
-        <ErrorBoundary fallback={<GameListError />}>
-          <Suspense fallback={null} clientOnly>
-            <GameList id={id} state="SCHEDULED" />
-          </Suspense>
-        </ErrorBoundary>
-
-        <hr className="h-0.5 w-full shrink-0 border-none bg-neutral-50" />
-
-        <ErrorBoundary fallback={<GameListError />}>
-          <Suspense fallback={null} clientOnly>
-            <GameList id={id} state="FINISHED" />
-          </Suspense>
-        </ErrorBoundary>
+        <Suspense clientOnly fallback={<PageSpinner />}>
+          <LeagueSections id={id} />
+        </Suspense>
       </div>
     </>
   );

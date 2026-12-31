@@ -86,6 +86,18 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 - 조회 오류는 Error Boundary가 처리한다.
 - mutation 오류 문구는 spectator는 `handleHTTPError`, manager는 `parseHTTPError`로 만든다. 응답을 받지 못한 오류(네트워크 끊김, 시간 초과)도 안내한다.
 
+## 로딩과 오류 UI
+
+- 스켈레톤과 스피너는 처음 불러올 때만 보인다. 검색어나 필터가 바뀌면 이전 내용을 두고 새 내용이 오면 바꾼다. key에 넣는 값은 `useDeferredValue`나 `startTransition`으로 늦추고, 기다리는 동안 목록을 흐리게 한다(manager `player-list.tsx`).
+- 입력창, 필터, 제목은 `Suspense` 밖에 둔다. 안에 두면 조회할 때마다 사라지고 포커스를 잃는다.
+- 경계는 컴포넌트마다가 아니라 함께 나타날 영역마다 하나씩 둔다. 한 경계 안의 여러 자식이 각자 조회하면 부모에서 `usePrefetchQuery`로 함께 시작한다(manager `league-sections.tsx`).
+- 조회하는 컴포넌트를 감싼 `Suspense`에는 `fallback`을 준다. 비워 두는 것은 팝업처럼 자리가 없는 것뿐이다. 조회하지 않는 컴포넌트는 감싸지 않는다.
+- 스켈레톤은 실제 내용과 높이를 맞춘다. 높이를 알 수 없으면 스피너를 쓴다.
+- 로딩 영역은 `@hcc/ui`의 `LoadingRegion`으로 감싼다. 자리는 바로 차지하고 모양은 200ms 뒤에 나타나며, 스크린 리더에는 영역마다 한 번만 알린다. `Skeleton`은 읽히지 않는다. 안에 넣는 `Spinner`에는 `aria-hidden`을 준다.
+- `loading.tsx`는 서버가 요청마다 데이터를 기다리는 라우트에만 둔다(spectator `leagues/[id]`).
+- 조회 오류는 앱의 `QueryErrorBoundary`(manager 데스크톱은 `QueryBoundary`)로 감싼다. 다시 시도하면 그 영역의 실패한 조회만 다시 받는다. 페이지를 새로고침하지 않는다.
+- 오류를 "기록 없음" 같은 빈 상태 문구로 보여 주지 않는다.
+
 ## 강제 수단
 
 | 규칙                                                                                                  | 강제 수단                                                                      |

@@ -91,6 +91,8 @@ export const Teams = ({ className, ...props }: LeagueCardTeamsProps) => {
   const { leagueId } = useLeagueCardContext();
   const { data } = useSuspenseQuery(leagueQueries.statistics({ leagueId }));
 
+  if (!data.firstWinnerTeam || !data.secondWinnerTeam) return null;
+
   return (
     <div className={twMerge('grid grid-cols-2 gap-4', className)} {...props}>
       <div className="center-y">

@@ -2,9 +2,10 @@
 
 import { ChevronForwardIcon, DeleteForeverIcon } from '@hcc/icons';
 import { Spinner, Typography } from '@hcc/ui';
+import { Suspense } from '@suspensive/react';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { Fragment, useCallback, useState } from 'react';
+import { Fragment, useCallback, useDeferredValue, useState } from 'react';
 
 import { playerQueries } from '~/api';
 import { routes } from '~/constants/routes';
@@ -22,6 +23,46 @@ export const PlayerList = ({ edit }: Props) => {
   const [query, setQuery] = useState<string>('');
   const debouncedQuery = useDebounce(query, 300);
   const searchQuery = debouncedQuery.trim();
+  // 검색어가 바뀌어도 새 목록이 올 때까지 이전 목록을 둔다
+  const deferredQuery = useDeferredValue(searchQuery);
+
+  return (
+    <Fragment>
+      <Typography asChild>
+        <input
+          className="my-4 w-full rounded-lg border border-neutral-100 px-3 py-2.5"
+          placeholder="선수 검색"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          type="text"
+        />
+      </Typography>
+
+      <Suspense
+        fallback={
+          <div className="center p-5">
+            <Spinner size="lg" color="neutral" />
+          </div>
+        }
+        clientOnly
+      >
+        <PlayerItems
+          searchQuery={deferredQuery}
+          isStale={deferredQuery !== searchQuery}
+          edit={edit}
+        />
+      </Suspense>
+    </Fragment>
+  );
+};
+
+interface PlayerItemsProps {
+  searchQuery: string;
+  isStale: boolean;
+  edit: boolean;
+}
+
+const PlayerItems = ({ searchQuery, isStale, edit }: PlayerItemsProps) => {
   const isStudentNumberQuery = STUDENT_NUMBER_QUERY_REGEX.test(searchQuery);
 
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
@@ -42,59 +83,50 @@ export const PlayerList = ({ edit }: Props) => {
   });
 
   return (
-    <Fragment>
-      <Typography asChild>
-        <input
-          className="my-4 w-full rounded-lg border border-neutral-100 px-3 py-2.5"
-          placeholder="선수 검색"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          type="text"
-        />
-      </Typography>
-
-      <div className="column h-full gap-3 overflow-y-auto pb-[92px]">
-        {data.map((player) => (
-          <div
-            key={player.playerId}
-            className="row-between rounded-lg border border-neutral-100 px-4 py-3"
-          >
-            <div className="column gap-1.5">
-              <Typography weight="medium" lineHeight="none">
-                {player.name} ({player.studentNumber})
+    <div
+      className={`column h-full gap-3 overflow-y-auto pb-[92px] transition-opacity delay-150 ${isStale ? 'opacity-50' : ''}`}
+      aria-busy={isStale}
+    >
+      {data.map((player) => (
+        <div
+          key={player.playerId}
+          className="row-between rounded-lg border border-neutral-100 px-4 py-3"
+        >
+          <div className="column gap-1.5">
+            <Typography weight="medium" lineHeight="none">
+              {player.name} ({player.studentNumber})
+            </Typography>
+            {player.teams && player.teams.length > 0 && (
+              <Typography
+                color="var(--color-neutral-500)"
+                fontSize={12}
+                weight="medium"
+                lineHeight="none"
+              >
+                {player.teams.map((team) => team.name).join(', ')}
               </Typography>
-              {player.teams && player.teams.length > 0 && (
-                <Typography
-                  color="var(--color-neutral-500)"
-                  fontSize={12}
-                  weight="medium"
-                  lineHeight="none"
-                >
-                  {player.teams.map((team) => team.name).join(', ')}
-                </Typography>
-              )}
-            </div>
-
-            {edit ? (
-              <PlayerDeleteDialog id={player.playerId}>
-                <span className="cursor-pointer text-[var(--color-danger-600)]">
-                  <DeleteForeverIcon size={24} />
-                </span>
-              </PlayerDeleteDialog>
-            ) : (
-              <Link className="center" href={`/${routes.players}/${player.playerId}`}>
-                <ChevronForwardIcon size={24} />
-              </Link>
             )}
           </div>
-        ))}
 
-        {(hasNextPage || isFetchingNextPage) && (
-          <div ref={sentinelRef} className="flex justify-center py-2">
-            {isFetchingNextPage && <Spinner size="sm" color="neutral" />}
-          </div>
-        )}
-      </div>
-    </Fragment>
+          {edit ? (
+            <PlayerDeleteDialog id={player.playerId}>
+              <span className="cursor-pointer text-[var(--color-danger-600)]">
+                <DeleteForeverIcon size={24} />
+              </span>
+            </PlayerDeleteDialog>
+          ) : (
+            <Link className="center" href={`/${routes.players}/${player.playerId}`}>
+              <ChevronForwardIcon size={24} />
+            </Link>
+          )}
+        </div>
+      ))}
+
+      {(hasNextPage || isFetchingNextPage) && (
+        <div ref={sentinelRef} className="flex justify-center py-2">
+          {isFetchingNextPage && <Spinner size="sm" color="neutral" />}
+        </div>
+      )}
+    </div>
   );
 };

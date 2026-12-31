@@ -9,6 +9,7 @@ import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-fo
 import { twMerge } from 'tailwind-merge';
 
 import { type GameUpdateFormType, gameQueries, leagueQueries, gameMutations } from '~/api';
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
 import { InputSelect } from '~/components/ui/input-select';
 import { getRoundOptions } from '~/constants/leagues';
 import { handleFormError } from '~/utils/form-util';
@@ -255,7 +256,7 @@ const FormSectionInner = ({ leagueId, gameId }: Props) => {
 
 export const FormSection = ({ leagueId, gameId }: Props) => {
   return (
-    <Suspense clientOnly>
+    <Suspense clientOnly fallback={<PageSpinner />}>
       <FormSectionInner leagueId={leagueId} gameId={gameId} />
     </Suspense>
   );

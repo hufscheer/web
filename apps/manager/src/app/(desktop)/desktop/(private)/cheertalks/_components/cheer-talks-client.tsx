@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react';
 
 import { CheckSmallIcon, DeleteOutlineIcon, ErrorIcon } from '@hcc/icons';
-import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { useMutation, useSuspenseInfiniteQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -11,8 +10,8 @@ import type { CheerTalkType } from '~/api';
 import type { League } from '~/app/(desktop)/_types';
 
 import { gameQueries, leagueQueries, cheerTalkMutations } from '~/api';
-import { ErrorState } from '~/app/(desktop)/_components/error-state';
 import { PageHeader, type Crumb } from '~/app/(desktop)/_components/layout/page-header';
+import { QueryBoundary } from '~/app/(desktop)/_components/query-boundary';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
   Chip,
@@ -325,16 +324,11 @@ export default function CheerTalksClient({ leagues = [], scope, initialFilter }:
       {sourceId === null ? (
         body(EMPTY_PAGE)
       ) : (
-        <ErrorBoundary
-          resetKeys={[sourceId, filter]}
-          fallback={({ error }) => <ErrorState error={error} />}
-        >
-          <Suspense clientOnly fallback={body(null)}>
-            <Source key={`${sourceId}:${filter}`} id={sourceId}>
-              {body}
-            </Source>
-          </Suspense>
-        </ErrorBoundary>
+        <QueryBoundary resetKeys={[sourceId, filter]} fallback={body(null)}>
+          <Source key={`${sourceId}:${filter}`} id={sourceId}>
+            {body}
+          </Source>
+        </QueryBoundary>
       )}
 
       <Toasts items={toasts} />

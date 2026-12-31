@@ -1,6 +1,8 @@
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { notFound } from 'next/navigation';
 
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { TimelineDeleteMenu } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete';
 import { TimelineDeleteProvider } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
 import { Header } from '~/components/layout';
@@ -34,11 +36,11 @@ const Page = async ({ params }: Props) => {
           arrow
         />
         <div className="flex-1 overflow-y-auto">
-          <ErrorBoundary fallback={<div>오류</div>}>
-            <Suspense clientOnly>
+          <QueryErrorBoundary message="타임라인을 불러오는 중에 오류가 발생했어요.">
+            <Suspense clientOnly fallback={<PageSpinner />}>
               <TimelineClient key={gameId} leagueId={leagueId} gameId={gameId} />
             </Suspense>
-          </ErrorBoundary>
+          </QueryErrorBoundary>
         </div>
       </div>
     </TimelineDeleteProvider>

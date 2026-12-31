@@ -1,5 +1,4 @@
-import { ErrorIcon } from '@hcc/icons';
-import { Skeleton } from '@hcc/ui';
+import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
@@ -58,23 +57,12 @@ export const OrganizationList = ({ selectedId, handleSelectedId }: OrganizationL
 
 const OrganizationListSkeleton = () => {
   return (
-    <div className="flex flex-col gap-2.5 py-5">
+    <LoadingRegion className="flex flex-col gap-2.5 py-5">
       {[1, 2, 3].map((i) => (
         <Skeleton key={i} className="h-24 rounded-2xl" />
       ))}
-    </div>
-  );
-};
-
-const OrganizationListError = () => {
-  return (
-    <div className="flex flex-col items-center gap-2.5 py-5">
-      <div className="text-sm text-neutral-400">
-        조직 정보를 불러오지 못했어요. <ErrorIcon />
-      </div>
-    </div>
+    </LoadingRegion>
   );
 };
 
 OrganizationList.Skeleton = OrganizationListSkeleton;
-OrganizationList.Error = OrganizationListError;

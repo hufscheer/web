@@ -3,6 +3,7 @@
 import { HTTPError } from '@hcc/api-base';
 import { ErrorIcon } from '@hcc/icons';
 import Link from 'next/link';
+import { useTransition } from 'react';
 
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
@@ -34,7 +35,13 @@ export const NotFoundState = () => (
   </Frame>
 );
 
-export const ErrorState = ({ error }: { error: unknown }) => {
+interface ErrorStateProps {
+  error: unknown;
+  onRetry: () => void;
+}
+
+export const ErrorState = ({ error, onRetry }: ErrorStateProps) => {
+  const [isPending, startTransition] = useTransition();
   const status = statusOf(error);
   if (status === 404) return <NotFoundState />;
 
@@ -51,9 +58,10 @@ export const ErrorState = ({ error }: { error: unknown }) => {
         color="black"
         variant="outline"
         className="mt-2"
-        onClick={() => window.location.reload()}
+        disabled={isPending}
+        onClick={() => startTransition(onRetry)}
       >
-        새로고침
+        다시 시도
       </Button>
     </Frame>
   );

@@ -4,6 +4,7 @@ export * from './badge';
 export * from './bottom-sheet';
 export * from './input';
 export * from './modal';
+export * from './loading-region';
 export * from './legacy-select';
 export * from './skeleton';
 export * from './spinner';

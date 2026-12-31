@@ -1,7 +1,7 @@
 import { CheckSmallIcon } from '@hcc/icons';
-import { tokens, Modal, Typography, Skeleton } from '@hcc/ui';
+import { tokens, Modal, Typography, LoadingRegion, Skeleton } from '@hcc/ui';
 import { useSuspenseInfiniteQuery } from '@tanstack/react-query';
-import { Fragment, type ReactNode, Suspense, useCallback, useState } from 'react';
+import { Fragment, type ReactNode, Suspense, useCallback, useDeferredValue, useState } from 'react';
 
 import type { PlayerType } from '~/api';
 
@@ -19,7 +19,9 @@ type Props = {
 export const PlayerAppendDialog = ({ children, onPlayerClick, selectedPlayerIds = [] }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
   const [query, setQuery] = useState<string>('');
-  const debouncedQuery = useDebounce(query, 300);
+  const searchQuery = useDebounce(query, 300).trim();
+  // 검색어가 바뀌어도 새 목록이 올 때까지 이전 목록을 둔다
+  const deferredQuery = useDeferredValue(searchQuery);
 
   const handlePlayerClick = (player: SelectedPlayer) => {
     onPlayerClick(player);
@@ -53,7 +55,8 @@ export const PlayerAppendDialog = ({ children, onPlayerClick, selectedPlayerIds 
 
         <Suspense fallback={<PlayerListSkeleton />}>
           <PlayerList
-            name={debouncedQuery.trim()}
+            name={deferredQuery}
+            isStale={deferredQuery !== searchQuery}
             onPlayerClick={handlePlayerClick}
             selectedPlayerIds={selectedPlayerIds}
           />
@@ -64,7 +67,7 @@ export const PlayerAppendDialog = ({ children, onPlayerClick, selectedPlayerIds 
 };
 
 const PlayerListSkeleton = () => (
-  <div className="column gap-1.5 px-4 py-2">
+  <LoadingRegion className="column gap-1.5 px-4 py-2">
     {['a', 'b', 'c', 'd', 'e'].map((key, i) => (
       <Fragment key={key}>
         <div className="column gap-1 py-0.5">
@@ -74,16 +77,17 @@ const PlayerListSkeleton = () => (
         {i < 4 && <hr className="border-neutral-100" />}
       </Fragment>
     ))}
-  </div>
+  </LoadingRegion>
 );
 
 interface PlayerListProps {
   name: string;
+  isStale: boolean;
   onPlayerClick: (player: SelectedPlayer) => void;
   selectedPlayerIds: number[];
 }
 
-const PlayerList = ({ name, onPlayerClick, selectedPlayerIds }: PlayerListProps) => {
+const PlayerList = ({ name, isStale, onPlayerClick, selectedPlayerIds }: PlayerListProps) => {
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage } = useSuspenseInfiniteQuery(
     playerQueries.infinite({
       cursor: 0,
@@ -102,7 +106,10 @@ const PlayerList = ({ name, onPlayerClick, selectedPlayerIds }: PlayerListProps)
   });
 
   return (
-    <div className="column min-h-0 flex-1 gap-1.5 overflow-y-auto px-4 py-2">
+    <div
+      className={`column min-h-0 flex-1 gap-1.5 overflow-y-auto px-4 py-2 transition-opacity delay-150 ${isStale ? 'opacity-50' : ''}`}
+      aria-busy={isStale}
+    >
       {data.map((player, index) => (
         <Fragment key={player.playerId}>
           <button

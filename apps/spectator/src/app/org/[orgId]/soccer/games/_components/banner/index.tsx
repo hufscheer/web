@@ -1,6 +1,6 @@
 'use client';
 
-import { Skeleton } from '@hcc/ui';
+import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { gameQueries } from '~/api';
@@ -33,8 +33,8 @@ export const Banner = ({ gameId }: Props) => {
 
 export const BannerSkeleton = () => {
   return (
-    <>
-      <Skeleton className="h-24 bg-(--color-primary-100)" />
-    </>
+    <LoadingRegion className="animate-none" label="경기 정보 불러오는 중">
+      <Skeleton className="h-[84px] rounded-none bg-(--color-primary-100)" />
+    </LoadingRegion>
   );
 };

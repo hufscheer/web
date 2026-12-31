@@ -1,4 +1,3 @@
-import { Suspense } from '@suspensive/react';
 import { notFound } from 'next/navigation';
 
 import { FormSection } from '~/app/(mobile)/(private)/leagues/[id]/_components/game-edit/form-section';
@@ -26,9 +25,7 @@ const Page = async ({ params }: Props) => {
       />
 
       <div className="column-between h-full overflow-hidden">
-        <Suspense clientOnly>
-          <FormSection leagueId={leagueId} gameId={gameId} />
-        </Suspense>
+        <FormSection leagueId={leagueId} gameId={gameId} />
       </div>
     </>
   );

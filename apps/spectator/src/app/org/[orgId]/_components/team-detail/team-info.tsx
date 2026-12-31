@@ -1,6 +1,6 @@
 'use client';
 import { SmsIcon } from '@hcc/icons';
-import { Skeleton } from '@hcc/ui';
+import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
@@ -13,6 +13,7 @@ import { EmptyState, GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
+import { GameCardSkeleton } from '../card-list-skeleton';
 import { TeamCard } from './team-card';
 import { TeamTrophy } from './trophy';
 
@@ -105,10 +106,10 @@ const TeamGames = ({ id, sportType }: { id: number; sportType: SportType }) => {
 /* ----- skeleton ----- */
 
 const TeamGamesSkeleton = () => (
-  <div className="flex flex-col gap-5">
-    <Skeleton className="h-28 rounded-lg" />
-    <Skeleton className="h-28 rounded-lg" />
-  </div>
+  <LoadingRegion className="flex flex-col gap-5">
+    <GameCardSkeleton />
+    <GameCardSkeleton />
+  </LoadingRegion>
 );
 
 export const TeamInfoSkeleton = () => (
@@ -116,7 +117,7 @@ export const TeamInfoSkeleton = () => (
     <TeamCard className="flex flex-1 flex-col">
       <div className="flex items-center gap-3">
         <Skeleton className="size-8 shrink-0 rounded-full p-0" />
-        <Skeleton className="h-5 w-32" />
+        <Skeleton className="h-5 w-32 p-0" />
       </div>
       <TeamCard.Divider />
       <TeamGamesSkeleton />

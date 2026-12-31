@@ -3,7 +3,7 @@
 import type { ComponentProps } from 'react';
 
 import { Collapsible } from '@base-ui/react';
-import { Skeleton } from '@hcc/ui';
+import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
@@ -41,9 +41,9 @@ export const Banner = ({ gameId }: Props) => {
 
 export const BannerSkeleton = () => {
   return (
-    <>
-      <Skeleton className="h-24 bg-(--color-primary-100)" />
-    </>
+    <LoadingRegion className="animate-none" label="경기 정보 불러오는 중">
+      <Skeleton className="h-[120px] rounded-none bg-(--color-primary-100)" />
+    </LoadingRegion>
   );
 };
 

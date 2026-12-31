@@ -1,7 +1,7 @@
 'use client';
 
 import { CloseIcon } from '@hcc/icons';
-import { BottomSheet, Button, Skeleton } from '@hcc/ui';
+import { BottomSheet, Button, LoadingRegion, Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
@@ -121,10 +121,10 @@ const OrganizationList = ({ currentId, selectedOrg, handleSelectedOrg }: Organiz
 
 export const OrganizationListSkeleton = () => {
   return (
-    <div className="flex flex-col gap-2.5 py-5">
+    <LoadingRegion className="flex flex-col gap-2.5 py-5">
       {[1, 2, 3].map((i) => (
         <Skeleton key={i} className="h-24 rounded-2xl" />
       ))}
-    </div>
+    </LoadingRegion>
   );
 };

@@ -27,7 +27,14 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
     };
 
     return (
-      <Comp ref={ref} className={`${styles.spinner} ${className ?? ''}`} style={style} {...props} />
+      <Comp
+        ref={ref}
+        role="status"
+        aria-label="불러오는 중"
+        className={`${styles.spinner} ${className ?? ''}`}
+        style={style}
+        {...props}
+      />
     );
   },
 );

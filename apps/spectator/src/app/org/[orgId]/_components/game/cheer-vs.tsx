@@ -1,6 +1,6 @@
 'use client';
 
-import { tokens, Typography, toast } from '@hcc/ui';
+import { LoadingRegion, Skeleton, tokens, Typography, toast } from '@hcc/ui';
 import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { debounce } from 'es-toolkit/function';
 import Image from 'next/image';
@@ -96,6 +96,13 @@ export const CheerVS = ({ gameId }: Props) => {
     </div>
   );
 };
+
+export const CheerVSSkeleton = () => (
+  <LoadingRegion className="center-y gap-0.5 px-3.5 py-2.5" label="응원 현황 불러오는 중">
+    <Skeleton className="h-14 rounded-xl" />
+    <Skeleton className="h-14 rounded-xl" />
+  </LoadingRegion>
+);
 
 type CheerTeamBoxProps = (GameCheerType & GameTeamType) & {
   gameId: number;

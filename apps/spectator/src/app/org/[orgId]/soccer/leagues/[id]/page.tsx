@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 
 import { getQueryClient } from '@hcc/api-base';
+import { LoadingRegion } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import { redirect } from 'next/navigation';
 
 import type { LeagueDetailType, LeagueTeamType } from '~/api';
 
 import { leagueQueries } from '~/api';
+import { GameCardsSkeleton } from '~/app/org/[orgId]/_components/card-list-skeleton';
 import { RoundFilter } from '~/app/org/[orgId]/_components/leagues/round-filter';
 import { TeamFilter } from '~/app/org/[orgId]/_components/leagues/team-filter';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
@@ -59,7 +61,14 @@ const Page = async ({ searchParams, params }: Props) => {
         <RoundFilter league={league} round={round} thirdPlaceMatch={thirdPlaceMatch} />
       )}
       {teams && <TeamFilter teams={teams} selectedTeams={selectedTeams} />}
-      <Suspense clientOnly>
+      <Suspense
+        clientOnly
+        fallback={
+          <LoadingRegion className="p-5">
+            <GameCardsSkeleton />
+          </LoadingRegion>
+        }
+      >
         <GameList
           leagueId={id}
           round={round}

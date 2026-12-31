@@ -70,23 +70,15 @@ export const TeamTab = () => {
                   }
                 >
                   <TeamCard.Section title="득점왕" icon="🙋‍♂️">
-                    <ErrorBoundary fallback={null}>
-                      <Suspense clientOnly>
-                        <ScoreList scorers={team.teamDetail.topScorers} sport={sport} />
-                      </Suspense>
-                    </ErrorBoundary>
+                    <ScoreList scorers={team.teamDetail.topScorers} sport={sport} />
                   </TeamCard.Section>
                 </button>
                 <TeamCard.Section title="최근 경기" icon="💥">
-                  <ErrorBoundary fallback={null}>
-                    <Suspense clientOnly>
-                      <MatchHistory
-                        games={team.recentGames}
-                        teamName={team.teamDetail.name}
-                        sport={sport}
-                      />
-                    </Suspense>
-                  </ErrorBoundary>
+                  <MatchHistory
+                    games={team.recentGames}
+                    teamName={team.teamDetail.name}
+                    sport={sport}
+                  />
                 </TeamCard.Section>
               </TeamCard.Content>
             </TeamCard>

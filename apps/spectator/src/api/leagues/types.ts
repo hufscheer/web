@@ -68,8 +68,9 @@ export type StatisticTeamType = {
 };
 
 export type LeagueStatisticsType = {
-  firstWinnerTeam: StatisticTeamType;
-  secondWinnerTeam: StatisticTeamType;
+  /** 우승 팀이 정해지지 않은 대회는 null 이다 */
+  firstWinnerTeam: StatisticTeamType | null;
+  secondWinnerTeam: StatisticTeamType | null;
   mostCheeredTeam: StatisticTeamType & { cheerCount: number };
   mostCheerTalksTeam: StatisticTeamType & { cheerTalksCount: number };
 };

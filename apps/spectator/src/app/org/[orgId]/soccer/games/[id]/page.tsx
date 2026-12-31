@@ -10,7 +10,8 @@ import type { GameType } from '~/api';
 import { gameQueries } from '~/api';
 import { GameLiveSync } from '~/app/org/[orgId]/_components/game-live-sync';
 import { GameTabsRoot } from '~/app/org/[orgId]/_components/game-tabs-root';
-import { CheerVS } from '~/app/org/[orgId]/_components/game/cheer-vs';
+import { CheerVS, CheerVSSkeleton } from '~/app/org/[orgId]/_components/game/cheer-vs';
+import { TabSpinner } from '~/app/org/[orgId]/_components/game/tab-spinner';
 import { VideoTab } from '~/app/org/[orgId]/_components/game/video-tab';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Header } from '~/components/layout';
@@ -48,7 +49,7 @@ const Page = async ({ params }: Props) => {
         <Banner gameId={id} />
       </Suspense>
 
-      <Suspense clientOnly>
+      <Suspense clientOnly fallback={<CheerVSSkeleton />}>
         <CheerVS gameId={id} />
       </Suspense>
 
@@ -74,25 +75,25 @@ const Page = async ({ params }: Props) => {
           value="cheer"
           className="flex min-h-0 flex-1 flex-col bg-[#EBEBEB] outline-none"
         >
-          <Suspense clientOnly>
+          <Suspense clientOnly fallback={<TabSpinner />}>
             <CheerTalk gameId={id} />
           </Suspense>
         </Tabs.Content>
 
         <Tabs.Content value="lineup" className="overflow-y-auto outline-none">
-          <Suspense clientOnly>
+          <Suspense clientOnly fallback={<TabSpinner />}>
             <LineupTab gameId={id} />
           </Suspense>
         </Tabs.Content>
 
         <Tabs.Content value="timeline" className="overflow-y-auto outline-none">
-          <Suspense clientOnly>
+          <Suspense clientOnly fallback={<TabSpinner />}>
             <TimelineTab gameId={id} />
           </Suspense>
         </Tabs.Content>
 
         <Tabs.Content value="video" className="overflow-y-auto outline-none">
-          <Suspense clientOnly>
+          <Suspense clientOnly fallback={<TabSpinner />}>
             <VideoTab gameId={id} />
           </Suspense>
         </Tabs.Content>
