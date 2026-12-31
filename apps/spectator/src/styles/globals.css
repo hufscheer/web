@@ -1,28 +1,13 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
 @import 'tailwindcss';
-@import '@hcc/style/utilities.css';
-@import '@hcc/style/theme.css';
+@import '@hcc/ui/tailwind.css';
 
 @theme {
-  /* new */
-  --color-black: #000000;
-  --color-greyscale-900: #141b21;
-  --color-greyscale-800: #1e262e;
-  --color-greyscale-700: #27313b;
-  --color-greyscale-600: #323f4c;
-  --color-greyscale-500: #374553;
-  --color-greyscale-400: #5f6a75;
-  --color-greyscale-300: #79828c;
-  --color-greyscale-200: #a3a9b0;
-  --color-greyscale-100: #c1c5ca;
-  --color-greyscale-50: #ebecee;
-  --color-greyscale-25: #f5f5f7;
-  --color-white: #ffffff;
-
   --spacing-navbar-height: 4rem;
   --animate-shimmer: shimmer 1.5s ease-in-out infinite;
   --animate-bell-ring: bell-ring 0.7s ease-in-out;
+  --animate-slide-up: slide-up 0.15s ease-out;
 
   @keyframes arrow {
     0%,
@@ -40,6 +25,13 @@
     }
     100% {
       background-position: 6.25rem 0;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
     }
   }
 
@@ -61,25 +53,6 @@
       transform: rotate(4deg);
     }
   }
-}
-
-body {
-  font-family:
-    'Pretendard Variable',
-    Pretendard,
-    -apple-system,
-    BlinkMacSystemFont,
-    system-ui,
-    Roboto,
-    'Helvetica Neue',
-    'Segoe UI',
-    'Apple SD Gothic Neo',
-    'Noto Sans KR',
-    'Malgun Gothic',
-    'Apple Color Emoji',
-    'Segoe UI Emoji',
-    'Segoe UI Symbol',
-    sans-serif;
 }
 
 .shimmer-overlay {

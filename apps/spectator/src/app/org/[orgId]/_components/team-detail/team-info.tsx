@@ -1,5 +1,6 @@
 'use client';
 import { SmsIcon } from '@hcc/icons';
+import { Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -7,7 +8,6 @@ import { useRouter } from 'next/navigation';
 import type { SportType } from '~/api';
 
 import { useSuspenseTeamGames, useTeamWithSummaryPlaceholder } from '~/api';
-import { Skeleton } from '~/components/skeleton';
 import { EmptyState, GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';

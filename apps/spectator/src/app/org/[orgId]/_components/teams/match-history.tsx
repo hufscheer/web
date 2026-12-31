@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -51,10 +51,10 @@ export const MatchHistory = ({ games, teamName, sport, limit = 3 }: MatchHistory
                 className="min-w-9 text-center"
                 color={
                   home.score > away.score
-                    ? colors.primary600
+                    ? tokens.color.primary[600]
                     : home.score < away.score
-                      ? colors.danger600
-                      : colors.neutral500
+                      ? tokens.color.danger[600]
+                      : tokens.color.neutral[500]
                 }
                 fontSize={13}
                 weight="medium"
@@ -76,7 +76,7 @@ export const MatchHistory = ({ games, teamName, sport, limit = 3 }: MatchHistory
 
             <Typography
               className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               fontSize={13}
               weight="medium"
             >
@@ -87,7 +87,7 @@ export const MatchHistory = ({ games, teamName, sport, limit = 3 }: MatchHistory
       })}
 
       {games.length === 0 && (
-        <Typography color={colors.neutral500} fontSize={13} weight="medium">
+        <Typography color={tokens.color.neutral[500]} fontSize={13} weight="medium">
           아직 경기 기록이 없어요
         </Typography>
       )}

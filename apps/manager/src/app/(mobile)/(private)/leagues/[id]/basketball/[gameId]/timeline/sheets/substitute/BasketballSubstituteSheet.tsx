@@ -52,7 +52,7 @@ export default function BasketballSubstituteSheet({ leagueId, gameId, onClose }:
           type="checkbox"
           checked={form.isFoulOut}
           onChange={(e) => form.onChangeFoulOut(e.target.checked)}
-          className="h-5 w-5 rounded accent-[var(--color-point)]"
+          className="h-5 w-5 rounded accent-primary-600"
         />
         <span className="text-sm font-medium text-black">파울 아웃으로 교체</span>
       </label>

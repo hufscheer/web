@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronForwardIcon } from '@hcc/icons';
-import { Badge, colors, Typography } from '@hcc/ui';
+import { Badge, tokens, Typography } from '@hcc/ui';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type ComponentProps, createContext, useContext } from 'react';
@@ -155,11 +155,16 @@ export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersPro
 
   return (
     <div className={twMerge('rounded-md bg-gray-50 p-3', className)} {...props}>
-      <Typography fontSize={14} color={colors.neutral500} weight="semibold">
+      <Typography fontSize={14} color={tokens.color.neutral[500]} weight="semibold">
         득점왕
       </Typography>
       {data.length === 0 ? (
-        <Typography className="mt-2" fontSize={13} color={colors.neutral500} weight="medium">
+        <Typography
+          className="mt-2"
+          fontSize={13}
+          color={tokens.color.neutral[500]}
+          weight="medium"
+        >
           아직 득점 기록이 없어요
         </Typography>
       ) : (
@@ -169,7 +174,7 @@ export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersPro
               <Typography
                 className="flex-1"
                 fontSize={13}
-                color={colors.neutral500}
+                color={tokens.color.neutral[500]}
                 weight="medium"
               >
                 #{scorer.ranking}
@@ -177,7 +182,7 @@ export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersPro
               <Typography
                 className="flex-1"
                 fontSize={13}
-                color={colors.neutral500}
+                color={tokens.color.neutral[500]}
                 weight="medium"
               >
                 {scorer.playerName}
@@ -185,7 +190,7 @@ export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersPro
               <Typography
                 className="flex-1 text-right"
                 fontSize={13}
-                color={colors.neutral500}
+                color={tokens.color.neutral[500]}
                 weight="medium"
               >
                 {scorer.goalCount}골
@@ -216,7 +221,7 @@ export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) =
             <Typography
               className="flex-1"
               fontSize={13}
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               weight="semibold"
             >
               폭풍응원
@@ -224,7 +229,7 @@ export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) =
             <Typography
               className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
               fontSize={13}
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               weight="medium"
             >
               {data.mostCheeredTeam.teamName}
@@ -232,7 +237,7 @@ export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) =
             <Typography
               className="flex-1 text-right"
               fontSize={13}
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               weight="medium"
             >
               {data.mostCheeredTeam.cheerCount ?? 0}회
@@ -244,7 +249,7 @@ export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) =
             <Typography
               className="flex-1"
               fontSize={13}
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               weight="semibold"
             >
               댓글폭발
@@ -252,7 +257,7 @@ export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) =
             <Typography
               className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
               fontSize={13}
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               weight="medium"
             >
               {data.mostCheerTalksTeam.teamName}
@@ -260,7 +265,7 @@ export const Statistics = ({ className, ...props }: LeagueCardStatisticsProps) =
             <Typography
               className="flex-1 text-right"
               fontSize={13}
-              color={colors.neutral500}
+              color={tokens.color.neutral[500]}
               weight="medium"
             >
               {data.mostCheerTalksTeam.cheerTalksCount ?? 0}회

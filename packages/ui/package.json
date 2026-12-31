@@ -17,7 +17,7 @@
       "types": "./dist/primitives.d.ts",
       "import": "./dist/primitives.mjs"
     },
-    "./styles.css": "./dist/styles.css"
+    "./tailwind.css": "./dist/tailwind.css"
   },
   "scripts": {
     "build": "vite build",
@@ -27,6 +27,7 @@
     "lint:fix": "oxlint --fix",
     "prebuild": "rm -rf dist",
     "storybook": "storybook dev -p 6006",
+    "test:run": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

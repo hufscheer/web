@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import { type ComponentProps, type CSSProperties, forwardRef } from 'react';
 import { match } from 'ts-pattern';
 
-import { colors, type ResponsiveFontSize } from '../token';
+import { tokens } from '../_styles/globals.css';
+import { type ResponsiveFontSize } from '../token';
 import { Typography } from '../typography';
 import styles from './Badge.module.css';
 
@@ -62,14 +63,14 @@ const getFontSize = (size: BadgeSize) =>
 
 const getFontColor = (variant: BadgeVariant) =>
   match(variant)
-    .with('default', () => colors.neutral600)
-    .with('danger', () => colors.white)
-    .with('primary', () => colors.primary600)
+    .with('default', () => tokens.color.neutral[600])
+    .with('danger', () => tokens.color.white)
+    .with('primary', () => tokens.color.primary[600])
     .exhaustive();
 
 const getBackgroundColor = (variant: BadgeVariant) =>
   match(variant)
-    .with('default', () => colors.neutral100)
-    .with('danger', () => colors.danger600)
-    .with('primary', () => colors.primary100)
+    .with('default', () => tokens.color.neutral[100])
+    .with('danger', () => tokens.color.danger[600])
+    .with('primary', () => tokens.color.primary[100])
     .exhaustive();

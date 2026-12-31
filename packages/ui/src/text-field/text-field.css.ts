@@ -1,9 +1,8 @@
 import type { RecipeVariants } from '@vanilla-extract/recipes';
 
-import { style } from '@vanilla-extract/css';
-import { recipe } from '@vanilla-extract/recipes';
+import { componentRecipe, componentStyle } from '../_styles/component-style';
 
-export const root = recipe({
+export const root = componentRecipe({
   base: {
     display: 'grid',
   },
@@ -25,7 +24,7 @@ export const root = recipe({
   },
 });
 
-export const container = recipe({
+export const container = componentRecipe({
   base: {
     gridArea: 'input',
 
@@ -57,7 +56,7 @@ export const container = recipe({
   },
 });
 
-export const input = style({
+export const input = componentStyle({
   width: '100%',
   minHeight: 20,
   paddingInline: 4,
@@ -66,7 +65,7 @@ export const input = style({
   outline: 'none',
 });
 
-export const label = recipe({
+export const label = componentRecipe({
   base: {
     gridArea: 'label',
 
@@ -89,7 +88,7 @@ export const label = recipe({
   },
 });
 
-export const description = style({
+export const description = componentStyle({
   gridArea: 'description',
 
   fontSize: 14,
@@ -98,7 +97,7 @@ export const description = style({
   paddingTop: 8,
 });
 
-export const clear = style({
+export const clear = componentStyle({
   flex: '1 0 auto',
 
   display: 'flex',

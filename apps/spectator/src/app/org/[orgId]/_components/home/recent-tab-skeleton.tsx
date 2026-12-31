@@ -1,4 +1,4 @@
-import { Skeleton } from '~/components/skeleton';
+import { Skeleton } from '@hcc/ui';
 
 export const RecentTabSkeleton = () => {
   return (

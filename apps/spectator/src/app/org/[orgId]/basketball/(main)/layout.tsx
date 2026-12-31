@@ -1,14 +1,13 @@
-import '@hcc/ui/styles.css';
-import '~/styles/globals.css';
 import type { ComponentProps, PropsWithChildren } from 'react';
 
+import '~/styles/globals.css';
+import { Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
 import { NavigationBar } from '~/app/org/[orgId]/_components/navigation-bar';
 import { OrgName, OrgSwitcher } from '~/app/org/[orgId]/_components/org-switcher';
 import { SportTab } from '~/app/org/[orgId]/_components/sport-tab';
 import { Header } from '~/components/layout';
-import { Skeleton } from '~/components/skeleton';
 
 import { SPORT_TYPE } from '../_constants';
 

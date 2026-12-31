@@ -3,7 +3,7 @@
 import type { BadgeProps } from '@hcc/ui';
 
 import { formatTime } from '@hcc/toolkit';
-import { Badge, Button, colors, Typography } from '@hcc/ui';
+import { Badge, Button, tokens, Typography } from '@hcc/ui';
 import Image from 'next/image';
 import { createContext, useContext, type ComponentProps } from 'react';
 import { twMerge } from 'tailwind-merge';
@@ -70,7 +70,7 @@ const GameCardHeader = ({ showLeagueName, className, state, ...props }: GameCard
 
   return (
     <div className={twMerge('row-between', className)} {...props}>
-      <Typography color={colors.neutral500} fontSize={13} weight="medium">
+      <Typography color={tokens.color.neutral[500]} fontSize={13} weight="medium">
         {showLeagueName && `${leagueName} ‧ `}
         {getRoundLabel(round, thirdPlaceMatch)}
         {' ‧ '}

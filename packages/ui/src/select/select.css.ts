@@ -1,11 +1,9 @@
 import type { RecipeVariants } from '@vanilla-extract/recipes';
 
-import { style } from '@vanilla-extract/css';
-import { recipe } from '@vanilla-extract/recipes';
-
+import { componentRecipe, componentStyle } from '../_styles/component-style';
 import { tokens } from '../_styles/globals.css';
 
-export const root = recipe({
+export const root = componentRecipe({
   base: {
     display: 'grid',
   },
@@ -27,7 +25,7 @@ export const root = recipe({
   },
 });
 
-export const container = recipe({
+export const container = componentRecipe({
   base: {
     gridArea: 'input',
 
@@ -72,7 +70,7 @@ export const container = recipe({
   },
 });
 
-export const value = style({
+export const value = componentStyle({
   flex: 1,
   minHeight: 20,
   paddingInline: 4,
@@ -90,7 +88,7 @@ export const value = style({
   },
 });
 
-export const label = recipe({
+export const label = componentRecipe({
   base: {
     gridArea: 'label',
 
@@ -113,7 +111,7 @@ export const label = recipe({
   },
 });
 
-export const description = style({
+export const description = componentStyle({
   gridArea: 'description',
 
   fontSize: 14,
@@ -122,7 +120,7 @@ export const description = style({
   paddingTop: 8,
 });
 
-export const clear = style({
+export const clear = componentStyle({
   flex: '0 0 auto',
 
   display: 'flex',
@@ -139,7 +137,7 @@ export const clear = style({
   cursor: 'pointer',
 });
 
-export const icon = style({
+export const icon = componentStyle({
   flex: '0 0 auto',
 
   display: 'flex',
@@ -157,13 +155,13 @@ export const icon = style({
   },
 });
 
-export const positioner = style({
+export const positioner = componentStyle({
   outline: 'none',
   pointerEvents: 'auto',
-  zIndex: tokens.layer.overlay,
+  zIndex: tokens.zIndex.overlay,
 });
 
-export const popup = style({
+export const popup = componentStyle({
   boxSizing: 'border-box',
 
   minWidth: 'var(--anchor-width)',
@@ -179,7 +177,7 @@ export const popup = style({
   outline: 'none',
 });
 
-export const item = style({
+export const item = componentStyle({
   display: 'flex',
   alignItems: 'center',
   gap: 8,

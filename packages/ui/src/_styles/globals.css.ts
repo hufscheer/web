@@ -1,219 +1,58 @@
-import { createGlobalThemeContract, createGlobalTheme, globalStyle } from '@vanilla-extract/css';
+import { createGlobalTheme, globalLayer, globalStyle } from '@vanilla-extract/css';
 
-export const tokens = createGlobalThemeContract({
-  colors: {
-    transparent: 'color-transparent',
+import { tokens, values } from './contract';
 
-    white: 'color-white',
-    'white-alpha-50': 'color-white-alpha-50',
-    'white-alpha-100': 'color-white-alpha-100',
-    'white-alpha-200': 'color-white-alpha-200',
-    'white-alpha-300': 'color-white-alpha-300',
-    'white-alpha-400': 'color-white-alpha-400',
-    'white-alpha-500': 'color-white-alpha-500',
-    'white-alpha-600': 'color-white-alpha-600',
-    'white-alpha-700': 'color-white-alpha-700',
-    'white-alpha-800': 'color-white-alpha-800',
-    'white-alpha-900': 'color-white-alpha-900',
+// Tailwind와 레이어 이름과 순서를 맞춘다. 앱은 ThemeStyle로 토큰을 재정의할 수 있고,
+// components에 둔 스타일은 Tailwind 클래스로 덮어쓸 수 있다.
+const themeLayer = globalLayer('theme');
+const baseLayer = globalLayer('base');
+// 하위 레이어라서 CSS를 불러오는 순서와 관계없이 앱의 @layer base가 우선한다.
+const defaultLayer = globalLayer({ parent: baseLayer }, 'hcc');
 
-    black: 'color-black',
-    'black-alpha-50': 'color-black-alpha-50',
-    'black-alpha-100': 'color-black-alpha-100',
-    'black-alpha-200': 'color-black-alpha-200',
-    'black-alpha-300': 'color-black-alpha-300',
-    'black-alpha-400': 'color-black-alpha-400',
-    'black-alpha-500': 'color-black-alpha-500',
-    'black-alpha-600': 'color-black-alpha-600',
-    'black-alpha-700': 'color-black-alpha-700',
-    'black-alpha-800': 'color-black-alpha-800',
-    'black-alpha-900': 'color-black-alpha-900',
+createGlobalTheme(':root', tokens, { '@layer': themeLayer, ...values });
 
-    primary: {
-      50: 'color-primary-50',
-      100: 'color-primary-100',
-      200: 'color-primary-200',
-      300: 'color-primary-300',
-      400: 'color-primary-400',
-      500: 'color-primary-500',
-      600: 'color-primary-600',
-      700: 'color-primary-700',
-      800: 'color-primary-800',
-      900: 'color-primary-900',
-    },
-
-    danger: {
-      50: 'color-danger-50',
-      100: 'color-danger-100',
-      200: 'color-danger-200',
-      300: 'color-danger-300',
-      400: 'color-danger-400',
-      500: 'color-danger-500',
-      600: 'color-danger-600',
-      700: 'color-danger-700',
-      800: 'color-danger-800',
-      900: 'color-danger-900',
-    },
-
-    green600: 'color-green-600',
-
-    neutral: {
-      50: 'color-neutral-50',
-      100: 'color-neutral-100',
-      200: 'color-neutral-200',
-      300: 'color-neutral-300',
-      400: 'color-neutral-400',
-      500: 'color-neutral-500',
-      600: 'color-neutral-600',
-      700: 'color-neutral-700',
-      800: 'color-neutral-800',
-      900: 'color-neutral-900',
-    },
-
-    greyscale: {
-      900: 'color-greyscale-900',
-      800: 'color-greyscale-800',
-      700: 'color-greyscale-700',
-      600: 'color-greyscale-600',
-      500: 'color-greyscale-500',
-      400: 'color-greyscale-400',
-      300: 'color-greyscale-300',
-      200: 'color-greyscale-200',
-      100: 'color-greyscale-100',
-      50: 'color-greyscale-50',
-      25: 'color-greyscale-25',
-    },
-
-    toast: 'color-toast',
-    talk: 'color-talk',
-  },
-
-  layer: {
-    base: 'layer-base',
-    overlay: 'layer-overlay',
-  },
-});
-
-createGlobalTheme(':root', tokens, {
-  colors: {
-    transparent: 'transparent',
-
-    white: '#ffffff',
-    'white-alpha-50': 'rgba(255, 255, 255, 0.05)',
-    'white-alpha-100': 'rgba(255, 255, 255, 0.1)',
-    'white-alpha-200': 'rgba(255, 255, 255, 0.2)',
-    'white-alpha-300': 'rgba(255, 255, 255, 0.3)',
-    'white-alpha-400': 'rgba(255, 255, 255, 0.4)',
-    'white-alpha-500': 'rgba(255, 255, 255, 0.5)',
-    'white-alpha-600': 'rgba(255, 255, 255, 0.6)',
-    'white-alpha-700': 'rgba(255, 255, 255, 0.7)',
-    'white-alpha-800': 'rgba(255, 255, 255, 0.8)',
-    'white-alpha-900': 'rgba(255, 255, 255, 0.9)',
-
-    black: '#000000',
-    'black-alpha-50': 'rgba(0, 0, 0, 0.05)',
-    'black-alpha-100': 'rgba(0, 0, 0, 0.1)',
-    'black-alpha-200': 'rgba(0, 0, 0, 0.2)',
-    'black-alpha-300': 'rgba(0, 0, 0, 0.3)',
-    'black-alpha-400': 'rgba(0, 0, 0, 0.4)',
-    'black-alpha-500': 'rgba(0, 0, 0, 0.5)',
-    'black-alpha-600': 'rgba(0, 0, 0, 0.6)',
-    'black-alpha-700': 'rgba(0, 0, 0, 0.7)',
-    'black-alpha-800': 'rgba(0, 0, 0, 0.8)',
-    'black-alpha-900': 'rgba(0, 0, 0, 0.9)',
-
-    primary: {
-      50: '#f8fbff',
-      100: '#f2f8ff',
-      200: '#e0edff',
-      300: '#c7dbff',
-      400: '#a3c4ff',
-      500: '#4d9fff',
-      600: '#007aff',
-      700: '#0056cc',
-      800: '#003d99',
-      900: '#002466',
-    },
-
-    danger: {
-      50: '#fff8f7',
-      100: '#fff0ef',
-      200: '#ffe0de',
-      300: '#ffc7c4',
-      400: '#ffa3a0',
-      500: '#fe7a7a',
-      600: '#fc5555',
-      700: '#e63939',
-      800: '#cc2626',
-      900: '#991a1a',
-    },
-
-    green600: '#1ada3b',
-
-    neutral: {
-      50: 'oklch(98.5% 0 0)',
-      100: 'oklch(97% 0 0)',
-      200: 'oklch(92.2% 0 0)',
-      300: 'oklch(87% 0 0)',
-      400: 'oklch(70.8% 0 0)',
-      500: 'oklch(55.6% 0 0)',
-      600: 'oklch(43.9% 0 0)',
-      700: 'oklch(37.1% 0 0)',
-      800: 'oklch(26.9% 0 0)',
-      900: 'oklch(20.5% 0 0)',
-    },
-
-    // 임시
-    greyscale: {
-      900: '#141b21',
-      800: '#1e262e',
-      700: '#27313b',
-      600: '#323f4c',
-      500: '#374553',
-      400: '#5f6a75',
-      300: '#79828c',
-      200: '#a3a9b0',
-      100: '#c1c5ca',
-      50: '#ebecee',
-      25: '#f5f5f7',
-    },
-
-    toast: '#374553',
-    talk: '#F2F2F7',
-  },
-
-  layer: {
-    base: '0',
-    overlay: '1000',
-  },
+globalStyle('html, body', {
+  '@layer': { [defaultLayer]: { height: '100%' } },
 });
 
 globalStyle('body', {
-  display: 'flex',
-  flexDirection: 'column',
-  minHeight: '100%',
-  paddingBottom: 'env(safe-area-inset-bottom)',
-  fontFamily: [
-    "'Pretendard Variable'",
-    'Pretendard',
-    '-apple-system',
-    'BlinkMacSystemFont',
-    'system-ui',
-    'Roboto',
-    "'Helvetica Neue'",
-    "'Segoe UI'",
-    "'Apple SD Gothic Neo'",
-    "'Noto Sans KR'",
-    "'Malgun Gothic'",
-    "'Apple Color Emoji'",
-    "'Segoe UI Emoji'",
-    "'Segoe UI Symbol'",
-    'sans-serif',
-  ].join(', '),
-  textRendering: 'optimizeLegibility',
-  WebkitFontSmoothing: 'antialiased',
-  WebkitTextSizeAdjust: '100%',
-  overflowX: 'hidden',
-  overflowY: 'scroll',
-  scrollbarGutter: 'stable',
-  backgroundColor: tokens.colors.neutral[50],
+  '@layer': {
+    [defaultLayer]: {
+      display: 'flex',
+      flexDirection: 'column',
+      minHeight: '100%',
+      fontFamily: [
+        "'Pretendard Variable'",
+        'Pretendard',
+        '-apple-system',
+        'BlinkMacSystemFont',
+        'system-ui',
+        'Roboto',
+        "'Helvetica Neue'",
+        "'Segoe UI'",
+        "'Apple SD Gothic Neo'",
+        "'Noto Sans KR'",
+        "'Malgun Gothic'",
+        "'Apple Color Emoji'",
+        "'Segoe UI Emoji'",
+        "'Segoe UI Symbol'",
+        'sans-serif',
+      ].join(', '),
+      textRendering: 'optimizeLegibility',
+      WebkitFontSmoothing: 'antialiased',
+      WebkitTextSizeAdjust: '100%',
+      MozOsxFontSmoothing: 'grayscale',
+      overflowX: 'hidden',
+      overflowY: 'scroll',
+      scrollbarGutter: 'stable',
+      backgroundColor: tokens.color.neutral[50],
+    },
+  },
 });
+
+// Tailwind 초기화 스타일(* { padding: 0 })보다 우선하도록 하위 레이어에 넣지 않는다.
+globalStyle('body', {
+  '@layer': { [baseLayer]: { paddingBottom: 'env(safe-area-inset-bottom)' } },
+});
+
+export { tokens };

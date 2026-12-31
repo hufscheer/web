@@ -2,7 +2,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { type ComponentPropsWithoutRef, forwardRef } from 'react';
 import { match } from 'ts-pattern';
 
-import { colors } from '../token';
+import { tokens } from '../_styles/globals.css';
 import styles from './Spinner.module.css';
 
 type SpinnerSize = 'xl' | 'lg' | 'md' | 'sm';
@@ -50,14 +50,14 @@ const getBorderWidth = (size: SpinnerSize) =>
 
 const getBorderColor = (color: SpinnerColor) =>
   match(color)
-    .with('primary', () => colors.primary600)
-    .with('neutral', () => colors.neutral600)
-    .with('white', () => colors.white)
+    .with('primary', () => tokens.color.primary[600])
+    .with('neutral', () => tokens.color.neutral[600])
+    .with('white', () => tokens.color.white)
     .exhaustive();
 
 const getBackgroundColor = (color: SpinnerColor) =>
   match(color)
-    .with('primary', () => colors.primary200)
-    .with('neutral', () => colors.neutral200)
-    .with('white', () => colors.whiteAlpha30)
+    .with('primary', () => tokens.color.primary[200])
+    .with('neutral', () => tokens.color.neutral[200])
+    .with('white', () => tokens.color['white-alpha-30'])
     .exhaustive();

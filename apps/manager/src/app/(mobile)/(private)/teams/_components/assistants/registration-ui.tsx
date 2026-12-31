@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, colors, Typography } from '@hcc/ui';
+import { Button, tokens, Typography } from '@hcc/ui';
 import { useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
@@ -136,7 +136,7 @@ const ParseResultCard = ({
         <Typography fontSize={14} className="text-xs font-semibold text-gray-900">
           {teamName}의 선수 명단
         </Typography>
-        <Typography fontSize={12} weight="medium" color={colors.primary600}>
+        <Typography fontSize={12} weight="medium" color={tokens.color.primary[600]}>
           총 {players.length}명의 선수를 인식했어요.
         </Typography>
       </div>
@@ -291,7 +291,7 @@ const ParseResultCard = ({
           {(!hasError && !hasMissingJerseyNumber) || canConfirmWithExclusion ? (
             <Button
               onClick={handleConfirmClick}
-              className="bg-primary flex-1 rounded px-3 py-2 text-sm text-white hover:opacity-90"
+              className="flex-1 rounded bg-primary-600 px-3 py-2 text-sm text-white hover:opacity-90"
             >
               확인
             </Button>
@@ -322,7 +322,7 @@ const FinalConfirmCard = ({ players, teamName, onConfirm }: FinalConfirmCardProp
     <div className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4">
       <div>
         <p className="text-sm font-semibold text-gray-900">{teamName}의 최종 선수 명단</p>
-        <p className="text-primary text-xs">총 {players.length}명의 선수입니다.</p>
+        <p className="text-xs text-primary-600">총 {players.length}명의 선수입니다.</p>
       </div>
 
       <table className="w-full text-center text-xs">
@@ -351,7 +351,7 @@ const FinalConfirmCard = ({ players, teamName, onConfirm }: FinalConfirmCardProp
                   type="checkbox"
                   checked={selected.has(player.studentNumber)}
                   onChange={() => setSelected((prev) => toggleSet(prev, player.studentNumber))}
-                  className="accent-primary h-4 w-4"
+                  className="h-4 w-4 accent-primary-600"
                 />
               </td>
             </tr>
@@ -364,7 +364,7 @@ const FinalConfirmCard = ({ players, teamName, onConfirm }: FinalConfirmCardProp
         onClick={() =>
           onConfirm?.(Array.from(selected).map((studentNumber) => ({ studentNumber })))
         }
-        className="bg-primary w-full rounded px-3 py-3 text-sm font-medium text-white hover:opacity-90"
+        className="w-full rounded bg-primary-600 px-3 py-3 text-sm font-medium text-white hover:opacity-90"
       >
         확인
       </Button>
@@ -418,7 +418,7 @@ const DuplicateConfirmCard = ({ players, onConfirm }: DuplicateConfirmCardProps)
                   type="checkbox"
                   checked={selected.has(player.studentNumber)}
                   onChange={() => setSelected((prev) => toggleSet(prev, player.studentNumber))}
-                  className="accent-primary h-4 w-4"
+                  className="h-4 w-4 accent-primary-600"
                 />
               </td>
             </tr>
@@ -431,7 +431,7 @@ const DuplicateConfirmCard = ({ players, onConfirm }: DuplicateConfirmCardProps)
         onClick={() =>
           onConfirm?.(Array.from(selected).map((studentNumber) => ({ studentNumber })))
         }
-        className="bg-primary w-full rounded px-3 py-3 text-sm font-medium text-white hover:opacity-90"
+        className="w-full rounded bg-primary-600 px-3 py-3 text-sm font-medium text-white hover:opacity-90"
       >
         확인
       </Button>
@@ -453,7 +453,7 @@ const CompleteCard = ({ onClose }: CompleteCardProps) => {
     <Button
       type="button"
       onClick={onClose}
-      className="bg-primary w-full rounded px-3 py-3 text-sm font-medium text-white hover:opacity-90"
+      className="w-full rounded bg-primary-600 px-3 py-3 text-sm font-medium text-white hover:opacity-90"
     >
       종료
     </Button>

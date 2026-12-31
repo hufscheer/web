@@ -1,20 +1,19 @@
-import { style } from '@vanilla-extract/css';
-
+import { componentStyle } from '../_styles/component-style';
 import { tokens } from '../_styles/globals.css';
 
-export const trigger = style({
+export const trigger = componentStyle({
   cursor: 'pointer',
 });
 
-export const popup = style({
+export const popup = componentStyle({
   position: 'relative',
   borderRadius: 8,
-  backgroundColor: tokens.colors.white,
+  backgroundColor: tokens.color.white,
   padding: '4px 12px',
   fontSize: 14,
-  color: tokens.colors.greyscale[300],
+  color: tokens.color.greyscale[300],
   border: '1px solid',
-  borderColor: tokens.colors.greyscale[50],
+  borderColor: tokens.color.greyscale[50],
   boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
   transition: 'transform 0.15s ease-in-out, opacity 0.15s ease-in-out',
   transformOrigin: 'var(--transform-origin)',
@@ -31,12 +30,12 @@ export const popup = style({
   },
 });
 
-export const arrow = style({
+export const arrow = componentStyle({
   position: 'absolute',
   top: 0,
-  color: tokens.colors.white,
+  color: tokens.color.white,
   strokeWidth: 1,
-  stroke: tokens.colors.greyscale[50],
+  stroke: tokens.color.greyscale[50],
 
   selectors: {
     '&[data-side=bottom]': {

@@ -24,7 +24,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 ### Packages (`packages/` → 패키지명 `@hcc/*`)
 
-두 앱이 함께 쓰는 코드: `api-base`(네트워크), `icons`, `style`(디자인 토큰), `ui`, `toolkit`(순수 함수). 패키지를 추가·수정·삭제하거나 코드를 패키지로 옮기기 전에 [`packages/CLAUDE.md`](packages/CLAUDE.md)를 읽는다. 패키지화 기준, 패키지별 경계, 빌드 규칙, 아이콘 추가 절차가 있다.
+두 앱이 함께 쓰는 코드: `api-base`(네트워크), `icons`, `ui`(컴포넌트·디자인 토큰), `toolkit`(순수 함수). 패키지를 추가·수정·삭제하거나 코드를 패키지로 옮기기 전에 [`packages/CLAUDE.md`](packages/CLAUDE.md)를 읽는다. 패키지화 기준, 패키지별 경계, 빌드 규칙, 아이콘 추가 절차가 있다.
 
 ## Working principles
 
@@ -67,7 +67,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 ### Styling
 
-- 토큰·테마 변수는 `@hcc/style`에서. 하드코딩된 hex·px 지양.
+- 토큰·테마 변수는 `@hcc/ui`에서. 하드코딩된 hex·px 지양.
 - 컴포넌트는 모바일 레이아웃을 기본값으로 설계한다 (manager의 `/desktop` 화면은 예외).
 
 ### UX states

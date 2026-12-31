@@ -1,11 +1,10 @@
 import { CheckSmallIcon } from '@hcc/icons';
-import { colors, Modal, Typography } from '@hcc/ui';
+import { tokens, Modal, Typography, Skeleton } from '@hcc/ui';
 import { Fragment, type ReactNode, Suspense, useCallback, useState } from 'react';
 
 import type { PlayerType } from '~/api';
 
 import { useSuspenseInfinitePlayers } from '~/api';
-import { Skeleton } from '~/components/ui';
 import { useDebounce, useIntersectionObserver } from '~/hooks';
 
 export type SelectedPlayer = Pick<PlayerType, 'playerId' | 'name' | 'studentNumber'>;
@@ -112,7 +111,7 @@ const PlayerList = ({ name, onPlayerClick, selectedPlayerIds }: PlayerListProps)
               <Typography weight="medium" asChild>
                 <span>{player.name}</span>
               </Typography>
-              <Typography fontSize={13} color={colors.neutral500} weight="medium" asChild>
+              <Typography fontSize={13} color={tokens.color.neutral[500]} weight="medium" asChild>
                 <span>{player.studentNumber}</span>
               </Typography>
             </span>

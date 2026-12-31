@@ -36,7 +36,7 @@ export const FloatingActionButton = ({ onClick }: Props) => {
         onClick={onClick}
         className={twMerge(
           'w-14 sm:w-15 h-14 sm:h-15 rounded-full flex-shrink-0',
-          'bg-(--color-primary-600) hover:bg-primary-dark text-white transition-colors border-4 border-(--color-primary-600)',
+          'bg-(--color-primary-600) hover:border-primary-700 hover:bg-primary-700 text-white transition-colors border-4 border-(--color-primary-600)',
           'flex items-center justify-center shadow-lg',
         )}
       >

@@ -49,7 +49,7 @@ export function BasketballBottomButton({
           <TradeIcon /> 교체
         </Button>
         <Button
-          className="flex-1 gap-1 border border-orange-400 text-orange-500"
+          className="flex-1 gap-1 border border-orange-400 text-black"
           color="black"
           variant="ghost"
           size="sm"

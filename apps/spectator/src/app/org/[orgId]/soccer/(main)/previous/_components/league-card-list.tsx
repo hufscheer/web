@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography, Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
 import type { SportType } from '~/api/types';
@@ -9,7 +9,6 @@ import { useSuspenseLeagues } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import * as LeagueCard from '~/app/org/[orgId]/_components/previous/league-card';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
-import { Skeleton } from '~/components/skeleton';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 interface Props {
@@ -68,7 +67,7 @@ const StatisticsErrorFallback = () => {
       <Typography
         className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
         fontSize={13}
-        color={colors.neutral500}
+        color={tokens.color.neutral[500]}
         weight="medium"
       >
         아직 경기 기록이 없어요

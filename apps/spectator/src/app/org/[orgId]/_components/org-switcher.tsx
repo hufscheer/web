@@ -1,7 +1,7 @@
 'use client';
 
 import { CloseIcon } from '@hcc/icons';
-import { BottomSheet, Button } from '@hcc/ui';
+import { BottomSheet, Button, Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import Image from 'next/image';
 import { startTransition, useMemo, useState } from 'react';
@@ -9,7 +9,6 @@ import { startTransition, useMemo, useState } from 'react';
 import { useSuspenseOrganizations } from '~/api/queries/useOrganizations';
 import { LeagueStatusBadge } from '~/components/league-status-badge';
 import { RadioCard } from '~/components/radio-card';
-import { Skeleton } from '~/components/skeleton';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 export const OrgName = () => {

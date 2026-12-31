@@ -1,5 +1,5 @@
 import { formatTime } from '@hcc/toolkit';
-import { Button, colors, Modal, Typography } from '@hcc/ui';
+import { Button, tokens, Modal, Typography } from '@hcc/ui';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -42,20 +42,23 @@ export default function CheerTalkItem({
             width={18}
             height={18}
           />
-          <Typography color={isBlocked ? colors.neutral400 : colors.neutral900} fontSize={14}>
+          <Typography
+            color={isBlocked ? tokens.color.neutral[400] : tokens.color.neutral[900]}
+            fontSize={14}
+          >
             {isBlocked ? '관리자에 의해 차단된 톡입니다' : content}
           </Typography>
         </div>
         <div className={cn('center-y gap-1', direction === 'HOME' ? 'self-start' : 'self-end')}>
-          <Typography color={colors.neutral600} fontSize={10} weight="medium" asChild>
+          <Typography color={tokens.color.neutral[600]} fontSize={10} weight="medium" asChild>
             <button type="button" onClick={() => setOpen(true)}>
               신고
             </button>
           </Typography>
-          <Typography color={colors.neutral600} fontSize={10} weight="medium" asChild>
+          <Typography color={tokens.color.neutral[600]} fontSize={10} weight="medium" asChild>
             <span>|</span>
           </Typography>
-          <Typography color={colors.neutral600} fontSize={10} weight="medium" asChild>
+          <Typography color={tokens.color.neutral[600]} fontSize={10} weight="medium" asChild>
             <time dateTime={createdAt}>{formatTime(createdAt, { format: 'A h:mm' })}</time>
           </Typography>
         </div>

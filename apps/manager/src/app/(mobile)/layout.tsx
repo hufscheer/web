@@ -1,9 +1,8 @@
-import '@hcc/ui/styles.css';
 import '~/styles/globals.css';
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
-import { Toaster } from '@hcc/ui';
+import { ThemeStyle, Toaster } from '@hcc/ui';
 import { Analytics } from '@vercel/analytics/next';
 
 import { Layout } from '~/components/layout';
@@ -20,6 +19,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
   return (
     <html lang="ko">
       <body className={Pretendard.className}>
+        <ThemeStyle />
         <Provider>
           <Layout>{children}</Layout>
         </Provider>

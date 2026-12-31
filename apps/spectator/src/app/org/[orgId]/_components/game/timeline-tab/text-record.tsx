@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
 type Props = ComponentProps<'div'> & {
@@ -18,7 +18,12 @@ export const TextRecord = ({ showDividerLine = false, className, children, ...pr
       {...props}
     >
       {showDividerLine && <div className="h-px w-full flex-1 bg-neutral-50" aria-hidden />}
-      <Typography className="text-center" color={colors.neutral500} fontSize={12} weight="medium">
+      <Typography
+        className="text-center"
+        color={tokens.color.neutral[500]}
+        fontSize={12}
+        weight="medium"
+      >
         {children}
       </Typography>
       {showDividerLine && <div className="h-px w-full flex-1 bg-neutral-50" aria-hidden />}

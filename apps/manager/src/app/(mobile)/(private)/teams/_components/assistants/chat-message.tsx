@@ -43,7 +43,7 @@ export const ChatMessage = ({ type, message, assistantLogo }: ChatMessageProps) 
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
-                  className="text-primary mt-1 block w-full text-right text-xs"
+                  className="mt-1 block w-full text-right text-xs text-primary-600"
                 >
                   {isExpanded ? '접기' : '더보기'}
                 </button>

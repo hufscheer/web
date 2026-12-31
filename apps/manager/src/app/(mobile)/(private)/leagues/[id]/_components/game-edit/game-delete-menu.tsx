@@ -1,6 +1,6 @@
 'use client';
 
-import { colors, Typography, toast } from '@hcc/ui';
+import { tokens, Typography, toast } from '@hcc/ui';
 import { useRouter } from 'next/navigation';
 
 import { useDeleteGames } from '~/api';
@@ -33,7 +33,7 @@ export const GameDeleteMenu = ({ leagueId, gameId }: Props) => {
       primaryTitle="삭제"
       onPrimaryClick={handleGameDelete}
     >
-      <Typography className="cursor-pointer" color={colors.danger600} weight="semibold">
+      <Typography className="cursor-pointer" color={tokens.color.danger[600]} weight="semibold">
         삭제
       </Typography>
     </AlertDialog>

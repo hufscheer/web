@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { CheckCircleFillIcon, ErrorFillIcon } from '@hcc/icons';
 import { Toaster as BaseToaster, toast } from 'sonner';
 
-import { colors } from '../token';
+import { tokens } from '../_styles/globals.css';
 import styles from './Toast.module.css';
 
 export const Toaster = () => {
@@ -13,13 +13,13 @@ export const Toaster = () => {
       toastOptions={{
         className: styles.toast,
         style: {
-          '--normal-text': colors.white,
-          '--normal-bg': colors.toast,
+          '--normal-text': tokens.color.white,
+          '--normal-bg': tokens.color.toast,
         } as CSSProperties,
       }}
       icons={{
-        success: <CheckCircleFillIcon size={26} style={{ color: colors.green600 }} />,
-        error: <ErrorFillIcon size={26} style={{ color: colors.danger600 }} />,
+        success: <CheckCircleFillIcon size={26} style={{ color: tokens.color.green[600] }} />,
+        error: <ErrorFillIcon size={26} style={{ color: tokens.color.danger[600] }} />,
       }}
     />
   );

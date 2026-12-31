@@ -1,4 +1,4 @@
-import { colors, Typography } from '@hcc/ui';
+import { tokens, Typography } from '@hcc/ui';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -19,7 +19,7 @@ const Page = async ({ params }: Props) => {
   const gameId = Number(_gameId);
 
   const BlockedTalkMenu = () => (
-    <Typography color={colors.neutral500} weight="semibold" asChild>
+    <Typography color={tokens.color.neutral[500]} weight="semibold" asChild>
       <Link href={`/${routes.game_cheertalk_block(id, gameId, 'SOCCER')}`}>가려진 목록</Link>
     </Typography>
   );
