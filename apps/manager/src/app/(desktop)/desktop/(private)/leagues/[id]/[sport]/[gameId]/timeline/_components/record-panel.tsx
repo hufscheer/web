@@ -22,6 +22,7 @@ import {
   TradeIcon,
 } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
+import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { recordCopy } from '~/app/(desktop)/_utils/convert';
 import { cn } from '~/utils/cn';
 import { parseHTTPError } from '~/utils/http-error';
@@ -133,6 +134,7 @@ export const RecordPanel = ({
   const [cardType, setCardType] = useState<'경고' | '퇴장'>('경고');
   const [kickerId, setKickerId] = useState('');
   const [pkSuccess, setPkSuccess] = useState(true);
+  const [pendingEndAction, setPendingEndAction] = useState<ProgressAvailableAction | null>(null);
 
   const team = lineups[teamIndex];
   const playing = useMemo(
@@ -393,6 +395,36 @@ export const RecordPanel = ({
           undeletableReasonCode: null,
         }),
       `${withObjectParticle(cardType)} 기록했어요`,
+    );
+  };
+
+  const endActionAvailable = progressActions.some(
+    (action) => action.gameProgressType === 'GAME_END',
+  );
+  const activeEndAction = endActionAvailable ? pendingEndAction : null;
+
+  const submitProgress = (action: ProgressAvailableAction) => {
+    save(
+      () =>
+        createProgress({
+          ...base,
+          recordedQuarter: action.quarter,
+          gameProgressType: action.gameProgressType,
+        }),
+      () =>
+        onAddRecord({
+          type: 'GAME_PROGRESS',
+          recordedAt: 0,
+          gameTeamId: 0,
+          ...recordCopy({
+            type: 'GAME_PROGRESS',
+            progressTitle: action.displayName,
+          }),
+          deletable: true,
+          undeletableReason: null,
+          undeletableReasonCode: null,
+        }),
+      `${action.displayName} 기록했어요`,
     );
   };
 
@@ -765,30 +797,13 @@ export const RecordPanel = ({
                     color={isEnd ? 'danger' : 'black'}
                     variant="outline"
                     disabled={saving}
-                    onClick={() =>
-                      save(
-                        () =>
-                          createProgress({
-                            ...base,
-                            recordedQuarter: action.quarter,
-                            gameProgressType: action.gameProgressType,
-                          }),
-                        () =>
-                          onAddRecord({
-                            type: 'GAME_PROGRESS',
-                            recordedAt: 0,
-                            gameTeamId: 0,
-                            ...recordCopy({
-                              type: 'GAME_PROGRESS',
-                              progressTitle: action.displayName,
-                            }),
-                            deletable: true,
-                            undeletableReason: null,
-                            undeletableReasonCode: null,
-                          }),
-                        `${action.displayName} 기록했어요`,
-                      )
-                    }
+                    onClick={() => {
+                      if (isEnd) {
+                        setPendingEndAction(action);
+                        return;
+                      }
+                      submitProgress(action);
+                    }}
                   >
                     {action.displayName}
                   </Button>
@@ -798,6 +813,22 @@ export const RecordPanel = ({
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={activeEndAction !== null}
+        title="경기를 종료할까요?"
+        description="종료하면 기록을 추가할 수 없어요. 마지막 기록이 경기 종료라면 타임라인에서 지워 되돌릴 수 있어요."
+        confirmLabel={activeEndAction?.displayName ?? '경기 종료'}
+        confirmColor="danger"
+        pending={saving}
+        onConfirm={() => {
+          if (!activeEndAction) return;
+          const action = activeEndAction;
+          setPendingEndAction(null);
+          submitProgress(action);
+        }}
+        onClose={() => !saving && setPendingEndAction(null)}
+      />
     </section>
   );
 };
