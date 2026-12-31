@@ -1,6 +1,6 @@
 import type { Options, ResponsePromise } from 'ky';
 
-import ky from 'ky';
+import ky, { HTTPError } from 'ky';
 
 type KyHooks = NonNullable<Options['hooks']>;
 
@@ -49,8 +49,27 @@ export const getInstance = (apiUrl?: string, config: FetcherConfig = {}) => {
   });
 };
 
+/**
+ * 연결 끊김이나 시간 초과로 응답을 받지 못했다.
+ * fetch 는 이때 TypeError 를 던져 코드 버그와 구분되지 않는다. 요청한 곳만 알 수 있어 여기서 바꾼다.
+ */
+export class NetworkError extends Error {
+  override name = 'NetworkError';
+}
+
+const toNetworkError = (error: unknown) => {
+  const hasResponse = error instanceof HTTPError;
+  const isAborted = error instanceof DOMException && error.name === 'AbortError';
+
+  return hasResponse || isAborted
+    ? error
+    : new NetworkError('응답을 받지 못했습니다.', { cause: error });
+};
+
 export async function resultify<T>(response: ResponsePromise) {
-  const res = await response;
+  const res = await response.catch((error: unknown) => {
+    throw toNetworkError(error);
+  });
 
   if (res.status === 204) {
     return undefined as unknown as T;

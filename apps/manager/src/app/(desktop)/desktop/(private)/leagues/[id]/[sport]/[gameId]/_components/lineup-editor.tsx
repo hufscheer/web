@@ -17,7 +17,7 @@ import {
   type LineupEntry,
 } from '~/app/(desktop)/desktop/(private)/leagues/[id]/create-game/_components/lineup-panel';
 import { getStarterLimit } from '~/constants/leagues';
-import { parseHTTPError } from '~/utils/http-error';
+import { parseHTTPError, UserFacingError } from '~/utils/http-error';
 
 import { isEmptyPlan, planTeam, type TeamPlan } from './lineup-plan';
 
@@ -147,7 +147,7 @@ const runPlan = async (
     await api.revokeCaptain({ gameId, lineupPlayerId: plan.captain.lineupPlayerId });
   } else if (plan.captain?.action === 'register') {
     const id = ids.get(plan.captain.playerId);
-    if (typeof id !== 'number') throw new Error('주장으로 지정할 선수를 찾지 못했어요.');
+    if (typeof id !== 'number') throw new UserFacingError('주장으로 지정할 선수를 찾지 못했어요.');
     await api.registerCaptain({ gameId, lineupPlayerId: id });
   }
 
@@ -262,10 +262,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       });
       push('라인업을 저장했어요');
     } catch (e) {
-      const message = await parseHTTPError(
-        e,
-        e instanceof Error && e.message ? e.message : '라인업을 저장하지 못했어요.',
-      );
+      const message = await parseHTTPError(e, '라인업을 저장하지 못했어요.');
       pushError(message);
       setError(
         `${message} 라인업이 일부만 저장됐을 수 있어요. 화면을 서버 상태로 다시 불러왔어요.`,

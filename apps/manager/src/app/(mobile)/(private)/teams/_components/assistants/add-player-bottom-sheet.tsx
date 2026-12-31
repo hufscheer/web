@@ -169,9 +169,11 @@ export const AddPlayerBottomSheet = ({
             console.error('[CheckDuplicateNL Error]', error);
             let errorMessage = '죄송해요. 중복 확인 중 오류가 발생했어요. 다시 시도해주세요.';
             try {
-              const body = await (error as { response?: Response }).response?.json();
+              const { response } = error as { response?: Response };
+              const body = await response?.json();
               if (body?.displayMessage) errorMessage = body.displayMessage;
-              else if (body?.message) errorMessage = body.message;
+              else if (body?.message && response && response.status < 500)
+                errorMessage = body.message;
             } catch {
               /* ignore */
             }
@@ -334,9 +336,10 @@ export const AddPlayerBottomSheet = ({
         console.error('[RegisterNL Error]', error);
         let errorMessage = '죄송해요. 등록 중 오류가 발생했어요. 다시 시도해주세요.';
         try {
-          const body = await (error as { response?: Response }).response?.json();
+          const { response } = error as { response?: Response };
+          const body = await response?.json();
           if (body?.displayMessage) errorMessage = body.displayMessage;
-          else if (body?.message) errorMessage = body.message;
+          else if (body?.message && response && response.status < 500) errorMessage = body.message;
         } catch {
           /* ignore */
         }

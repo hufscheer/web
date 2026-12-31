@@ -1,5 +1,6 @@
 'use client';
 
+import { NetworkError } from '@hcc/api-base';
 import { Button, tokens, Typography } from '@hcc/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
@@ -7,11 +8,12 @@ import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 
 type Props = {
+  error: Error;
   reset: () => void;
 };
 
 /** 영역별 QueryErrorBoundary 가 잡지 못한 오류의 마지막 화면이다 */
-const ErrorPage = ({ reset }: Props) => {
+const ErrorPage = ({ error, reset }: Props) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [isPending, startTransition] = useTransition();
@@ -38,7 +40,9 @@ const ErrorPage = ({ reset }: Props) => {
           화면을 불러오지 못했어요
         </Typography>
         <Typography className="break-keep" color={tokens.color.neutral[500]} fontSize={14}>
-          잠시 후 다시 시도해 주세요.
+          {error instanceof NetworkError
+            ? '인터넷 연결을 확인하고 다시 시도해 주세요.'
+            : '잠시 후 다시 시도해 주세요.'}
         </Typography>
       </div>
 

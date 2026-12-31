@@ -3,7 +3,7 @@ import '~/styles/globals.css';
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
-import { Toaster } from '@hcc/ui';
+import { OfflineBanner, Toaster } from '@hcc/ui';
 
 import { AnalyticsProvider } from '~/app/analytics';
 import { Layout } from '~/components/layout';
@@ -58,6 +58,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
         <AnalyticsProvider />
         <ServiceWorkerRegister />
         <Toaster />
+        <OfflineBanner>인터넷 연결이 끊겼어요. 연결되면 이어서 불러올게요.</OfflineBanner>
       </body>
     </html>
   );

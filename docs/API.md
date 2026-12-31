@@ -82,9 +82,9 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 
 ## 오류 처리
 
-- fetcher는 실패한 응답을 `HTTPError`로 던지고 다시 시도하지 않는다.
+- fetcher는 실패한 응답을 `HTTPError`로, 연결 끊김과 시간 초과를 `NetworkError`로 던지고 다시 시도하지 않는다. 둘 다 `@hcc/api-base`에서 가져온다. 연결 문제를 `TypeError`로 판별하지 않는다. 코드 버그도 `TypeError`다.
 - 조회 오류는 Error Boundary가 처리한다. 경계를 두는 방법은 [`ASYNC_UI.md`](ASYNC_UI.md)에 있다.
-- mutation 오류 문구는 spectator는 `handleHTTPError`, manager는 `parseHTTPError`로 만든다. 응답을 받지 못한 오류(네트워크 끊김, 시간 초과)도 안내한다.
+- mutation 오류 문구는 spectator는 `handleHTTPError`, manager는 `parseHTTPError`로 만든다. 응답을 받지 못한 오류(네트워크 끊김, 시간 초과)도 안내한다. 화면에서 응답의 `message`를 직접 읽지 않는다. 4xx의 `message`는 보여 줄 수 있지만, 5xx의 `message`는 내부 오류 문구일 수 있어 두 함수가 숨긴다.
 
 ## 강제 수단
 

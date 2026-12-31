@@ -6,6 +6,7 @@ export * from './input';
 export * from './modal';
 export * from './loading-region';
 export * from './legacy-select';
+export * from './offline-banner';
 export * from './skeleton';
 export * from './spinner';
 export * from './toast';

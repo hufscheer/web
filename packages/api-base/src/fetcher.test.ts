@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { getFetcher, HTTPError } from './index';
+import { getFetcher, HTTPError, NetworkError } from './index';
 
 const stubFetch = (response: Response) => {
   const fetchMock = vi.fn(async (_request: Request) => response);
@@ -56,5 +56,27 @@ describe('getFetcher', () => {
 
     await expect(fetcher.get('games/1')).rejects.toBeInstanceOf(HTTPError);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('연결이 끊기면 원인을 담은 NetworkError 로 던진다', async () => {
+    const cause = new TypeError('Failed to fetch');
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(cause));
+
+    const error = await fetcher.get('games/1').catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(NetworkError);
+    expect(error).toHaveProperty('cause', cause);
+  });
+
+  it('시간 안에 응답이 없으면 NetworkError 로 던진다', async () => {
+    vi.stubGlobal('fetch', () => new Promise(() => {}));
+
+    await expect(fetcher.get('games/1', { timeout: 10 })).rejects.toBeInstanceOf(NetworkError);
+  });
+
+  it('취소한 요청은 NetworkError 로 바꾸지 않는다', async () => {
+    const aborted = new DOMException('취소', 'AbortError');
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(aborted));
+
+    await expect(fetcher.get('games/1')).rejects.toBe(aborted);
   });
 });

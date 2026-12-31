@@ -1,6 +1,5 @@
 'use client';
 
-import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
 import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
@@ -9,6 +8,7 @@ import type { ReplacementType } from '~/api';
 import type { SelectOption } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/use-player-selection';
 
 import { QUARTER_TYPE, gameQueries, leagueQueries, timelineMutations } from '~/api';
+import { parseHTTPError } from '~/utils/http-error';
 
 const QUARTER_LABELS = {
   FIRST_HALF: '전반',
@@ -92,16 +92,7 @@ export function useSubstituteForm({ leagueId, gameId, onSubmitted }: Params) {
         onSubmitted();
       },
       onError: async (error) => {
-        if (error instanceof HTTPError) {
-          const body = await error.response
-            .json<{ message?: string }>()
-            .catch((): { message?: string } => ({}));
-          if (body.message) {
-            toast.error(body.message);
-            return;
-          }
-        }
-        toast.error('교체 등록에 실패했어요 다시 시도해주세요');
+        toast.error(await parseHTTPError(error, '교체 등록에 실패했어요 다시 시도해주세요'));
       },
     });
   };

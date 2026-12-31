@@ -1,6 +1,6 @@
 'use client';
 
-import { HTTPError } from '@hcc/api-base';
+import { HTTPError, NetworkError } from '@hcc/api-base';
 import { ErrorIcon } from '@hcc/icons';
 import Link from 'next/link';
 import { useTransition } from 'react';
@@ -50,7 +50,9 @@ export const ErrorState = ({ error, onRetry }: ErrorStateProps) => {
       <ErrorIcon size={28} className="text-[var(--color-danger-600)]" />
       <h1 className="text-t4 font-bold">데이터를 불러오지 못했어요</h1>
       <p className="text-t6 text-[var(--color-neutral-500)]">
-        서버 응답에 문제가 있어요. 잠시 뒤 다시 시도해 주세요.
+        {error instanceof NetworkError
+          ? '서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'
+          : '서버 응답에 문제가 있어요. 잠시 뒤 다시 시도해 주세요.'}
       </p>
       {status && <p className="text-t7 text-[var(--color-neutral-400)]">응답 코드 {status}</p>}
       <Button
