@@ -10,7 +10,7 @@
 
 ## 패키지별 경계
 
-- **`api-base`** — 공통 네트워크 레이어(fetcher, 헤더, QueryClient 설정). 앱 화면에 의존하는 로직은 앱의 `src/api/`에 둔다.
+- **`api-base`** — 공통 네트워크 레이어(fetcher, 헤더, QueryClient 설정, STOMP 소켓 연결 `useSocket`). 앱 화면에 의존하는 로직은 앱의 `src/api/`에 둔다.
 - **`icons`** — 공유 아이콘. 앱에서 임시 아이콘을 정의하지 않고 여기에 추가한다.
 - **`ui`** — 재사용 UI 프리미티브·컴포넌트. 앱별 문구와 도메인 의존 props는 앱에서 조립할 때 넣는다. 디자인 토큰도 여기서 제공한다. 값은 `src/token/`에만 둔다. 빌드가 그 값으로 `styles.css`(CSS 변수, 컴포넌트, `body` 기본 스타일)와 `tailwind.css`(Tailwind `@theme`, `@utility`)를 생성한다. `tailwind.css`는 Tailwind를 쓰는 앱에서만 `tailwindcss` 다음에 import한다. 컴포넌트는 `token/color`를 직접 쓰지 않고 `globals.css.ts`의 `tokens`를 쓴다. 유틸리티 클래스는 `src/token/utilities.ts`에 추가한다. 앱별 `body` 스타일은 앱의 `globals.css`에서 `@layer base`로 덮어쓴다. vanilla-extract 컴포넌트는 `style`, `recipe` 대신 `src/_styles/component-style.ts`의 `componentStyle`, `componentRecipe`를 쓴다. 스타일이 `components` 레이어에 들어가 앱의 Tailwind 클래스로 덮어쓸 수 있다.
 - **`toolkit`** — 두 앱이 함께 쓰는 순수 함수. React에 의존하지 않는다.

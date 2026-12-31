@@ -9,7 +9,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - **Monorepo**: Turborepo + pnpm (`pnpm@10`, `node >= 20`)
 - **Frontend**: React 19, Next.js 16 (App Router), TypeScript
 - **Styling**: 앱은 Tailwind CSS 4, `@hcc/ui`는 vanilla-extract(일부 기존 컴포넌트는 CSS Modules)
-- **Data**: TanStack Query(버전은 pnpm `catalog`), `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
+- **Data**: TanStack Query(버전은 pnpm `catalog`), `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@hcc/api-base`의 `useSocket`)
 - **Tooling**: oxlint, oxfmt, Vitest(`packages/api-base`, `packages/toolkit`, `apps/manager`)
 - **Deploy**: Vercel
 
