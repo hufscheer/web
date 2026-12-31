@@ -68,6 +68,9 @@
       "files": ["apps/**"],
       "rules": {
         "hcc/prefetch-catch": "error",
+        "hcc/no-serial-suspense": "error",
+        "hcc/no-on-success-override": "error",
+        "hcc/suspense-fallback": "error",
         "eslint/no-restricted-imports": [
           "error",
           {

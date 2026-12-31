@@ -83,22 +83,8 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 ## 오류 처리
 
 - fetcher는 실패한 응답을 `HTTPError`로 던지고 다시 시도하지 않는다.
-- 조회 오류는 Error Boundary가 처리한다.
+- 조회 오류는 Error Boundary가 처리한다. 경계를 두는 방법은 [`ASYNC_UI.md`](ASYNC_UI.md)에 있다.
 - mutation 오류 문구는 spectator는 `handleHTTPError`, manager는 `parseHTTPError`로 만든다. 응답을 받지 못한 오류(네트워크 끊김, 시간 초과)도 안내한다.
-
-## 로딩과 오류 UI
-
-- 스켈레톤과 스피너는 처음 불러올 때만 보인다. 검색어나 필터가 바뀌면 이전 내용을 두고 새 내용이 오면 바꾼다. key에 넣는 값은 `useDeferredValue`나 `startTransition`으로 늦추고, 기다리는 동안 목록을 흐리게 한다(manager `player-list.tsx`).
-- 입력창, 필터, 제목은 `Suspense` 밖에 둔다. 안에 두면 조회할 때마다 사라지고 포커스를 잃는다.
-- 경계는 컴포넌트마다가 아니라 함께 나타날 영역마다 하나씩 둔다. 한 경계 안의 여러 자식이 각자 조회하면 부모에서 `usePrefetchQuery`로 함께 시작한다(manager `league-sections.tsx`).
-- 조회하는 컴포넌트를 감싼 `Suspense`에는 `fallback`을 준다. 비워 두는 것은 팝업처럼 자리가 없는 것뿐이다. 조회하지 않는 컴포넌트는 감싸지 않는다.
-- 스켈레톤은 실제 내용과 높이를 맞춘다. 높이를 알 수 없으면 스피너를 쓴다.
-- 로딩 영역은 `@hcc/ui`의 `LoadingRegion`으로 감싼다. 자리는 바로 차지하고 모양은 200ms 뒤에 나타나며, 스크린 리더에는 영역마다 한 번만 알린다. `Skeleton`은 읽히지 않는다. 안에 넣는 `Spinner`에는 `aria-hidden`을 준다.
-- `loading.tsx`는 서버가 요청마다 데이터를 기다리는 라우트에만 둔다(spectator `leagues/[id]`).
-- 조회 오류는 앱의 `QueryErrorBoundary`(manager 데스크톱은 `QueryBoundary`)로 감싼다. 다시 시도하면 그 영역의 실패한 조회만 다시 받는다. 페이지를 새로고침하지 않는다.
-- 경계가 잡지 못한 오류는 `error.tsx`가 마지막으로 받는다. 화면 전체가 바뀌므로 영역별 경계를 대신하지 않는다.
-- 여러 영역이 같은 조회를 쓰면 그 조회의 오류는 바깥 경계에서 한 번만 안내한다(spectator `require-game.tsx`).
-- 오류를 "기록 없음" 같은 빈 상태 문구로 보여 주지 않는다.
 
 ## 강제 수단
 
@@ -110,4 +96,6 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 | `src/api`에 TanStack Query 훅을 두지 않는다                                                           | oxlint `no-restricted-imports` (`pnpm lint`, CI)                               |
 | `src/api`에서 `getQueryClient`를 쓰지 않는다(`fetch*` 래퍼 금지)                                      | oxlint `no-restricted-imports` (`pnpm lint`, CI)                               |
 | 결과를 쓰지 않는 `queryClient.query()`에 `.catch`를 붙인다. `Promise.all` 안의 호출은 검사하지 못한다 | oxlint `hcc/prefetch-catch` (`scripts/oxlint-plugin-hcc.mjs`, `pnpm lint`, CI) |
-| `onSuccess`를 덮어쓰지 않는다, 무효화 범위, 이름                                                      | 강제 수단 없음. 리뷰에서 확인                                                  |
+| 한 함수에서 `useSuspenseQuery`를 이어 부르지 않는다                                                   | oxlint `hcc/no-serial-suspense` (`pnpm lint`, CI)                              |
+| 정의를 펼친 뒤 `onSuccess`를 덮어쓰지 않는다                                                          | oxlint `hcc/no-on-success-override` (`pnpm lint`, CI)                          |
+| 무효화 범위, 이름                                                                                     | 강제 수단 없음. 리뷰에서 확인                                                  |

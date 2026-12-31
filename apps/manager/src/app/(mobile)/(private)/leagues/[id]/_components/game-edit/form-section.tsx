@@ -2,7 +2,12 @@
 
 import { Button, Input, Spinner, Typography, toast } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
-import { useMutation, usePrefetchQuery, useSuspenseQuery } from '@tanstack/react-query';
+import {
+  useMutation,
+  usePrefetchQuery,
+  useSuspenseQueries,
+  useSuspenseQuery,
+} from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
@@ -36,8 +41,9 @@ type BasicStepProps = {
 
 const GameEditBasicStep = ({ leagueId, gameId, onNext }: BasicStepProps) => {
   const { register, watch, setValue, control } = useFormContext<GameUpdateFormType>();
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
+  const [{ data: league }, { data: game }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), gameQueries.detail({ gameId })],
+  });
   const isThirdPlaceMatchEnabled = league.thirdPlaceMatchEnabled === true;
 
   const [name, round, startTime] = watch(['name', 'round', 'startTime']);

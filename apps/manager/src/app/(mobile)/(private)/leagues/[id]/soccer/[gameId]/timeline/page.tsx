@@ -28,7 +28,7 @@ const Page = async ({ params }: Props) => {
           title="경기 진행"
           menu={
             <ErrorBoundary fallback={<div>오류</div>}>
-              <Suspense clientOnly>
+              <Suspense clientOnly fallback={null}>
                 <TimelineDeleteMenu />
               </Suspense>
             </ErrorBoundary>

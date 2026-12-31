@@ -72,7 +72,7 @@ export const NavigationBar = ({
       )}
       {...props}
     >
-      <Suspense>
+      <Suspense fallback={null}>
         <NavItems sport={sport} />
       </Suspense>
     </nav>

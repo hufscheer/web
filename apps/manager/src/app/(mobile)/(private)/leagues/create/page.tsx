@@ -54,7 +54,7 @@ const Page = () => {
       <Header title="신규 대회 만들기" arrow />
 
       <div className="column h-full gap-1.5 bg-white p-5">
-        <Suspense clientOnly>
+        <Suspense clientOnly fallback={null}>
           <div className="w-auto px-10">
             <StepProgress steps={['기본 정보', '참가 팀 등록']} currentStep={currentStep} />
           </div>
