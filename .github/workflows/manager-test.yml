@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 30
     env:
       # 시드(apps/manager/e2e/seed.sql)가 이 커밋의 Flyway 스키마에 맞춰져 있다. 서버 스키마가 바뀌면 함께 올린다
-      SERVER_SHA: ed7bfb01b2f72b737fa756eb98e99b6bd5d41b02
+      SERVER_SHA: e66d0a3073b8d2bb6464134d6f5ad3289ded89da
       API_BASE_URL: http://localhost:8080
     services:
       mysql:

@@ -19,6 +19,6 @@ test('다른 기기에서 넣은 득점이 새로고침 없이 보인다', async
   await recorder.getByRole('button', { name: '득점 기록' }).click();
   await expect(homeScore(recorder)).toHaveText('2');
 
-  // 콘솔은 5초마다 다시 받는다
+  // 콘솔은 WebSocket 알림으로 즉시 다시 받는다(연결 끊김 시 30초 폴백)
   await expect(homeScore(viewer)).toHaveText('2', { timeout: 10_000 });
 });

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { basketballConsole, expectServerCount, login, reseed } from './helpers';
 
-// 콘솔이 5초마다 다시 받으므로, 고른 선수를 다른 기기가 교체하면 select 가 첫 선수로 바뀐다.
+// 콘솔이 WebSocket 알림과 30초 폴백으로 다시 받으므로, 고른 선수를 다른 기기가 교체하면 select 가 첫 선수로 바뀐다.
 // 그대로 저장하면 엉뚱한 선수에게 득점이 들어가므로 막고 다시 고르게 한다
 test('다른 기기가 교체한 선수로는 득점이 저장되지 않는다', async ({ browser, request }) => {
   reseed();
