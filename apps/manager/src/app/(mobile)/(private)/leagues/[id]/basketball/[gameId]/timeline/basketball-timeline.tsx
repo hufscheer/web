@@ -1,7 +1,7 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import { Fragment, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
@@ -18,8 +18,9 @@ type Props = {
 
 export const BasketballTimeline = ({ gameId }: Props) => {
   const { isDeleteMode } = useTimelineDeleteMode();
-  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
-  const { data } = useSuspenseQuery(gameQueries.timeline({ gameId }));
+  const [{ data: game }, { data }] = useSuspenseQueries({
+    queries: [gameQueries.detail({ gameId }), gameQueries.timeline({ gameId })],
+  });
   const { timelines } = data;
 
   const visibleQuarters = timelines.filter((t) => t.gameQuarter.key !== 'PRE_GAME');
