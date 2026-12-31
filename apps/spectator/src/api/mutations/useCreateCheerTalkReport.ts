@@ -1,6 +1,6 @@
 import { useMutation } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
+import { fetcher } from '../fetcher';
 
 type Request = {
   cheerTalkId: number;

@@ -3,8 +3,7 @@
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { useState } from 'react';
 
-import type { SportType } from '~/api/types';
-import type { TeamUnitType } from '~/api/types/teams';
+import type { SportType, TeamUnitType } from '~/api';
 
 import { useSuspenseTeamsSummary } from '~/api';
 import { MatchHistory } from '~/app/org/[orgId]/_components/teams/match-history';
@@ -45,7 +44,7 @@ export const TeamTab = () => {
 
         <div
           className={
-            filteredData.length === 0 ? 'flex flex-1 flex-col px-5' : 'column mb-5 gap-3 px-5'
+            filteredData.length === 0 ? 'flex flex-1 flex-col px-5' : 'mb-5 column gap-3 px-5'
           }
         >
           {filteredData.length === 0 && <EmptyTeam />}

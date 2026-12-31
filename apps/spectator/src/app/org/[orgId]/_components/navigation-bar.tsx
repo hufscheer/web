@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';

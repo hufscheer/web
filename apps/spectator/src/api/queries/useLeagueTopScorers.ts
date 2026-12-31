@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@hcc/api-base';
 
-import type { LeagueTopScorersPayload } from '~/api';
+import type { LeagueTopScorersPayload } from '../types';
 
 import { queryKeys } from '../queryKey';
 

@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useSuspenseOrganizations } from '~/api/queries/useOrganizations';
+import { useSuspenseOrganizations } from '~/api';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 import { abandonOrgSession } from '~/utils/org-session';
 

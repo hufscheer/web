@@ -2,9 +2,9 @@
 import Conveyer from '@egjs/conveyer';
 import { useEffect, useRef } from 'react';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
-import { useSuspenseTeamUnitAvailability } from '~/api/queries/useTeamUnitAvailability';
+import { useSuspenseTeamUnitAvailability } from '~/api';
 import { FilterBadge } from '~/components/ui';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 

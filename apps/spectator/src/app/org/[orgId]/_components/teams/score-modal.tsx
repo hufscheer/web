@@ -1,9 +1,8 @@
 import { Modal } from '@hcc/ui';
 
-import type { TeamPlayerType } from '~/api';
-import type { SportType } from '~/api/types';
+import type { TeamPlayerType, SportType } from '~/api';
 
-import { useSuspenseTeamsPlayers } from '~/api/queries/useTeamPlayers';
+import { useSuspenseTeamPlayers } from '~/api';
 import { getSportEmoji, getSportScoreUnit } from '~/utils/sport-route';
 
 type Row = TeamPlayerType & {
@@ -27,7 +26,7 @@ export function ScorersModal({
 }: TopScorersModalProps) {
   const sportEmoji = getSportEmoji(sport);
   const scoreUnit = getSportScoreUnit(sport);
-  const { data: players } = useSuspenseTeamsPlayers({ id: teamId });
+  const { data: players } = useSuspenseTeamPlayers({ id: teamId });
   const rows: Row[] = (() => {
     const sorted = [...(players ?? [])].sort((a, b) => b.totalGoalCount - a.totalGoalCount);
 

@@ -6,8 +6,7 @@ import { useMemo } from 'react';
 
 import type { GameQuarterScoresType } from '~/api';
 
-import { useSuspenseGame } from '~/api';
-import { useSuspenseGameQuarterScores } from '~/api/queries/useGameQuarterScores';
+import { useSuspenseGame, useSuspenseGameQuarterScores } from '~/api';
 import { cn } from '~/utils/cn';
 
 const QUARTER_LABELS = ['1Q', '2Q', '3Q', '4Q', 'OT'];

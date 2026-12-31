@@ -1,8 +1,6 @@
 import { useSuspenseInfiniteQuery } from '@hcc/api-base';
 
-import type { CheerTalkListResponse } from '~/api';
-
-import { queryKeys } from '~/api/queryKey';
+import { queryKeys } from '~/api';
 
 import { useSuspenseGameTeamInfo } from './useGameTeamInfo';
 
@@ -11,9 +9,6 @@ export default function useCheerTalkById(gameId: number) {
 
   return useSuspenseInfiniteQuery({
     ...queryKeys.games.cheertalk({ gameId }),
-    initialPageParam: 0,
-    getNextPageParam: (lastPage: CheerTalkListResponse) =>
-      lastPage.hasNext ? lastPage.nextCursor : null,
     select: (data) => ({
       pages: data.pages
         .map((page) =>

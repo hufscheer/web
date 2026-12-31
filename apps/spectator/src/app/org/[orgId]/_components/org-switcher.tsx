@@ -6,7 +6,7 @@ import { ErrorBoundary, Suspense } from '@suspensive/react';
 import Image from 'next/image';
 import { startTransition, useMemo, useState } from 'react';
 
-import { useSuspenseOrganizations } from '~/api/queries/useOrganizations';
+import { useSuspenseOrganizations } from '~/api';
 import { LeagueStatusBadge } from '~/components/league-status-badge';
 import { RadioCard } from '~/components/radio-card';
 import { useOrganizationId } from '~/hooks/useOrganizationId';

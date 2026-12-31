@@ -1,14 +1,11 @@
-import { useQueryClient } from '@hcc/api-base';
+import { HTTPError, useQueryClient } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
 import { sendGAEvent } from '@next/third-parties/google';
-import { HTTPError } from 'ky';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import type { PushFollowsType } from '~/api';
 
-import { replacePushFollows, usePushFollows } from '~/api';
-import { handleHTTPError } from '~/api/http-error';
-import { queryKeys } from '~/api/queryKey';
+import { replacePushFollows, usePushFollows, handleHTTPError, queryKeys } from '~/api';
 import {
   ensurePushDevice,
   getFcmToken,
@@ -51,7 +48,7 @@ export const useTeamNotification = (teamId: number) => {
 
   const fetchFollows = async (key: string) => {
     try {
-      return await qc.fetchQuery(queryKeys.push.follows({ deviceKey: key }));
+      return await qc.query(queryKeys.push.follows({ deviceKey: key }));
     } catch (error) {
       if (isPushDeviceNotFound(error)) return null;
       throw error;

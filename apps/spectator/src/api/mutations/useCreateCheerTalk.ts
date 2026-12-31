@@ -1,9 +1,8 @@
 import { useMutation } from '@hcc/api-base';
 
-import type { CheerTalkType } from '~/api';
+import type { CheerTalkType } from '../types';
 
-import { fetcher } from '~/api/fetcher';
-
+import { fetcher } from '../fetcher';
 import { handleHTTPError } from '../http-error';
 
 type Request = Pick<CheerTalkType, 'gameTeamId' | 'content'>;

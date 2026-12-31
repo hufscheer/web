@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from '@hcc/api-base';
 
-import { fetcher } from '~/api/fetcher';
-import { queryKeys } from '~/api/queryKey';
-
+import { fetcher } from '../fetcher';
 import { handleHTTPError } from '../http-error';
+import { queryKeys } from '../queryKey';
 
 export type Request = {
   gameId: number;

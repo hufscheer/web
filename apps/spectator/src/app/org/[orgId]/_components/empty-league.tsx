@@ -4,7 +4,7 @@ import { SmsIcon } from '@hcc/icons';
 import { Button } from '@hcc/ui';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { EmptyState } from '~/components/ui';
 import { replaceSportInPathname } from '~/utils/sport-route';

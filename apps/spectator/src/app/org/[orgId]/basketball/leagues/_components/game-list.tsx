@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { type GameListType, type GameStateType, useSuspenseGames } from '~/api';
 import { GameCard } from '~/components/ui';

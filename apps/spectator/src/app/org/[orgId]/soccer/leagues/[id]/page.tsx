@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { dehydrate, getQueryClient, HydrationBoundary } from '@hcc/api-base';
 import { Suspense } from '@suspensive/react';
 import { redirect } from 'next/navigation';
 
@@ -24,8 +23,6 @@ type Props = {
 };
 
 const Page = async ({ searchParams, params }: Props) => {
-  const qc = getQueryClient();
-
   const { orgId: _orgId, id: _id } = await params;
   const orgId = Number(_orgId);
   const id = Number(_id);
@@ -48,7 +45,7 @@ const Page = async ({ searchParams, params }: Props) => {
   const selectedTeams = _teams ? _teams.split(',').map(Number).filter(Boolean) : [];
 
   return (
-    <HydrationBoundary state={dehydrate(qc)}>
+    <>
       <Header.Root
         left={<Header.Arrow />}
         center={<Header.LinkLogo sport={SPORT_TYPE} orgId={orgId} />}
@@ -66,7 +63,7 @@ const Page = async ({ searchParams, params }: Props) => {
           sportType={SPORT_TYPE}
         />
       </Suspense>
-    </HydrationBoundary>
+    </>
   );
 };
 

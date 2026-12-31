@@ -4,8 +4,7 @@ import { tokens, Typography } from '@hcc/ui';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { GameType } from '~/api';
-import type { SportType } from '~/api/types';
+import type { GameType, SportType } from '~/api';
 
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
@@ -20,7 +19,7 @@ interface MatchHistoryProps {
 export const MatchHistory = ({ games, teamName, sport, limit = 3 }: MatchHistoryProps) => {
   const { organizationId } = useOrganizationId();
   return (
-    <div className="column mt-2 gap-1.5">
+    <div className="mt-2 column gap-1.5">
       {games.slice(0, limit).map((game) => {
         if (game.gameTeams.length < 2) return null;
 

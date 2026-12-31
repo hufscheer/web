@@ -1,8 +1,8 @@
 import { getQueryClient } from '@hcc/api-base';
 
-import type { LeagueTeamsPayload } from '~/api';
+import type { LeagueTeamsPayload } from '../types';
 
 import { queryKeys } from '../queryKey';
 
-export const fetchLeagueTeams = async (payload: LeagueTeamsPayload) =>
-  await getQueryClient().fetchQuery(queryKeys.leagues.teams(payload));
+export const fetchLeagueTeams = (payload: LeagueTeamsPayload) =>
+  getQueryClient().query(queryKeys.leagues.teams(payload));

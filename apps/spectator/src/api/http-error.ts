@@ -1,5 +1,5 @@
+import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
-import { HTTPError } from 'ky';
 
 const DEFAULT_MESSAGE = '요청에 실패했어요. 다시 시도해 주세요';
 
@@ -23,4 +23,7 @@ export const handleHTTPError = (error: Error, message: FallbackMessage) => {
       .catch(() => toast.error(msg ?? DEFAULT_MESSAGE));
     return;
   }
+
+  // 응답을 받지 못한 경우(네트워크 끊김·시간 초과)는 상태 코드가 없다
+  toast.error(typeof message === 'string' ? message : DEFAULT_MESSAGE);
 };

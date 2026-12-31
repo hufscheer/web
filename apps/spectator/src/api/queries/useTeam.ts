@@ -1,6 +1,6 @@
 import { getQueryClient, useQuery, useQueryClient } from '@hcc/api-base';
 
-import type { TeamDetailPayload, TeamSummaryType } from '~/api';
+import type { TeamDetailPayload, TeamSummaryType } from '../types';
 
 import { queryKeys } from '../queryKey';
 
@@ -11,12 +11,12 @@ export const useTeamWithSummaryPlaceholder = (payload: TeamDetailPayload) => {
     ...queryKeys.teams.detail(payload),
     placeholderData: () =>
       queryClient
-        .getQueriesData<TeamSummaryType[]>({ queryKey: queryKeys.teams.summary._def })
+        .getQueriesData<TeamSummaryType[]>({ queryKey: queryKeys.teams.allSummary })
         .flatMap(([, summaries]) => summaries ?? [])
         .find((summary) => summary.teamDetail.teamId === payload.id)?.teamDetail,
     throwOnError: true,
   });
 };
 
-export const fetchTeam = async (payload: TeamDetailPayload) =>
-  await getQueryClient().fetchQuery(queryKeys.teams.detail(payload));
+export const fetchTeam = (payload: TeamDetailPayload) =>
+  getQueryClient().query(queryKeys.teams.detail(payload));

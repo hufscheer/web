@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { type ComponentProps, createContext, useContext } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { useSuspenseLeagueStatistics, useSuspenseLeagueTopScorers, type LeagueType } from '~/api';
 import { routes } from '~/constants/routes';
@@ -168,7 +168,7 @@ export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersPro
           아직 득점 기록이 없어요
         </Typography>
       ) : (
-        <ul className="column mt-2 gap-1">
+        <ul className="mt-2 column gap-1">
           {data.slice(0, limit).map((scorer) => (
             <li key={scorer.playerId} className="row-between">
               <Typography

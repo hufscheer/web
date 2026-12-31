@@ -2,7 +2,7 @@ import { useQueryClient } from '@hcc/api-base';
 import { debounce } from 'es-toolkit/function';
 import { useEffect, useMemo } from 'react';
 
-import { queryKeys } from '~/api/queryKey';
+import { queryKeys } from '~/api';
 import useSocket from '~/hooks/useSocket';
 
 const SYNC_DELAY_MS = 300;

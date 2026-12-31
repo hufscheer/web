@@ -3,7 +3,7 @@
 import { tokens, Typography, Skeleton } from '@hcc/ui';
 import { ErrorBoundary, Suspense } from '@suspensive/react';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { useSuspenseLeagues } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';

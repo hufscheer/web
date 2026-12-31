@@ -2,7 +2,7 @@
 
 import { Typography } from '@hcc/ui';
 
-import { useSuspenseLeagueRecentSummary } from '~/api/queries/useLeagueRecentSummary';
+import { useSuspenseLeagueRecentSummary } from '~/api';
 
 import {
   RankingBoard,

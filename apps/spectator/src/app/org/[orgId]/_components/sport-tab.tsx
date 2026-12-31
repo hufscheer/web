@@ -4,7 +4,7 @@ import * as Tabs from '@radix-ui/react-tabs';
 import { usePathname, useRouter } from 'next/navigation';
 import { Suspense } from 'react';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { replaceSportInPathname } from '~/utils/sport-route';
 

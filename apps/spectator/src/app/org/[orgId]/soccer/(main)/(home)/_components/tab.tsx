@@ -7,11 +7,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
-import type { GameListType, LeagueCheerCountType } from '~/api';
-import type { SportType } from '~/api/types';
+import type { GameListType, SportType } from '~/api';
 
-import { useLeagueCheerCount } from '~/api/queries/useLeagueCheerCount';
-import { useSuspenseLeagueRecentGames } from '~/api/queries/useLeagueRecentGames';
+import { useLeagueCheerCount, useSuspenseLeagueRecentGames } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { GameCard } from '~/components/ui';
@@ -189,7 +187,7 @@ interface CheerCountBadgeProps {
 }
 
 const CheerCountBadge = ({ hasPlayingGames, leagueId }: CheerCountBadgeProps) => {
-  const { data } = useLeagueCheerCount<LeagueCheerCountType>(
+  const { data } = useLeagueCheerCount(
     { leagueId },
     { refetchInterval: hasPlayingGames ? 10000 : false },
   );

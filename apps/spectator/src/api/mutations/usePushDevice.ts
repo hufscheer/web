@@ -3,9 +3,9 @@ import type {
   PushDeviceType,
   PushFollowsUpdatePayload,
   PushTokenRefreshPayload,
-} from '~/api/types';
+} from '../types';
 
-import { fetcher } from '~/api/fetcher';
+import { fetcher } from '../fetcher';
 
 export const registerPushDevice = (request: PushDeviceRegisterPayload) =>
   fetcher.post<PushDeviceType>('push/devices', { json: request });

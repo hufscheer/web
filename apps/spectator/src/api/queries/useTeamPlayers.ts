@@ -1,8 +1,8 @@
 import { useSuspenseQuery } from '@hcc/api-base';
 
-import type { TeamDetailPayload } from '~/api';
+import type { TeamDetailPayload } from '../types';
 
 import { queryKeys } from '../queryKey';
 
-export const useSuspenseTeamsPlayers = (payload: TeamDetailPayload) =>
+export const useSuspenseTeamPlayers = (payload: TeamDetailPayload) =>
   useSuspenseQuery(queryKeys.teams.players(payload));
