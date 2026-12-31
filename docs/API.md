@@ -96,6 +96,8 @@ useMutation({ ...gameMutations.cheer(), onSuccess: closeSheet }); // 금지: 무
 - 로딩 영역은 `@hcc/ui`의 `LoadingRegion`으로 감싼다. 자리는 바로 차지하고 모양은 200ms 뒤에 나타나며, 스크린 리더에는 영역마다 한 번만 알린다. `Skeleton`은 읽히지 않는다. 안에 넣는 `Spinner`에는 `aria-hidden`을 준다.
 - `loading.tsx`는 서버가 요청마다 데이터를 기다리는 라우트에만 둔다(spectator `leagues/[id]`).
 - 조회 오류는 앱의 `QueryErrorBoundary`(manager 데스크톱은 `QueryBoundary`)로 감싼다. 다시 시도하면 그 영역의 실패한 조회만 다시 받는다. 페이지를 새로고침하지 않는다.
+- 경계가 잡지 못한 오류는 `error.tsx`가 마지막으로 받는다. 화면 전체가 바뀌므로 영역별 경계를 대신하지 않는다.
+- 여러 영역이 같은 조회를 쓰면 그 조회의 오류는 바깥 경계에서 한 번만 안내한다(spectator `require-game.tsx`).
 - 오류를 "기록 없음" 같은 빈 상태 문구로 보여 주지 않는다.
 
 ## 강제 수단

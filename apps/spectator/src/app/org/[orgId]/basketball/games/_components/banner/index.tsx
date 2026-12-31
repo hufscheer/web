@@ -10,6 +10,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { gameQueries } from '~/api';
 import { QuarterScore } from '~/app/org/[orgId]/_components/game/banner/quarter-score';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { cn } from '~/utils/cn';
 
 type Props = {
@@ -57,9 +58,11 @@ const QuarterScoreToggle = ({ gameId }: QuarterScoreToggleProps) => {
   return (
     <Collapsible.Root className="flex flex-col items-center">
       <Collapsible.Panel className="w-full pt-3">
-        <Suspense fallback={<Skeleton className="h-20 rounded-lg" />}>
-          <QuarterScore gameId={gameId} />
-        </Suspense>
+        <QueryErrorBoundary message="쿼터별 점수를 불러오지 못했어요.">
+          <Suspense fallback={<Skeleton className="h-20 rounded-lg" />}>
+            <QuarterScore gameId={gameId} />
+          </Suspense>
+        </QueryErrorBoundary>
       </Collapsible.Panel>
       <Collapsible.Trigger
         render={(props, state) => <QuarterScoreTrigger open={state.open} {...props} />}

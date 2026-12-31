@@ -11,8 +11,10 @@ import { gameQueries } from '~/api';
 import { GameLiveSync } from '~/app/org/[orgId]/_components/game-live-sync';
 import { GameTabsRoot } from '~/app/org/[orgId]/_components/game-tabs-root';
 import { CheerVS, CheerVSSkeleton } from '~/app/org/[orgId]/_components/game/cheer-vs';
+import { RequireGame } from '~/app/org/[orgId]/_components/game/require-game';
 import { TabSpinner } from '~/app/org/[orgId]/_components/game/tab-spinner';
 import { VideoTab } from '~/app/org/[orgId]/_components/game/video-tab';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Header } from '~/components/layout';
 import { TabTrigger } from '~/components/ui';
@@ -45,59 +47,75 @@ const Page = async ({ params }: Props) => {
         center={<Header.LinkLogo sport={SPORT_TYPE} orgId={orgId} />}
       />
 
-      <Suspense clientOnly fallback={<BannerSkeleton />}>
-        <Banner gameId={id} />
-      </Suspense>
+      <QueryErrorBoundary message="경기 정보를 불러오지 못했어요.">
+        <Suspense clientOnly fallback={null}>
+          <RequireGame gameId={id} />
+        </Suspense>
 
-      <Suspense clientOnly fallback={<CheerVSSkeleton />}>
-        <CheerVS gameId={id} />
-      </Suspense>
+        <Suspense clientOnly fallback={<BannerSkeleton />}>
+          <Banner gameId={id} />
+        </Suspense>
 
-      <hr className="h-2 w-full border-none bg-neutral-50" />
-
-      <GameTabsRoot className="flex min-h-0 flex-1 flex-col">
-        <Tabs.List className="sticky top-0 z-10 flex h-12 flex-shrink-0 gap-5 border-b border-neutral-100 bg-white px-5">
-          <TabTrigger className="size-full" value="cheer">
-            응원
-          </TabTrigger>
-          <TabTrigger className="size-full" value="lineup">
-            라인업
-          </TabTrigger>
-          <TabTrigger className="size-full" value="timeline">
-            타임라인
-          </TabTrigger>
-          <TabTrigger className="size-full" value="video">
-            영상
-          </TabTrigger>
-        </Tabs.List>
-
-        <Tabs.Content
-          value="cheer"
-          className="flex min-h-0 flex-1 flex-col bg-[#EBEBEB] outline-none"
-        >
-          <Suspense clientOnly fallback={<TabSpinner />}>
-            <CheerTalk gameId={id} />
+        <QueryErrorBoundary message="응원 수를 불러오지 못했어요.">
+          <Suspense clientOnly fallback={<CheerVSSkeleton />}>
+            <CheerVS gameId={id} />
           </Suspense>
-        </Tabs.Content>
+        </QueryErrorBoundary>
 
-        <Tabs.Content value="lineup" className="overflow-y-auto outline-none">
-          <Suspense clientOnly fallback={<TabSpinner />}>
-            <LineupTab gameId={id} />
-          </Suspense>
-        </Tabs.Content>
+        <hr className="h-2 w-full border-none bg-neutral-50" />
 
-        <Tabs.Content value="timeline" className="overflow-y-auto outline-none">
-          <Suspense clientOnly fallback={<TabSpinner />}>
-            <TimelineTab gameId={id} />
-          </Suspense>
-        </Tabs.Content>
+        <GameTabsRoot className="flex min-h-0 flex-1 flex-col">
+          <Tabs.List className="sticky top-0 z-10 flex h-12 flex-shrink-0 gap-5 border-b border-neutral-100 bg-white px-5">
+            <TabTrigger className="size-full" value="cheer">
+              응원
+            </TabTrigger>
+            <TabTrigger className="size-full" value="lineup">
+              라인업
+            </TabTrigger>
+            <TabTrigger className="size-full" value="timeline">
+              타임라인
+            </TabTrigger>
+            <TabTrigger className="size-full" value="video">
+              영상
+            </TabTrigger>
+          </Tabs.List>
 
-        <Tabs.Content value="video" className="overflow-y-auto outline-none">
-          <Suspense clientOnly fallback={<TabSpinner />}>
-            <VideoTab gameId={id} />
-          </Suspense>
-        </Tabs.Content>
-      </GameTabsRoot>
+          <Tabs.Content
+            value="cheer"
+            className="flex min-h-0 flex-1 flex-col bg-[#EBEBEB] outline-none"
+          >
+            <QueryErrorBoundary message="응원톡을 불러오지 못했어요.">
+              <Suspense clientOnly fallback={<TabSpinner />}>
+                <CheerTalk gameId={id} />
+              </Suspense>
+            </QueryErrorBoundary>
+          </Tabs.Content>
+
+          <Tabs.Content value="lineup" className="overflow-y-auto outline-none">
+            <QueryErrorBoundary message="라인업을 불러오지 못했어요.">
+              <Suspense clientOnly fallback={<TabSpinner />}>
+                <LineupTab gameId={id} />
+              </Suspense>
+            </QueryErrorBoundary>
+          </Tabs.Content>
+
+          <Tabs.Content value="timeline" className="overflow-y-auto outline-none">
+            <QueryErrorBoundary message="타임라인을 불러오지 못했어요.">
+              <Suspense clientOnly fallback={<TabSpinner />}>
+                <TimelineTab gameId={id} />
+              </Suspense>
+            </QueryErrorBoundary>
+          </Tabs.Content>
+
+          <Tabs.Content value="video" className="overflow-y-auto outline-none">
+            <QueryErrorBoundary message="영상을 불러오지 못했어요.">
+              <Suspense clientOnly fallback={<TabSpinner />}>
+                <VideoTab gameId={id} />
+              </Suspense>
+            </QueryErrorBoundary>
+          </Tabs.Content>
+        </GameTabsRoot>
+      </QueryErrorBoundary>
     </div>
   );
 };
