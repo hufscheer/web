@@ -1,0 +1,60 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { getFetcher, HTTPError } from './index';
+
+const stubFetch = (response: Response) => {
+  const fetchMock = vi.fn(async (_request: Request) => response);
+  vi.stubGlobal('fetch', fetchMock);
+  return () => fetchMock.mock.calls[0][0];
+};
+
+const json = (body: unknown, init?: ResponseInit) =>
+  new Response(JSON.stringify(body), {
+    ...init,
+    headers: { 'content-type': 'application/json' },
+  });
+
+describe('getFetcher', () => {
+  const fetcher = getFetcher('http://api.test');
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('기본 URL, JSON 헤더, 쿠키 설정을 붙여 요청한다', async () => {
+    const requestOf = stubFetch(json({ id: 1 }));
+
+    await expect(fetcher.get('games', { searchParams: { cursor: '', size: 10 } })).resolves.toEqual(
+      { id: 1 },
+    );
+
+    expect(requestOf().url).toBe('http://api.test/games?cursor=&size=10');
+    expect(requestOf().headers.get('content-type')).toBe('application/json');
+    expect(requestOf().credentials).toBe('include');
+  });
+
+  it('204 응답은 undefined, JSON 이 아닌 응답은 문자열로 돌려준다', async () => {
+    stubFetch(new Response(null, { status: 204 }));
+    await expect(fetcher.delete('games/1')).resolves.toBeUndefined();
+
+    stubFetch(new Response('https://s3.test/x', { headers: { 'content-type': 'text/plain' } }));
+    await expect(fetcher.get('presigned-url')).resolves.toBe('https://s3.test/x');
+  });
+
+  it('요청에서 Content-Type 을 undefined 로 주면 multipart 경계를 브라우저가 정한다', async () => {
+    const requestOf = stubFetch(json({}));
+
+    await fetcher.post('nl/extract', {
+      body: new FormData(),
+      headers: { 'Content-Type': undefined },
+    });
+
+    expect(requestOf().headers.get('content-type')).toMatch(/^multipart\/form-data; boundary=/);
+  });
+
+  it('실패한 응답은 다시 시도하지 않고 HTTPError 로 던진다', async () => {
+    const fetchMock = vi.fn(async () => json({ message: '없음' }, { status: 503 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(fetcher.get('games/1')).rejects.toBeInstanceOf(HTTPError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});

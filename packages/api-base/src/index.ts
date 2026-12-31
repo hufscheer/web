@@ -1,9 +1,8 @@
 export {
   dehydrate,
   HydrationBoundary,
-  MutationCache,
-  QueryCache,
-  type UseSuspenseQueryResult,
+  infiniteQueryOptions,
+  queryOptions,
   useMutation,
   useQueries,
   useQuery,
@@ -12,6 +11,7 @@ export {
   useSuspenseQueries,
   useSuspenseQuery,
 } from '@tanstack/react-query';
+export { HTTPError } from 'ky';
 
 export * from './fetcher';
 export * from './QueryClientProvider';

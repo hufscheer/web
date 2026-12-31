@@ -17,11 +17,13 @@
     "format": "oxfmt",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "test": "vitest",
+    "test:run": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.90.2",
-    "@tanstack/react-query-devtools": "^5.90.2",
+    "@tanstack/react-query": "^5.109.0",
+    "@tanstack/react-query-devtools": "^5.109.0",
     "ky": "^1.11.0"
   },
   "devDependencies": {
@@ -29,7 +31,8 @@
     "@hcc/typescript-config": "workspace:*",
     "@types/react": "^19.1.15",
     "rolldown": "^1.6.0",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
   },
   "peerDependencies": {
     "react": "^19.1.1"
