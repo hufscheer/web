@@ -5,7 +5,7 @@ import { HTTPError } from 'ky';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import type { PlayerListResponse } from '~/api';
+import type { PlayerListResponse, PlayerType } from '~/api';
 import type { Player, SportType } from '~/app/(desktop)/_types';
 
 import { patchPlayers, queryKeys } from '~/api';
@@ -47,11 +47,27 @@ interface ConflictBody {
 interface RowError {
   message: string;
   retryable: boolean;
+  isConflict?: boolean;
   conflictPlayerId?: number;
   conflictLabel?: string;
 }
 
-const fetchAllPlayers = async (): Promise<{ players: Player[]; truncated: boolean }> => {
+interface ConcurrentSkip {
+  playerId: number;
+  name: string;
+  existingStudentNumber: string;
+  enteredStudentNumber: string;
+}
+
+let nextFetchId = 0;
+
+interface MissingSnQueryData {
+  players: Player[];
+  truncated: boolean;
+  fetchId: number;
+}
+
+const fetchAllPlayers = async (signal?: AbortSignal): Promise<MissingSnQueryData> => {
   const players: Player[] = [];
   let cursor: number | null = null;
   let truncated = false;
@@ -59,6 +75,7 @@ const fetchAllPlayers = async (): Promise<{ players: Player[]; truncated: boolea
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const response: PlayerListResponse = await fetcher.get<PlayerListResponse>('players', {
       searchParams: cursor === null ? { size: PAGE_SIZE } : { size: PAGE_SIZE, cursor },
+      signal,
     });
     players.push(...response.content.map(toPlayer));
     if (!response.hasNext || response.nextCursor === null) {
@@ -69,7 +86,8 @@ const fetchAllPlayers = async (): Promise<{ players: Player[]; truncated: boolea
     truncated = true;
   }
 
-  return { players, truncated };
+  nextFetchId += 1;
+  return { players, truncated, fetchId: nextFetchId };
 };
 
 const formatPlayerSummary = (name: string, teamNames: string[]) =>
@@ -88,11 +106,15 @@ const parsePatchError = async (error: unknown): Promise<RowError> => {
       return {
         message: '이미 등록된 학번이에요',
         retryable: false,
+        isConflict: true,
         conflictPlayerId: existing.playerId,
         conflictLabel: formatPlayerSummary(existing.name, teamNames),
       };
     }
-    return { message: '이미 등록된 학번이에요.', retryable: false };
+    return { message: '이미 등록된 학번이에요', retryable: false, isConflict: true };
+  }
+  if (status === 404) {
+    return { message: '이미 삭제된 선수예요', retryable: false };
   }
   return {
     message: body.message || `저장하지 못했어요. (${status})`,
@@ -156,19 +178,41 @@ export default function MissingStudentNumberClient() {
   const { toasts, push, pushError } = useToasts();
   const inputRefs = useRef<Record<number, HTMLInputElement | null>>({});
 
-  // 저장할 때마다 전체 페이지(최대 수천 명)를 매번 다시 받지 않도록 별도 키로 보관한다
+  // 저장할 때마다 전체 페이지를 다시 받지 않도록 별도 키로 보관하되,
+  // 다른 화면에서 돌아오거나 탭 전환 후 돌아오면 최신 목록을 다시 받아 온다.
+  // 첫 Suspense 진입 직후 구독 시점의 이중 요청은 1초 내 재조회 생략으로 막는다
   const { data } = useSuspenseQuery({
     queryKey: ['desktop-players-missing-sn'] as const,
-    queryFn: fetchAllPlayers,
+    queryFn: ({ signal }) => fetchAllPlayers(signal),
     staleTime: 60_000,
+    refetchOnMount: (query) => (Date.now() - query.state.dataUpdatedAt > 1_000 ? 'always' : false),
+    refetchOnWindowFocus: 'always',
   });
 
   const [selectedGroup, setSelectedGroup] = useState<string>(ALL_GROUP_KEY);
   const [search, setSearch] = useState('');
   const [drafts, setDrafts] = useState<Record<number, string>>({});
   const [rowErrors, setRowErrors] = useState<Record<number, RowError>>({});
+  const [concurrentSkips, setConcurrentSkips] = useState<ConcurrentSkip[]>([]);
   const [savingIds, setSavingIds] = useState<Set<number>>(new Set());
   const [batchSaving, setBatchSaving] = useState(false);
+
+  // 서버 재조회(fetchId 증가)로 목록이 갱신된 경우에만 기존 409 오류를 비워 다시 저장할 수 있게 한다.
+  // setQueryData 로 로컬 캐시만 바꿀 때는 fetchId 가 그대로라 같은 배치의 새 409 오류를 지우지 않는다
+  useEffect(() => {
+    setRowErrors((prev) => {
+      let changed = false;
+      const next: Record<number, RowError> = {};
+      for (const [id, error] of Object.entries(prev)) {
+        if (error.isConflict) {
+          changed = true;
+          continue;
+        }
+        next[Number(id)] = error;
+      }
+      return changed ? next : prev;
+    });
+  }, [data.fetchId]);
 
   const existingByStudentNumber = useMemo(() => {
     const map = new Map<string, Player>();
@@ -304,7 +348,8 @@ export default function MissingStudentNumberClient() {
     setBatchSaving(true);
     setSavingIds(targetIds);
 
-    const succeeded: { player: Player; studentNumber: string }[] = [];
+    const succeeded: { playerId: number; name: string; studentNumber: string }[] = [];
+    const skippedExisting: ConcurrentSkip[] = [];
     const failed: Record<number, RowError> = {};
     let cursor = 0;
 
@@ -316,12 +361,35 @@ export default function MissingStudentNumberClient() {
         if (!studentNumber) continue;
 
         try {
+          // 저장 직전 서버 최신 정보를 확인해 다른 탭이나 관리자의 이름 변경과 학번 입력을 덮어쓰지 않는다
+          const latest = await fetcher.get<PlayerType>(`players/${player.playerId}`);
+          const existingSn = (latest.studentNumber ?? '').trim();
+          const latestName = latest.name;
+
+          if (existingSn) {
+            if (existingSn === studentNumber) {
+              succeeded.push({
+                playerId: player.playerId,
+                name: latestName,
+                studentNumber: existingSn,
+              });
+            } else {
+              skippedExisting.push({
+                playerId: player.playerId,
+                name: latestName,
+                existingStudentNumber: existingSn,
+                enteredStudentNumber: studentNumber,
+              });
+            }
+            continue;
+          }
+
           await patchPlayers({
             id: player.playerId,
-            name: player.name,
+            name: latestName,
             studentNumber,
           });
-          succeeded.push({ player, studentNumber });
+          succeeded.push({ playerId: player.playerId, name: latestName, studentNumber });
         } catch (error) {
           failed[player.playerId] = await parsePatchError(error);
         }
@@ -334,40 +402,49 @@ export default function MissingStudentNumberClient() {
       );
       await Promise.all(workers);
 
-      const succeededIds = succeeded.map((item) => item.player.playerId);
+      // 진행 중인 전체 재조회가 늦게 도착해 방금 저장한 결과를 덮거나 새 409 오류를 지우지 않도록 먼저 취소한다
+      await qc.cancelQueries({ queryKey: ['desktop-players-missing-sn'] });
+
+      const resolvedEntries = [
+        ...succeeded,
+        ...skippedExisting.map((item) => ({
+          playerId: item.playerId,
+          name: item.name,
+          studentNumber: item.existingStudentNumber,
+        })),
+      ];
+      const resolvedIds = resolvedEntries.map((item) => item.playerId);
       let completedGroupLabel: string | null = null;
 
-      if (succeeded.length > 0) {
+      if (resolvedEntries.length > 0) {
         const prevGroupLabel = activeGroup?.label ?? null;
         const remainingInGroup = activeGroup
-          ? activeGroup.players.filter((player) => !succeededIds.includes(player.playerId)).length
+          ? activeGroup.players.filter((player) => !resolvedIds.includes(player.playerId)).length
           : null;
-        const savedNumberById = new Map(
-          succeeded.map((item) => [item.player.playerId, item.studentNumber]),
-        );
+        const resolvedById = new Map(resolvedEntries.map((item) => [item.playerId, item]));
 
         // 캐시를 직접 갱신해 전체 재조회 없이도 화면 이동 후 돌아왔을 때 저장된 선수가 다시 뜨지 않게 한다
-        qc.setQueryData<{ players: Player[]; truncated: boolean }>(
-          ['desktop-players-missing-sn'],
-          (prev) =>
-            prev
-              ? {
-                  ...prev,
-                  players: prev.players.map((player) => {
-                    const savedNumber = savedNumberById.get(player.playerId);
-                    return savedNumber ? { ...player, studentNumber: savedNumber } : player;
-                  }),
-                }
-              : prev,
+        qc.setQueryData<MissingSnQueryData>(['desktop-players-missing-sn'], (prev) =>
+          prev
+            ? {
+                ...prev,
+                players: prev.players.map((player) => {
+                  const resolved = resolvedById.get(player.playerId);
+                  return resolved
+                    ? { ...player, name: resolved.name, studentNumber: resolved.studentNumber }
+                    : player;
+                }),
+              }
+            : prev,
         );
         setDrafts((prev) => {
           const next = { ...prev };
-          for (const id of succeededIds) delete next[id];
+          for (const id of resolvedIds) delete next[id];
           return next;
         });
         setRowErrors((prev) => {
           const next = { ...prev };
-          for (const id of succeededIds) delete next[id];
+          for (const id of resolvedIds) delete next[id];
           return next;
         });
         void qc.invalidateQueries({ queryKey: queryKeys.players._def });
@@ -379,12 +456,29 @@ export default function MissingStudentNumberClient() {
         }
       }
 
+      if (skippedExisting.length > 0) {
+        setConcurrentSkips((prev) => {
+          const seen = new Set(skippedExisting.map((item) => item.playerId));
+          return [...skippedExisting, ...prev.filter((item) => !seen.has(item.playerId))];
+        });
+      }
+
       const failCount = Object.keys(failed).length;
       if (failCount > 0) {
         setRowErrors((prev) => ({ ...prev, ...failed }));
       }
 
-      if (completedGroupLabel && failCount === 0) {
+      if (skippedExisting.length > 0) {
+        if (succeeded.length === 0 && failCount === 0) {
+          pushError(`${skippedExisting.length}명은 이미 학번이 입력되어 건너뛰었어요`);
+        } else {
+          const parts: string[] = [];
+          if (succeeded.length > 0) parts.push(`${succeeded.length}명 저장`);
+          parts.push(`${skippedExisting.length}명 건너뜀(이미 학번 있음)`);
+          if (failCount > 0) parts.push(`${failCount}명 확인 필요`);
+          pushError(parts.join(', '));
+        }
+      } else if (completedGroupLabel && failCount === 0) {
         push(`${completedGroupLabel} 팀 학번 입력을 모두 마쳤어요 (${succeeded.length}명 저장)`);
       } else if (succeeded.length > 0 && failCount === 0) {
         push(`${succeeded.length}명의 학번을 저장했어요`);
@@ -434,6 +528,35 @@ export default function MissingStudentNumberClient() {
             선수가 너무 많아 최근 {data.players.length.toLocaleString('ko-KR')}명까지만 불러왔어요.
             목록에 없는 선수는 선수 관리에서 이름으로 검색해 수정해 주세요.
           </p>
+        </div>
+      )}
+
+      {concurrentSkips.length > 0 && (
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--color-primary-200)] bg-[var(--color-primary-50)] px-6 py-2">
+          <p className="text-t7 text-[var(--color-primary-700)]">
+            다른 곳에서 학번이 먼저 입력된 선수는 덮어쓰지 않았어요:{' '}
+            {concurrentSkips.map((item, idx) => (
+              <span key={item.playerId}>
+                {idx > 0 && ', '}
+                <Link
+                  href={routes.player(item.playerId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline"
+                >
+                  {item.name}
+                </Link>
+                {`(기존 ${item.existingStudentNumber}, 입력 ${item.enteredStudentNumber})`}
+              </span>
+            ))}
+          </p>
+          <button
+            type="button"
+            onClick={() => setConcurrentSkips([])}
+            className="text-t7 shrink-0 font-medium text-[var(--color-primary-700)] underline"
+          >
+            닫기
+          </button>
         </div>
       )}
 
