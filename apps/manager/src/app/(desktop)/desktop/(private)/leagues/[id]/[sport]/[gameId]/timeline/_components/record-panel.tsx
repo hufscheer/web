@@ -22,6 +22,7 @@ import {
   TradeIcon,
 } from '~/app/(desktop)/_components/icons';
 import { Button } from '~/app/(desktop)/_components/ui/button';
+import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { recordCopy } from '~/app/(desktop)/_utils/convert';
 import { cn } from '~/utils/cn';
 import { parseHTTPError } from '~/utils/http-error';
@@ -133,6 +134,8 @@ export const RecordPanel = ({
   const [cardType, setCardType] = useState<'경고' | '퇴장'>('경고');
   const [kickerId, setKickerId] = useState('');
   const [pkSuccess, setPkSuccess] = useState(true);
+  const [pendingEndAction, setPendingEndAction] = useState<ProgressAvailableAction | null>(null);
+  const [ending, setEnding] = useState(false);
 
   const team = lineups[teamIndex];
   const playing = useMemo(
@@ -394,6 +397,70 @@ export const RecordPanel = ({
         }),
       `${withObjectParticle(cardType)} 기록했어요`,
     );
+  };
+
+  const currentEndAction = progressActions.find((action) => action.gameProgressType === 'GAME_END');
+  const endActionAvailable = currentEndAction !== undefined;
+  const busy = saving || ending;
+
+  // 다른 기기에서 먼저 종료하는 등으로 GAME_END 가 사라지면 모달 상태를 비워 나중에 저절로 다시 뜨지 않게 한다
+  useEffect(() => {
+    if (pendingEndAction && !ending && !endActionAvailable) {
+      setPendingEndAction(null);
+      onToast('진행 상태가 바뀌어 종료 확인을 닫았어요');
+    }
+  }, [pendingEndAction, ending, endActionAvailable, onToast]);
+
+  const submitProgress = (action: ProgressAvailableAction) => {
+    save(
+      () =>
+        createProgress({
+          ...base,
+          recordedQuarter: action.quarter,
+          gameProgressType: action.gameProgressType,
+        }),
+      () =>
+        onAddRecord({
+          type: 'GAME_PROGRESS',
+          recordedAt: 0,
+          gameTeamId: 0,
+          ...recordCopy({
+            type: 'GAME_PROGRESS',
+            progressTitle: action.displayName,
+          }),
+          deletable: true,
+          undeletableReason: null,
+          undeletableReasonCode: null,
+        }),
+      `${action.displayName} 기록했어요`,
+    );
+  };
+
+  const confirmEndGame = async () => {
+    if (!pendingEndAction || ending) return;
+    // 모달을 연 사이 쿼터가 바뀌었을 수 있어 확인 시점의 최신 GAME_END 동작을 사용한다
+    const action = currentEndAction;
+    if (!action) {
+      setPendingEndAction(null);
+      onToast('진행 상태가 바뀌어 종료 확인을 닫았어요');
+      return;
+    }
+    setEnding(true);
+    try {
+      await createProgress({
+        ...base,
+        recordedQuarter: action.quarter,
+        gameProgressType: action.gameProgressType,
+      });
+      onToast(`${action.displayName} 기록했어요`);
+      onSaved(true);
+    } catch (error) {
+      onError(await parseHTTPError(error, '기록을 저장하지 못했어요.'));
+      onSaved(false);
+    } finally {
+      setEnding(false);
+      setPendingEndAction(null);
+    }
   };
 
   // 득점·교체·경고가 같은 시각 값을 쓴다. 입력칸이 득점 탭에만 있으면 다른 기록은 그 값을 말없이 가져간다
@@ -764,31 +831,14 @@ export const RecordPanel = ({
                     size="md"
                     color={isEnd ? 'danger' : 'black'}
                     variant="outline"
-                    disabled={saving}
-                    onClick={() =>
-                      save(
-                        () =>
-                          createProgress({
-                            ...base,
-                            recordedQuarter: action.quarter,
-                            gameProgressType: action.gameProgressType,
-                          }),
-                        () =>
-                          onAddRecord({
-                            type: 'GAME_PROGRESS',
-                            recordedAt: 0,
-                            gameTeamId: 0,
-                            ...recordCopy({
-                              type: 'GAME_PROGRESS',
-                              progressTitle: action.displayName,
-                            }),
-                            deletable: true,
-                            undeletableReason: null,
-                            undeletableReasonCode: null,
-                          }),
-                        `${action.displayName} 기록했어요`,
-                      )
-                    }
+                    disabled={busy}
+                    onClick={() => {
+                      if (isEnd) {
+                        setPendingEndAction(action);
+                        return;
+                      }
+                      submitProgress(action);
+                    }}
                   >
                     {action.displayName}
                   </Button>
@@ -798,6 +848,19 @@ export const RecordPanel = ({
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={pendingEndAction !== null}
+        title="경기를 종료할까요?"
+        description={
+          "종료하면 기록을 추가할 수 없어요.\n잘못 눌렀다면 경기 기록에서 '경기 종료'를 지워 되돌릴 수 있어요."
+        }
+        confirmLabel={currentEndAction?.displayName ?? pendingEndAction?.displayName ?? '경기 종료'}
+        confirmColor="danger"
+        pending={ending}
+        onConfirm={() => void confirmEndGame()}
+        onClose={() => !ending && setPendingEndAction(null)}
+      />
     </section>
   );
 };

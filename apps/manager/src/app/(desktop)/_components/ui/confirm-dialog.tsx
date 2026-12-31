@@ -32,6 +32,10 @@ export const ConfirmDialog = ({
   useEffect(() => {
     if (!open) return;
     confirmRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
 
     // Tab 을 다이얼로그 안에 가둔다. 새면 가려진 뒤 화면의 버튼을 Enter 로 누르게 된다
     const onKey = (e: KeyboardEvent) => {
@@ -46,11 +50,12 @@ export const ConfirmDialog = ({
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       const active = document.activeElement;
+      const outside = !Array.from(focusables).includes(active as HTMLElement);
 
-      if (e.shiftKey && (active === first || !panelRef.current?.contains(active))) {
+      if (e.shiftKey && (active === first || outside)) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && active === last) {
+      } else if (!e.shiftKey && (active === last || outside)) {
         e.preventDefault();
         first.focus();
       }
