@@ -1,9 +1,9 @@
+import { useSocket } from '@hcc/api-base';
 import { useQueryClient } from '@tanstack/react-query';
 import { debounce } from 'es-toolkit/function';
 import { useEffect, useMemo } from 'react';
 
 import { gameQueries } from '~/api';
-import useSocket from '~/hooks/useSocket';
 
 const SYNC_DELAY_MS = 300;
 

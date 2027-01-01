@@ -56,9 +56,6 @@ importers:
       '@hcc/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@stomp/stompjs':
-        specifier: ^7.2.0
-        version: 7.2.0
       '@suspensive/react':
         specifier: ^3.10.1
         version: 3.10.1(react@19.1.1)
@@ -168,9 +165,6 @@ importers:
       '@radix-ui/react-tabs':
         specifier: ^1.1.13
         version: 1.1.13(@types/react-dom@19.1.9(@types/react@19.1.15))(@types/react@19.1.15)(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
-      '@stomp/stompjs':
-        specifier: ^7.2.0
-        version: 7.2.0
       '@suspensive/react':
         specifier: ^3.10.1
         version: 3.10.1(react@19.1.1)
@@ -232,6 +226,9 @@ importers:
 
   packages/api-base:
     dependencies:
+      '@stomp/stompjs':
+        specifier: ~7.2.1
+        version: 7.2.1
       '@tanstack/react-query-devtools':
         specifier: ^5.109.0
         version: 5.109.0(@tanstack/react-query@5.109.0(@types/react@19.1.15)(react@19.1.1))(@types/react@19.1.15)(react@19.1.1)
@@ -2408,8 +2405,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@stomp/stompjs@7.2.0':
-    resolution: {integrity: sha512-+Waf/wdSxgRmXHWg7HXUt51YNK/Cp2pMhW+OELwX5fzbO6pd+O2bLrWqGmyFNC/RyeUQIMGESP7oE3L1dXXm0Q==}
+  '@stomp/stompjs@7.2.1':
+    resolution: {integrity: sha512-DLd/WeicnHS5SsWWSk3x6/pcivqchNaEvg9UEGVqAcfYEBVmS9D6980ckXjTtfpXLjdLDsd96M7IuX4w7nzq5g==}
 
   '@storybook/addon-a11y@10.3.5':
     resolution: {integrity: sha512-5k6lpgfIeLxvNhE8v3wEzdiu73ONKjF4gmH1AHvfqYd8kIVzQJai0KCDxgvqNncXHQhIWkaf1fg6+9hKaYJyaw==}
@@ -6856,7 +6853,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stomp/stompjs@7.2.0': {}
+  '@stomp/stompjs@7.2.1': {}
 
   '@storybook/addon-a11y@10.3.5(storybook@10.3.5(@testing-library/dom@10.4.1)(react-dom@19.1.1(react@19.1.1))(react@19.1.1))':
     dependencies:

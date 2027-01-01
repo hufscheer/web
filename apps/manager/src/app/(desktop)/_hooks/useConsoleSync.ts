@@ -1,9 +1,8 @@
+import { useSocket } from '@hcc/api-base';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 
 import { gameQueries } from '~/api';
-
-import { useSocket } from './useSocket';
 
 // 연달아 온 알림(경기 진행 + 쿼터 종료 등)을 한 번의 조회로 묶는다
 const SYNC_DELAY_MS = 300;

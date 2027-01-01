@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@stomp/stompjs": "~7.2.1",
     "@tanstack/react-query-devtools": "^5.109.0",
     "ky": "^1.11.0"
   },
