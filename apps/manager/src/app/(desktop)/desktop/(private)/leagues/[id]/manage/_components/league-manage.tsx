@@ -41,7 +41,7 @@ export const LeagueManage = ({ leagueId }: { leagueId: number }) => {
         />
 
         <div className="mt-5">
-          <RosterLauncher leagueId={leagueId} sportType={league.sportType} teams={leagueTeams} />
+          <RosterLauncher leagueId={leagueId} sport={league.sportType} teams={leagueTeams} />
         </div>
       </div>
     </div>

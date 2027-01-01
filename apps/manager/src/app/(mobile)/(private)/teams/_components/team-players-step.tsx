@@ -23,7 +23,7 @@ export const TeamPlayersStep = ({ onPrevious, isEditMode }: Props) => {
   const teamName = watch('name');
   const teamUnit = watch('unit');
   const teamColor = watch('teamColor');
-  const sportType = watch('sportType');
+  const sport = watch('sportType');
   const logoImageUrl = watch('logoImageUrl');
   const { fields, append, remove } = useFieldArray({ control, name: 'teamPlayers' });
 
@@ -73,7 +73,7 @@ export const TeamPlayersStep = ({ onPrevious, isEditMode }: Props) => {
           선수
         </Typography>
 
-        <div className="column mt-4 min-h-0 flex-1 gap-3 overflow-y-auto">
+        <div className="mt-4 column min-h-0 flex-1 gap-3 overflow-y-auto">
           {fields.map((field, index) => (
             <div key={field.id} className="center-y gap-3">
               <div className="center-y flex-1 gap-3">
@@ -223,7 +223,7 @@ export const TeamPlayersStep = ({ onPrevious, isEditMode }: Props) => {
         teamName={teamName}
         teamUnit={teamUnit}
         teamColor={teamColor}
-        sportType={sportType}
+        sport={sport}
         logoImageUrl={logoImageUrl}
       />
     </Fragment>

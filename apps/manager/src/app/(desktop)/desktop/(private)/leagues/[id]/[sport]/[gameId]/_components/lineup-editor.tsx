@@ -299,7 +299,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
         {([0, 1] as Side[]).map((side) => (
           <LineupPanel
             key={game.gameTeams[side].gameTeamId}
-            sportType={game.sportType}
+            sport={game.sportType}
             teamName={game.gameTeams[side].gameTeamName}
             teamColor={game.gameTeams[side].teamColor || TEAM_COLORS[side]}
             lineup={edited[side]}

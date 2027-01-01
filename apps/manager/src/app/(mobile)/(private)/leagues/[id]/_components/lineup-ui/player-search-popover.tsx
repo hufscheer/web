@@ -18,7 +18,7 @@ type Selected = LineupEntry & { state: LineupState; position?: string | null };
 type Props = {
   players: RosterPlayer[];
   selection: Selected[];
-  sportType: SportType;
+  sport: SportType;
   onToggleState: (playerId: number, state: LineupState) => void;
   /**
    * 포지션 선택. 경기 **수정** 화면은 저장 경로가 없어 포지션을 끈다
@@ -31,7 +31,7 @@ type Props = {
 export const PlayerSearchPopover = ({
   players,
   selection,
-  sportType,
+  sport,
   onToggleState,
   onSetPosition,
   showPosition = true,
@@ -94,7 +94,7 @@ export const PlayerSearchPopover = ({
                           key={player.teamPlayerId}
                           player={player}
                           state={state}
-                          sportType={sportType}
+                          sport={sport}
                           showPosition={showPosition}
                           onToggleState={(target) => onToggleState(player.teamPlayerId, target)}
                           onSetPosition={(position) =>
@@ -117,7 +117,7 @@ export const PlayerSearchPopover = ({
 type SearchResultRowProps = {
   player: RosterPlayer;
   state: Selected | undefined;
-  sportType: SportType;
+  sport: SportType;
   showPosition: boolean;
   onToggleState: (target: LineupState) => void;
   onSetPosition: (position: string | null) => void;
@@ -126,7 +126,7 @@ type SearchResultRowProps = {
 const SearchResultRow = ({
   player,
   state,
-  sportType,
+  sport,
   showPosition,
   onToggleState,
   onSetPosition,
@@ -153,7 +153,7 @@ const SearchResultRow = ({
         {showPosition && (
           <PositionSheet
             disabled={!canSelectPosition}
-            sportType={sportType}
+            sport={sport}
             value={state?.position ?? null}
             onSelect={onSetPosition}
           />

@@ -16,8 +16,10 @@ import { routes } from '~/app/(desktop)/_constants/routes';
 import { SPORT_COLOR, SPORT_COLOR_SOFT } from '~/app/(desktop)/_constants/sports';
 import { toTeam, toTeamPlayerRows } from '~/app/(desktop)/_utils/convert';
 import { SPORT_TYPES, SPORTS } from '~/constants/sports';
+import { useSport } from '~/hooks/useSport';
 
-export default function TeamsClient({ initialSport }: { initialSport: SportType }) {
+export default function TeamsClient() {
+  const initialSport = useSport();
   const { data } = useSuspenseQuery(teamQueries.manager);
   const teams = useMemo(() => data.map(toTeam), [data]);
   const [sport, setSport] = useState<SportType>(initialSport);

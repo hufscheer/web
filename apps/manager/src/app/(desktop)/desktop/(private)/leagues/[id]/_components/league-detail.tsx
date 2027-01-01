@@ -130,7 +130,7 @@ export const LeagueDetail = ({ leagueId }: { leagueId: number }) => {
             <div className="flex flex-col gap-1">
               <span className="text-t7 text-[var(--color-neutral-400)]">종목 · 3·4위전</span>
               <span className="text-t5 flex items-center gap-1.5 font-medium">
-                <SportTag sportType={league.sportType} />
+                <SportTag sport={league.sportType} />
                 <span className="text-[var(--color-neutral-300)]">·</span>
                 {league.thirdPlaceMatchEnabled ? '3·4위전 있음' : '3·4위전 없음'}
               </span>
@@ -138,7 +138,7 @@ export const LeagueDetail = ({ leagueId }: { leagueId: number }) => {
           </div>
         </section>
 
-        <LeagueStatisticsPanel leagueId={leagueId} sportType={league.sportType} />
+        <LeagueStatisticsPanel leagueId={leagueId} sport={league.sportType} />
 
         {/* 대진표 등록 기능은 아직 열지 않는다.
         // 예선(100)은 토너먼트 트리가 없다

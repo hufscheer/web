@@ -3,12 +3,13 @@
 import { usePrefetchQuery, useQuery, useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import type { GameLineupPlayingType, SportType } from '~/api';
+import type { GameLineupPlayingType } from '~/api';
 import type { Lineup, LineupPlayer, Position } from '~/app/(desktop)/_types';
 
 import { gameQueries } from '~/api';
 import { useConsoleSync } from '~/app/(desktop)/_hooks/useConsoleSync';
 import { toGame, toLineups, toTimeline } from '~/app/(desktop)/_utils/convert';
+import { useSport } from '~/hooks/useSport';
 
 import { LiveConsole } from './live-console';
 
@@ -48,7 +49,8 @@ const withPlayingPositions = (lineups: [Lineup, Lineup], playing: GameLineupPlay
   })) as [Lineup, Lineup];
 };
 
-export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: SportType }) => {
+export const GameConsole = ({ gameId }: { gameId: number }) => {
+  const sport = useSport();
   const quarterScoresQuery = gameQueries.quarterScores({ gameId });
   const progressQuery = gameQueries.progressAvailable({ gameId });
 
@@ -68,15 +70,12 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
   const { data: quarterScores } = useQuery({ ...quarterScoresQuery, ...optional });
   const { data: progress, isError: hasProgressError } = useQuery({ ...progressQuery, ...optional });
 
-  const game = useMemo(() => toGame(detail.data, sportType), [detail.data, sportType]);
+  const game = useMemo(() => toGame(detail.data, sport), [detail.data, sport]);
   const serverLineups = useMemo(
     () => withPlayingPositions(toLineups(lineup.data), playing.data),
     [lineup.data, playing.data],
   );
-  const serverRecords = useMemo(
-    () => toTimeline(timeline.data, sportType),
-    [timeline.data, sportType],
-  );
+  const serverRecords = useMemo(() => toTimeline(timeline.data, sport), [timeline.data, sport]);
 
   return (
     <LiveConsole

@@ -32,7 +32,7 @@ const COLOR_PALETTE = ['#FF9A9E', '#FFA788', '#FFD479', '#8CBAFF', '#7EECD8', '#
 export type RosterEntry = PickedPlayer & { jerseyNumber: number; teamPlayerId?: number | null };
 
 type Props = {
-  sportType: SportType;
+  sport: SportType;
   units: TeamUnitType[];
   teamId?: number;
   initial?: {
@@ -44,7 +44,7 @@ type Props = {
   };
 };
 
-export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
+export const TeamForm = ({ sport, units, teamId, initial }: Props) => {
   const router = useRouter();
   const { toasts, push, pushError } = useToasts();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -121,7 +121,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       if (isEdit) {
         const failures: { name: string; reason: unknown }[] = [];
         await saveTeam(async () => {
-          await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
+          await updateTeam({ id: teamId, ...input, sportType: sport, logoImageUrl: changedLogo });
           // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
           void queryClient.invalidateQueries({ queryKey: gameQueries.all });
 
@@ -150,10 +150,10 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
           setPending(false);
           return;
         }
-      } else await createTeam({ ...input, logoImageUrl, sportType });
+      } else await createTeam({ ...input, logoImageUrl, sportType: sport });
 
       push(isEdit ? '팀이 수정되었어요' : '팀이 생성되었어요');
-      router.push(routes.teams(sportType));
+      router.push(routes.teams(sport));
     } catch (e) {
       setError(parseHTTPError(e, '요청을 처리하지 못했어요.'));
       setPending(false);
@@ -391,7 +391,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
         <RosterAssistant
           target={{
             kind: 'new-team',
-            team: { name: name.trim(), logoImageUrl, unit, teamColor, sportType },
+            team: { name: name.trim(), logoImageUrl, unit, teamColor, sportType: sport },
           }}
           onClose={() => setAssistantOpen(false)}
         />

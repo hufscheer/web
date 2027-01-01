@@ -7,11 +7,11 @@ type Props = { params: Promise<{ sport: string }> };
 
 const TeamCreatePage = async ({ params }: Props) => {
   const { sport } = await params;
-  const sportType = parseSport(sport);
+  parseSport(sport);
 
   return (
     <QueryBoundary>
-      <TeamCreate sportType={sportType} />
+      <TeamCreate />
     </QueryBoundary>
   );
 };

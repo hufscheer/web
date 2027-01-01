@@ -47,7 +47,7 @@ export const MatchOverview = () => {
                 state={game.state}
                 leagueId={league.id}
                 id={game.id}
-                sportType={league.sportType}
+                sport={league.sportType}
               />
             </GameCard>
           ))}

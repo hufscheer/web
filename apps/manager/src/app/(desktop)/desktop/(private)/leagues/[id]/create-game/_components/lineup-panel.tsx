@@ -24,7 +24,7 @@ export type LineupEntry = {
 };
 
 type Props = {
-  sportType: SportType;
+  sport: SportType;
   teamName: string;
   teamColor: string;
   lineup: LineupEntry[];
@@ -44,7 +44,7 @@ type Props = {
 };
 
 export const LineupPanel = ({
-  sportType,
+  sport,
   teamName,
   teamColor,
   lineup,
@@ -169,7 +169,7 @@ export const LineupPanel = ({
       {entry.state === 'STARTER' && (
         <PositionSelect
           className="min-w-[76px] truncate"
-          sportType={sportType}
+          sport={sport}
           value={entry.position}
           label={`${entry.playerName} 포지션`}
           onChange={(position) =>

@@ -10,22 +10,22 @@ import type { SportType } from '~/api';
 import { findGroupBySub, POSITION_GROUPS_BY_SPORT } from './positions';
 
 type Props = {
-  sportType: SportType;
+  sport: SportType;
   value: string | null;
   disabled?: boolean;
   onSelect: (position: string | null) => void;
 };
 
-export const PositionSheet = ({ sportType, value, disabled, onSelect }: Props) => {
-  const groups = POSITION_GROUPS_BY_SPORT[sportType];
+export const PositionSheet = ({ sport, value, disabled, onSelect }: Props) => {
+  const groups = POSITION_GROUPS_BY_SPORT[sport];
   const [open, setOpen] = useState(false);
   const [activeGroup, setActiveGroup] = useState(
-    () => findGroupBySub(sportType, value)?.code ?? groups[0].code,
+    () => findGroupBySub(sport, value)?.code ?? groups[0].code,
   );
 
   useEffect(() => {
-    if (open) setActiveGroup(findGroupBySub(sportType, value)?.code ?? groups[0].code);
-  }, [open, sportType, value, groups]);
+    if (open) setActiveGroup(findGroupBySub(sport, value)?.code ?? groups[0].code);
+  }, [open, sport, value, groups]);
 
   const subs = groups.find((g) => g.code === activeGroup)?.subs ?? [];
 

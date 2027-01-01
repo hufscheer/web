@@ -73,7 +73,7 @@ export const LeagueForm = ({ initialData, initialTeams, onSubmit }: Props) => {
               <LeagueInfo>
                 <LeagueInfo.SportSelect
                   value={formData.sportType}
-                  onChange={(sportType) => handleFormChange({ sportType })}
+                  onChange={(sport) => handleFormChange({ sportType: sport })}
                   disabled
                 />
                 <LeagueInfo.Fields form={formData} onChange={handleFormChange} />

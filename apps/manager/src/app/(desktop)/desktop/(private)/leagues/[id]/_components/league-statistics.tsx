@@ -52,13 +52,13 @@ const SCORER_NOTE_BY_SPORT = {
  */
 export const LeagueStatisticsPanel = ({
   leagueId,
-  sportType,
+  sport,
 }: {
   leagueId: number;
-  sportType: SportType;
+  sport: SportType;
 }) => {
-  const { scoreUnit } = SPORTS[sportType];
-  const scorerNote = SCORER_NOTE_BY_SPORT[sportType];
+  const { scoreUnit } = SPORTS[sport];
+  const scorerNote = SCORER_NOTE_BY_SPORT[sport];
   const [statisticsQuery, topScorersQuery, cheerCountQuery] = useQueries({
     queries: [
       leagueQueries.statistics({ leagueId }),

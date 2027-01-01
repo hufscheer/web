@@ -24,7 +24,7 @@ type Props = {
 };
 
 export const LineupStep = ({ leagueId, onNext, onPrevious, onSubmit }: Props) => {
-  const { teamBuckets, starterLimit, sportType } = useLineupsData(leagueId);
+  const { teamBuckets, starterLimit, sportType: sport } = useLineupsData(leagueId);
 
   const {
     team1Selection,
@@ -69,7 +69,7 @@ export const LineupStep = ({ leagueId, onNext, onPrevious, onSubmit }: Props) =>
           key={activeTab}
           players={activeBucket.players}
           selection={activeSelection}
-          sportType={sportType}
+          sport={sport}
           onToggleState={(playerId, state) => togglePlayerState(activeTab, playerId, state)}
           onSetPosition={(playerId, position) => setPlayerPosition(activeTab, playerId, position)}
         />

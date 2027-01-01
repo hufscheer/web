@@ -73,14 +73,14 @@ const MatchCard = ({
   round,
   thirdPlace,
   leagueId,
-  sportType,
+  sport,
 }: {
   match: BracketMatch;
   game: Game | undefined;
   round: number;
   thirdPlace: boolean;
   leagueId: number;
-  sportType: SportType;
+  sport: SportType;
 }) => {
   const decided = match.winnerTeamId !== null;
   const live = match.gameState === 'PLAYING';
@@ -154,7 +154,7 @@ const MatchCard = ({
     </div>
   );
 
-  const href = match.gameId ? routes.gameTimeline(leagueId, match.gameId, sportType) : toCreate;
+  const href = match.gameId ? routes.gameTimeline(leagueId, match.gameId, sport) : toCreate;
 
   if (!href) return <div className="w-full">{body}</div>;
 
@@ -205,12 +205,12 @@ export const BracketView = ({
   bracket,
   games,
   leagueId,
-  sportType,
+  sport,
 }: {
   bracket: Bracket;
   games: Game[];
   leagueId: number;
-  sportType: SportType;
+  sport: SportType;
 }) => {
   const rounds = [...bracket.rounds]
     .sort((a, b) => b.round - a.round)
@@ -246,7 +246,7 @@ export const BracketView = ({
                       round={round.round}
                       thirdPlace={false}
                       leagueId={leagueId}
-                      sportType={sportType}
+                      sport={sport}
                     />
                   </div>
                 ))}
@@ -308,7 +308,7 @@ export const BracketView = ({
                   round={2}
                   thirdPlace
                   leagueId={leagueId}
-                  sportType={sportType}
+                  sport={sport}
                 />
               </div>
             </RoundColumn>

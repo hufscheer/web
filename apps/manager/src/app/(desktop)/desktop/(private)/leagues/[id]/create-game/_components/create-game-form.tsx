@@ -295,7 +295,7 @@ export const CreateGameForm = ({
           {([0, 1] as Side[]).map((side) => (
             <LineupPanel
               key={side}
-              sportType={league.sportType}
+              sport={league.sportType}
               teamName={teamName(side)}
               teamColor={TEAM_COLORS[side]}
               lineup={lineups[side]}

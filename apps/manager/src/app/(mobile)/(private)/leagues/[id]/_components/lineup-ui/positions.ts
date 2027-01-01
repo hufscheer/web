@@ -20,11 +20,9 @@ export const POSITION_GROUPS_BY_SPORT = {
 } satisfies Record<SportType, PositionGroup[]>;
 
 export const findGroupBySub = (
-  sportType: SportType,
+  sport: SportType,
   value: string | null,
 ): PositionGroup | undefined => {
   if (!value) return undefined;
-  return POSITION_GROUPS_BY_SPORT[sportType].find(
-    (g) => g.code === value || g.subs.includes(value),
-  );
+  return POSITION_GROUPS_BY_SPORT[sport].find((g) => g.code === value || g.subs.includes(value));
 };

@@ -27,13 +27,13 @@ export const routes = {
     if (prefill.thirdPlace) query.set('thirdPlace', '1');
     return `${path}?${query}`;
   },
-  game: (leagueId: number, gameId: number, sportType: SportType) =>
-    `${BASE}/leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}`,
+  game: (leagueId: number, gameId: number, sport: SportType) =>
+    `${BASE}/leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}`,
   /** 경기 수정 화면의 라인업 구역 */
-  gameLineup: (leagueId: number, gameId: number, sportType: SportType) =>
-    `${BASE}/leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}#lineup`,
-  gameTimeline: (leagueId: number, gameId: number, sportType: SportType) =>
-    `${BASE}/leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/timeline`,
+  gameLineup: (leagueId: number, gameId: number, sport: SportType) =>
+    `${BASE}/leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}#lineup`,
+  gameTimeline: (leagueId: number, gameId: number, sport: SportType) =>
+    `${BASE}/leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}/timeline`,
   gameTimelineOf: (game: Game) =>
     `${BASE}/leagues/${game.leagueId}/${SPORTS[game.sportType].slug}/${game.gameId}/timeline`,
   teams: (sport: SportType = DEFAULT_SPORT) => `${BASE}/teams/${SPORTS[sport].slug}`,
@@ -44,6 +44,6 @@ export const routes = {
   player: (playerId: number) => `${BASE}/players/${playerId}`,
   cheertalks: `${BASE}/cheertalks`,
   leagueCheertalks: (leagueId: number) => `${BASE}/leagues/${leagueId}/cheertalks`,
-  gameCheertalks: (leagueId: number, gameId: number, sportType: SportType) =>
-    `${BASE}/leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/cheertalks`,
+  gameCheertalks: (leagueId: number, gameId: number, sport: SportType) =>
+    `${BASE}/leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}/cheertalks`,
 };

@@ -17,11 +17,11 @@ import { parseHTTPError } from '~/utils/http-error';
 export const TeamDeleteButton = ({
   teamId,
   teamName,
-  sportType,
+  sport,
 }: {
   teamId: number;
   teamName: string;
-  sportType: SportType;
+  sport: SportType;
 }) => {
   const router = useRouter();
   const { toasts, pushError } = useToasts();
@@ -33,7 +33,7 @@ export const TeamDeleteButton = ({
     deleteTeam(
       { id: teamId },
       {
-        onSuccess: () => router.push(routes.teams(sportType)),
+        onSuccess: () => router.push(routes.teams(sport)),
         onError: (error) => {
           pushError(parseHTTPError(error, '팀을 삭제하지 못했어요.'));
           setOpen(false);

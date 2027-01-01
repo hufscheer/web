@@ -25,7 +25,7 @@ type GameHeaderProps = {
 const GameHeader = ({
   leagueId,
   id: gameId,
-  sportType,
+  sportType: sport,
   gameQuarter,
   state,
   startTime,
@@ -36,7 +36,7 @@ const GameHeader = ({
         {state ? stateOptions[state] : gameQuarter?.label}
       </Badge>
       <Typography className="center-y" color="var(--color-neutral-500)" fontSize={14} asChild>
-        <Link href={`/${routes.game(leagueId, gameId, sportType)}`}>
+        <Link href={`/${routes.game(leagueId, gameId, sport)}`}>
           {formatTime(startTime, { format: 'YYYY.MM.DD. HH:mm' })}
           <ChevronForwardIcon size={20} />
         </Link>
@@ -70,11 +70,11 @@ const GameTeam = ({ gameTeamName, logoImageUrl, score }: GameTeamType) => {
 type GameMenuProps = {
   leagueId: number;
   id: number;
-  sportType: SportType;
+  sport: SportType;
   state: GameStateType;
 };
 
-const GameMenu = ({ leagueId, id, sportType, state }: GameMenuProps) => {
+const GameMenu = ({ leagueId, id, sport, state }: GameMenuProps) => {
   const isFinished = state === 'FINISHED';
 
   return (
@@ -91,7 +91,7 @@ const GameMenu = ({ leagueId, id, sportType, state }: GameMenuProps) => {
             size="sm"
             color="black"
             variant="subtle"
-            render={<Link href={`/${routes.game_timeline(leagueId, id, sportType)}`} />}
+            render={<Link href={`/${routes.game_timeline(leagueId, id, sport)}`} />}
           >
             경기 진행
           </Button>
@@ -101,7 +101,7 @@ const GameMenu = ({ leagueId, id, sportType, state }: GameMenuProps) => {
             size="sm"
             color="black"
             variant="subtle"
-            render={<Link href={`/${routes.game(leagueId, id, sportType)}`} />}
+            render={<Link href={`/${routes.game(leagueId, id, sport)}`} />}
           >
             경기 정보 수정
           </Button>

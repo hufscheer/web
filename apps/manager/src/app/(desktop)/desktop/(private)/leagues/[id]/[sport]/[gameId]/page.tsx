@@ -11,12 +11,12 @@ const GameEditPage = async ({ params }: Props) => {
   const { id, sport, gameId: rawGameId } = await params;
   const leagueId = Number(id);
   const gameId = Number(rawGameId);
-  const sportType = parseSport(sport);
+  parseSport(sport);
   if (!Number.isFinite(leagueId) || !Number.isFinite(gameId)) notFound();
 
   return (
     <QueryBoundary>
-      <GameEdit leagueId={leagueId} gameId={gameId} sportType={sportType} />
+      <GameEdit leagueId={leagueId} gameId={gameId} />
     </QueryBoundary>
   );
 };

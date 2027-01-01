@@ -39,7 +39,7 @@ type TeamCreationFormProps = {
   onClose: () => void;
   onRegister: (teams: RegisteredTeam[]) => void;
   maxSelectCount: number;
-  sportType: SportType;
+  sport: SportType;
 };
 
 export const SelectTeam = ({
@@ -47,11 +47,11 @@ export const SelectTeam = ({
   onClose,
   onRegister,
   maxSelectCount,
-  sportType,
+  sport,
 }: TeamCreationFormProps) => {
   const { data: teams } = useSuspenseQuery({
     ...teamQueries.manager,
-    select: (data) => data.filter((team) => team.sportType === sportType),
+    select: (data) => data.filter((team) => team.sportType === sport),
   });
   const deferredValue = useDeferredValue(value);
 

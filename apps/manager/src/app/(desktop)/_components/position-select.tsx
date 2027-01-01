@@ -6,7 +6,7 @@ import { POSITION_GROUPS } from '~/app/(desktop)/_constants/sports';
 import { cn } from '~/utils/cn';
 
 type Props = {
-  sportType: SportType;
+  sport: SportType;
   value: string | null;
   onChange: (value: string | null) => void;
   /** 스크린 리더용 이름 */
@@ -17,7 +17,7 @@ type Props = {
 
 /** 종목별 포지션을 고르는 select. 빈 값은 미입력(null)이다 */
 export const PositionSelect = ({
-  sportType,
+  sport,
   value,
   onChange,
   label,
@@ -41,7 +41,7 @@ export const PositionSelect = ({
     )}`}
   >
     <option value="">미입력</option>
-    {POSITION_GROUPS[sportType].map(({ group, broad, items }) => (
+    {POSITION_GROUPS[sport].map(({ group, broad, items }) => (
       <optgroup key={group} label={group}>
         {broad && <option value={broad}>{broad} · 대분류</option>}
         {items.map((code) => (

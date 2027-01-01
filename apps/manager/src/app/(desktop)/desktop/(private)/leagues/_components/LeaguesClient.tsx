@@ -159,7 +159,7 @@ export default function LeaguesClient({ leagues }: { leagues: ManagerLeague[] })
                   )}
                 </td>
                 <td className={tdClass}>
-                  <SportTag sportType={league.sportType} soft />
+                  <SportTag sport={league.sportType} soft />
                 </td>
                 <td className={`${tdClass} ${wrapTdClass} font-semibold`}>{league.name}</td>
                 <td className={`${tdClass} tnum text-t7 text-[var(--color-neutral-500)]`}>

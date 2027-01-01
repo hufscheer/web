@@ -19,10 +19,10 @@ export const routes = {
   teams_sport: (sport: SportType) => `teams/${SPORTS[sport].slug}`,
   teams_create: (sport: SportType) => `teams/${SPORTS[sport].slug}/create`,
 
-  game: (leagueId: number, id: number, sportType: SportType) =>
-    `leagues/${leagueId}/${SPORTS[sportType].slug}/${id}`,
-  game_timeline: (leagueId: number, gameId: number, sportType: SportType) =>
-    `leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/timeline`,
+  game: (leagueId: number, id: number, sport: SportType) =>
+    `leagues/${leagueId}/${SPORTS[sport].slug}/${id}`,
+  game_timeline: (leagueId: number, gameId: number, sport: SportType) =>
+    `leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}/timeline`,
   game_create: (leagueId: number) => `leagues/${leagueId}/create-game`,
 
   cheertalks: 'cheertalks',
@@ -31,8 +31,8 @@ export const routes = {
   league_cheertalks: (id: number) => `leagues/${id}/cheertalks`,
   league_cheertalk_block: (id: number) => `leagues/${id}/cheertalks/blocked`,
 
-  game_cheertalks: (leagueId: number, gameId: number, sportType: SportType) =>
-    `leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/cheertalks`,
-  game_cheertalk_block: (leagueId: number, gameId: number, sportType: SportType) =>
-    `leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/cheertalks/blocked`,
+  game_cheertalks: (leagueId: number, gameId: number, sport: SportType) =>
+    `leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}/cheertalks`,
+  game_cheertalk_block: (leagueId: number, gameId: number, sport: SportType) =>
+    `leagues/${leagueId}/${SPORTS[sport].slug}/${gameId}/cheertalks/blocked`,
 } as const;

@@ -28,7 +28,7 @@ const Page = () => {
   const searchParams = useSearchParams();
   const edit = searchParams.get('edit') === 'true';
 
-  const sportType = useSport();
+  const sport = useSport();
 
   return (
     <>
@@ -45,13 +45,13 @@ const Page = () => {
             }
             clientOnly
           >
-            <TeamList edit={edit} sportType={sportType} />
+            <TeamList edit={edit} />
           </Suspense>
         </QueryErrorBoundary>
 
         <div className="fixed bottom-5 ml-5 w-full max-w-[calc(min(var(--app-max-width),100%)-40px)] gap-0.5">
           <Button
-            render={<Link href={`/${routes.teams_create(sportType)}`} />}
+            render={<Link href={`/${routes.teams_create(sport)}`} />}
             variant="subtle"
             color="black"
             size="lg"

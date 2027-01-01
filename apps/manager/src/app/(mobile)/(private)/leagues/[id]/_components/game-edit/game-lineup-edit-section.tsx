@@ -307,7 +307,7 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
           key={activeTab}
           players={activeTeamPlayers}
           selection={activeSelection}
-          sportType={league.sportType}
+          sport={league.sportType}
           showPosition
           onToggleState={(playerId, state) => handlePlayerSelection(activeTab, playerId, state)}
           onSetPosition={(playerId, position) => {

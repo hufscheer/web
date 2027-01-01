@@ -13,11 +13,11 @@ import { RosterAssistant } from '~/app/(desktop)/desktop/(private)/teams/_compon
 /** 서버의 /nl/process·/nl/execute 는 그 팀이 이 대회 소속인지 확인한다. 그래서 참가 팀에서만 연다 */
 export const RosterLauncher = ({
   leagueId,
-  sportType,
+  sport,
   teams,
 }: {
   leagueId: number;
-  sportType: SportType;
+  sport: SportType;
   teams: LeagueTeamType[];
 }) => {
   const [openFor, setOpenFor] = useState<LeagueTeamType | null>(null);
@@ -71,7 +71,7 @@ export const RosterLauncher = ({
             leagueId,
             teamId: openFor.teamId,
             teamName: openFor.teamName,
-            sportType,
+            sportType: sport,
           }}
           onClose={() => setOpenFor(null)}
           onDone={push}

@@ -47,7 +47,7 @@ const LeagueInfoRoot = ({ children }: { children: ReactNode }) => {
 
 type SportSelectProps = {
   value: SportType;
-  onChange: (sportType: SportType) => void;
+  onChange: (sport: SportType) => void;
   disabled?: boolean;
 };
 

@@ -3,14 +3,13 @@
 import { useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 
-import type { SportType } from '~/api';
-
 import { gameQueries, leagueQueries } from '~/api';
 import { NotFoundState } from '~/app/(desktop)/_components/error-state';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { toGame } from '~/app/(desktop)/_utils/convert';
+import { useSport } from '~/hooks/useSport';
 
 import { GameEditForm } from './game-edit-form';
 import { LineupEditor } from './lineup-editor';
@@ -18,10 +17,10 @@ import { LineupEditor } from './lineup-editor';
 type Props = {
   leagueId: number;
   gameId: number;
-  sportType: SportType;
 };
 
-export const GameEdit = ({ leagueId, gameId, sportType }: Props) => {
+export const GameEdit = ({ leagueId, gameId }: Props) => {
+  const sport = useSport();
   const [{ data: detail }, { data: league }, { data: lineups }, { data: playing }] =
     useSuspenseQueries({
       queries: [
@@ -35,7 +34,7 @@ export const GameEdit = ({ leagueId, gameId, sportType }: Props) => {
   // 주소의 대회와 경기의 대회가 다르면 다른 대회의 라운드 설정으로 수정하게 된다
   if (detail.leagueId !== leagueId) return <NotFoundState />;
 
-  const game = toGame(detail, sportType);
+  const game = toGame(detail, sport);
 
   return (
     <div className="flex flex-col">
@@ -43,7 +42,7 @@ export const GameEdit = ({ leagueId, gameId, sportType }: Props) => {
         title={game.gameName || '경기 수정'}
         breadcrumb={['대회 관리', { label: game.leagueName, href: routes.league(game.leagueId) }]}
         actions={
-          <Link href={routes.gameTimeline(game.leagueId, game.gameId, sportType)}>
+          <Link href={routes.gameTimeline(game.leagueId, game.gameId, sport)}>
             <Button size="md" color="black" variant="outline">
               경기 진행
             </Button>

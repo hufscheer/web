@@ -37,7 +37,7 @@ type Props = {
   teamName?: string;
   teamUnit?: string;
   teamColor?: string;
-  sportType?: SportType;
+  sport?: SportType;
   logoImageUrl?: string | File;
   children?: React.ReactNode;
 };
@@ -58,7 +58,7 @@ export const AddPlayerBottomSheet = ({
   teamName,
   teamUnit = '',
   teamColor = '',
-  sportType,
+  sport,
   logoImageUrl = '',
   children,
 }: Props) => {
@@ -267,7 +267,7 @@ export const AddPlayerBottomSheet = ({
       return;
     }
 
-    if (!sportType) return;
+    if (!sport) return;
 
     if (!logoImageUrl) {
       setDisplayMessages((prev) => [
@@ -299,7 +299,7 @@ export const AddPlayerBottomSheet = ({
         unit: teamUnit,
         teamColor,
         logoImageUrl: imageUrl,
-        sportType,
+        sportType: sport,
       },
       players: finalPlayers,
     };
@@ -324,7 +324,7 @@ export const AddPlayerBottomSheet = ({
           setIsClosing(false);
           setDisplayMessages([]);
           onOpenChange(false);
-          router.push(`/${routes.teams_sport(sportType)}`);
+          router.push(`/${routes.teams_sport(sport)}`);
         }, 500);
       },
       onError: (error) => {
@@ -349,7 +349,7 @@ export const AddPlayerBottomSheet = ({
     teamName,
     teamUnit,
     teamColor,
-    sportType,
+    sport,
     logoImageUrl,
     finalPlayers,
     uploadImage,

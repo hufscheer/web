@@ -6,22 +6,21 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { SportType } from '~/api';
-
 import { teamQueries } from '~/api';
 import { routes } from '~/constants/routes';
+import { useSport } from '~/hooks/useSport';
 
 import { TeamDeleteDialog } from './team-delete-dialog';
 
 type Props = {
   edit: boolean;
-  sportType: SportType;
 };
 
-export const TeamList = ({ edit, sportType }: Props) => {
+export const TeamList = ({ edit }: Props) => {
+  const sport = useSport();
   const { data } = useSuspenseQuery({
     ...teamQueries.manager,
-    select: (teams) => teams.filter((team) => team.sportType === sportType),
+    select: (teams) => teams.filter((team) => team.sportType === sport),
   });
 
   return (
@@ -61,10 +60,7 @@ export const TeamList = ({ edit, sportType }: Props) => {
               </span>
             </TeamDeleteDialog>
           ) : (
-            <Link
-              className="center"
-              href={`/${routes.teams}/${sportType.toLowerCase()}/${team.id}`}
-            >
+            <Link className="center" href={`/${routes.teams_sport(sport)}/${team.id}`}>
               <ChevronForwardIcon size={24} />
             </Link>
           )}

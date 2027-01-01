@@ -11,11 +11,11 @@ type Props = {
 };
 
 const GameCheerTalksPage = async ({ params, searchParams }: Props) => {
-  const { id, sport, gameId: rawGameId } = await params;
+  const { id, sport: slug, gameId: rawGameId } = await params;
   const { filter } = await searchParams;
   const leagueId = Number(id);
   const gameId = Number(rawGameId);
-  const sportType = parseSport(sport);
+  const sport = parseSport(slug);
   if (!Number.isInteger(leagueId) || !Number.isInteger(gameId)) notFound();
 
   return (
@@ -23,7 +23,7 @@ const GameCheerTalksPage = async ({ params, searchParams }: Props) => {
       <GameCheerTalks
         leagueId={leagueId}
         gameId={gameId}
-        sportType={sportType}
+        sport={sport}
         initialFilter={parseCheerTalkFilter(filter)}
       />
     </QueryBoundary>

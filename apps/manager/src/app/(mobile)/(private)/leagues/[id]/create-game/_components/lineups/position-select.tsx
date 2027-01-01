@@ -9,7 +9,7 @@ import type { SportType } from '~/api';
 import { POSITION_GROUPS_BY_SPORT } from '~/app/(mobile)/(private)/leagues/[id]/_components/lineup-ui/positions';
 
 type Props = {
-  sportType: SportType;
+  sport: SportType;
   value: string | null;
   disabled?: boolean;
   onSelect: (position: string | null) => void;
@@ -19,8 +19,8 @@ type Props = {
  * Grouped Select alternative — Base UI Select with per-group header rows.
  * Native-feeling keyboard nav + compact vertical list.
  */
-export const PositionSelect = ({ sportType, value, disabled, onSelect }: Props) => {
-  const groups = POSITION_GROUPS_BY_SPORT[sportType];
+export const PositionSelect = ({ sport, value, disabled, onSelect }: Props) => {
+  const groups = POSITION_GROUPS_BY_SPORT[sport];
 
   return (
     <SelectPrimitives.Root value={value} onValueChange={onSelect} disabled={disabled}>

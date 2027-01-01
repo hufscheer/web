@@ -162,7 +162,7 @@ const LeagueRegister = ({ onPrev, round, leagueInfoForm, initialTeams = [], onSu
                   value={value}
                   onRegister={handleRegisterTeam}
                   maxSelectCount={maxTeams - registeredTeams.length}
-                  sportType={leagueInfoForm.sportType}
+                  sport={leagueInfoForm.sportType}
                 />
               </Suspense>
             </QueryErrorBoundary>

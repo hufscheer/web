@@ -34,7 +34,7 @@ export const LeagueCreateForm = () => {
   const { mutate: createLeague, isPending: pending } = useMutation(leagueMutations.create());
 
   const [name, setName] = useState('');
-  const [sportType, setSportType] = useState<SportType>(DEFAULT_SPORT);
+  const [sport, setSport] = useState<SportType>(DEFAULT_SPORT);
   const [startAt, setStartAt] = useState('');
   const [endAt, setEndAt] = useState('');
   const [maxRound, setMaxRound] = useState(100);
@@ -46,7 +46,7 @@ export const LeagueCreateForm = () => {
 
   // 3·4위전은 준결승에서 진 두 팀이 겨루므로 4강 이상인 대회에만 열어 준다
   const thirdPlaceAllowed = maxRound >= 4;
-  const candidates = teams.filter((team) => team.sportType === sportType);
+  const candidates = teams.filter((team) => team.sportType === sport);
   const needle = keyword.trim().toLowerCase();
   // 검색은 보이는 목록만 거른다. 선택(selected)은 그대로 둔다
   const visibleTeams = needle
@@ -59,7 +59,7 @@ export const LeagueCreateForm = () => {
   const invalid = !name.trim() || !startAt || !endAt || startAt > endAt;
 
   const pickSport = (next: SportType) => {
-    setSportType(next);
+    setSport(next);
     // 종목이 다른 팀은 서버가 400 을 준다. 바꿀 때 선택을 비운다
     setSelected([]);
   };
@@ -81,7 +81,7 @@ export const LeagueCreateForm = () => {
     createLeague(
       {
         name: name.trim(),
-        sportType,
+        sportType: sport,
         maxRound,
         startAt: `${startAt}T00:00:00`,
         // 종료일은 그날 끝까지다. 00:00 이면 마지막 날 0시에 대회가 종료로 바뀐다
@@ -106,20 +106,20 @@ export const LeagueCreateForm = () => {
         <FormCard title="기본 정보" className="w-[560px] shrink-0">
           <Field label="종목">
             <div className="flex gap-1.5">
-              {SPORT_TYPES.map((sport) => (
+              {SPORT_TYPES.map((option) => (
                 <button
-                  key={sport}
+                  key={option}
                   type="button"
-                  aria-pressed={sportType === sport}
-                  onClick={() => pickSport(sport)}
+                  aria-pressed={sport === option}
+                  onClick={() => pickSport(option)}
                   className={cn(
                     'text-t6 h-8 rounded-[var(--radius-control)] border px-3 font-medium transition-colors',
-                    sportType === sport
+                    sport === option
                       ? 'border-[var(--color-neutral-900)] bg-[var(--color-neutral-900)] text-white'
                       : 'border-[var(--color-greyscale-50)] bg-[var(--color-canvas)] text-[var(--color-neutral-600)] hover:bg-[var(--color-greyscale-25)]',
                   )}
                 >
-                  {`${SPORTS[sport].emoji} ${SPORTS[sport].label}`}
+                  {`${SPORTS[option].emoji} ${SPORTS[option].label}`}
                 </button>
               ))}
             </div>
@@ -198,7 +198,7 @@ export const LeagueCreateForm = () => {
           )}
           {candidates.length === 0 ? (
             <p className="text-t6 px-6 py-12 text-center text-[var(--color-neutral-400)]">
-              {SPORTS[sportType].label} 팀이 없어요.
+              {SPORTS[sport].label} 팀이 없어요.
             </p>
           ) : visibleTeams.length === 0 ? (
             <p className="text-t6 px-6 py-12 text-center text-[var(--color-neutral-400)]">

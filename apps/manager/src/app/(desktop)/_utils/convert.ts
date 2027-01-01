@@ -49,12 +49,12 @@ export const toGameTeams = (teams: GameTeamType[] | null | undefined): [GameTeam
   return [toGameTeam(sorted[0], 0), toGameTeam(sorted[1], 1)];
 };
 
-export const toGame = (game: GameDetailType, sportType: SportType): Game => ({
+export const toGame = (game: GameDetailType, sport: SportType): Game => ({
   gameId: game.gameId,
   leagueId: game.leagueId,
   leagueName: game.leagueName,
   gameName: game.gameName,
-  sportType,
+  sportType: sport,
   state: game.state,
   round: game.round,
   thirdPlaceMatch: game.thirdPlaceMatch,
@@ -217,7 +217,7 @@ const ownGoalScore = (record: AnyRecord) =>
 
 export const toTimeline = (
   timeline: TimelineResponseType | undefined,
-  sportType: SportType,
+  sport: SportType,
 ): TimelineRecord[] =>
   (timeline?.timelines ?? []).flatMap((group) =>
     (group.records ?? []).map((record) => {
@@ -232,7 +232,7 @@ export const toTimeline = (
         gameTeamId: record.gameTeamId,
         ...recordCopy({
           type: record.type,
-          sportType,
+          sportType: sport,
           player: record.playerName,
           assist: record.scoreRecord?.assistPlayerName,
           score: record.scoreRecord?.score,

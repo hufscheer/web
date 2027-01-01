@@ -21,7 +21,7 @@ export const SportIcon = ({
   return <BaseSportIcon sport={sport} size={size} className={cls} style={style} />;
 };
 
-export const SportTag = ({ sportType, soft }: { sportType: SportType; soft?: boolean }) => (
+export const SportTag = ({ sport, soft }: { sport: SportType; soft?: boolean }) => (
   <span
     className={
       soft
@@ -29,11 +29,11 @@ export const SportTag = ({ sportType, soft }: { sportType: SportType; soft?: boo
         : 'inline-flex items-center gap-1.5 font-medium'
     }
     style={{
-      color: SPORT_COLOR[sportType],
-      ...(soft ? { backgroundColor: SPORT_COLOR_SOFT[sportType] } : {}),
+      color: SPORT_COLOR[sport],
+      ...(soft ? { backgroundColor: SPORT_COLOR_SOFT[sport] } : {}),
     }}
   >
-    <SportIcon sport={sportType} size={13} colored />
-    {SPORTS[sportType].label}
+    <SportIcon sport={sport} size={13} colored />
+    {SPORTS[sport].label}
   </span>
 );

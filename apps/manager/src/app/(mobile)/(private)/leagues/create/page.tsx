@@ -65,7 +65,7 @@ const Page = () => {
               <LeagueInfo>
                 <LeagueInfo.SportSelect
                   value={form.sportType}
-                  onChange={(sportType) => handleFormChange({ sportType })}
+                  onChange={(sport) => handleFormChange({ sportType: sport })}
                 />
                 <LeagueInfo.Fields form={form} onChange={handleFormChange} />
                 <LeagueInfo.Actions onNext={goNext} isFormValid={isFormValid} />

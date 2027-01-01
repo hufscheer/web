@@ -9,13 +9,13 @@ type Props = { params: Promise<{ sport: string; id: string }> };
 
 const TeamEditPage = async ({ params }: Props) => {
   const { sport, id } = await params;
-  const sportType = parseSport(sport);
+  parseSport(sport);
   const teamId = Number(id);
   if (!Number.isFinite(teamId)) notFound();
 
   return (
     <QueryBoundary>
-      <TeamEdit teamId={teamId} sportType={sportType} />
+      <TeamEdit teamId={teamId} />
     </QueryBoundary>
   );
 };

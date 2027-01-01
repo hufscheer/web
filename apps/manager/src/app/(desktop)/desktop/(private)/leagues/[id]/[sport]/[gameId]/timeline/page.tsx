@@ -12,12 +12,12 @@ type Props = {
 const Page = async ({ params }: Props) => {
   const { sport, gameId: rawGameId } = await params;
   const gameId = Number(rawGameId);
-  const sportType = parseSport(sport);
+  parseSport(sport);
   if (Number.isNaN(gameId)) notFound();
 
   return (
     <QueryBoundary>
-      <GameConsole key={gameId} gameId={gameId} sportType={sportType} />
+      <GameConsole key={gameId} gameId={gameId} />
     </QueryBoundary>
   );
 };

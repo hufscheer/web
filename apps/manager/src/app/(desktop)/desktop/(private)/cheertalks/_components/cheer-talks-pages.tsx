@@ -54,19 +54,19 @@ export const LeagueCheerTalks = ({
 export const GameCheerTalks = ({
   leagueId,
   gameId,
-  sportType,
+  sport,
   initialFilter,
 }: {
   leagueId: number;
   gameId: number;
-  sportType: SportType;
+  sport: SportType;
   initialFilter?: Filter;
 }) => {
   const [{ data: league }, { data: game }] = useSuspenseQueries({
     queries: [leagueQueries.detail({ leagueId }), gameQueries.detail({ gameId })],
   });
 
-  const gameRow = toGame(game, sportType);
+  const gameRow = toGame(game, sport);
 
   return (
     <CheerTalksClient
