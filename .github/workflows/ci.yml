@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - pnpm lint && pnpm lint:repo
+          - pnpm lint
           - pnpm typecheck
           - pnpm test:run
     steps:

@@ -92,25 +92,24 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 | dev 서버 | `pnpm dev:manager`, `pnpm dev:spectator` |
 | 린트 (타입 인지 규칙 포함) | `pnpm lint` (앱 하나만: `pnpm turbo lint --filter=manager -- --type-aware`) |
 | 린트 자동 수정, 포맷 | `pnpm lint:fix`, `pnpm format` |
-| 레포 규칙 검사 | `pnpm lint:repo` |
 | 타입 검사 | `pnpm typecheck` |
 | 단위 테스트 | `pnpm test:run` |
 
 ### Pre-commit 체크리스트
 
-- `pnpm lint`, `pnpm lint:repo`, `pnpm typecheck`, `pnpm test:run`이 모두 통과하는가.
+- `pnpm lint`, `pnpm typecheck`, `pnpm test:run`이 모두 통과하는가.
 - 공유 패키지를 수정했다면 spectator와 manager 양쪽 영향을 확인했는가.
 - UI를 바꿨다면 실제 화면을 눈으로 확인했는가. spectator와 manager 모바일은 모바일 폭에서, manager 데스크톱은 `/desktop`에서 본다.
 
 ### 규칙과 강제 수단
 
-CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm typecheck`, `pnpm test:run`을 실행한다. 커밋 훅은 스테이징된 파일에 oxlint와 oxfmt만 돌리므로, 처리하지 않은 Promise 같은 타입 인지 규칙은 `pnpm lint`와 CI에서만 걸린다. CI는 포맷을 검사하지 않는다.
+CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm typecheck`, `pnpm test:run`을 실행한다. 커밋 훅은 스테이징된 파일에 oxlint와 oxfmt만 돌리므로, 처리하지 않은 Promise 같은 타입 인지 규칙은 `pnpm lint`와 CI에서만 걸린다. CI는 포맷을 검사하지 않는다.
 
 | 규칙 | 강제 수단 |
 | --- | --- |
-| spectator 종목 트리(`apps/spectator/src/app/org/[orgId]/<sport>/`)에는 종목별 파일만 둔다. 모든 종목에서 똑같은 코드는 `apps/spectator/src/app/org/[orgId]/_components/`(또는 `_hooks/`)에 둔다. | `scripts/check-sport-duplicates.mjs` (`pnpm lint:repo`, lint-staged, CI) |
-| 화면에서 종목 이름을 비교하지 않는다(`sportType === 'SOCCER'`, `isBasketball`). 값 차이는 `satisfies Record<SportType, …>` 설정에, UI·동작 차이는 종목별 컴포넌트에 두고 설정에서 고른다. 서버 값으로 구분되면 `record.type`으로 분기한다. `[sport]`의 `page.tsx`는 파라미터 검증과 조립만 한다. 새 코드에 적용하며, 기존 위반은 [#664](https://github.com/hufscheer/web/issues/664)에서 고친다. | `Record`에서 빠진 종목은 `pnpm typecheck` (CI). 종목 이름 비교와 page 역할은 아직 잡는 도구가 없어 리뷰에서 확인(비교 검사는 #664에서 추가 예정). |
-| `src/api/<도메인>/types.ts`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
+| spectator에서 종목별 차이는 [`.claude/rules/sport.md`](.claude/rules/sport.md)에 정한 설정에 두고, 화면에서 종목 이름을 비교하지 않는다. | 비교는 oxlint `hcc/no-sport-comparison`, 설정에서 빠진 종목은 `pnpm typecheck` (CI) |
+| manager에서도 새 코드는 종목 이름을 비교하지 않는다(`sportType === 'SOCCER'`, `isBasketball`). 값 차이는 `satisfies Record<SportType, …>` 설정에, UI·동작 차이는 종목별 컴포넌트에 두고 설정에서 고른다. 서버 값으로 구분되면 `record.type`으로 분기한다. `[sport]`의 `page.tsx`는 파라미터 검증과 조립만 한다. 기존 위반은 [#664](https://github.com/hufscheer/web/issues/664)에서 고친다. | `Record`에서 빠진 종목은 `pnpm typecheck` (CI). 종목 이름 비교는 기존 위반을 고칠 때까지 리뷰에서 확인. |
+| `src/api/<도메인>/types.ts`의 필드 이름을 바꾸면 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
 | spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 조직 화면용 `routes.*` 헬퍼는 타입으로 `orgId`를 요구한다. 리터럴 사용은 리뷰에서 확인. |
 | 앱에서는 `ky`를 직접 import하지 않고, API 코드는 `~/api`에서만 가져온다([`.claude/rules/api-usage.md`](.claude/rules/api-usage.md)). | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
 | `Suspense`에는 `fallback`을 주고, 한 함수에서 `useSuspenseQuery`를 이어 부르지 않는다. mutation 정의를 펼친 뒤 `onSuccess`를 덮어쓰지 않는다. | oxlint `hcc/*` (`scripts/oxlint-plugin-hcc.mjs`, `pnpm lint`, CI) |
@@ -128,5 +127,6 @@ CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm 
 - API 정의 규칙: [`.claude/rules/api.md`](.claude/rules/api.md)
 - API 사용 규칙: [`.claude/rules/api-usage.md`](.claude/rules/api-usage.md)
 - 로딩과 오류 UI 규칙: [`.claude/rules/async-ui.md`](.claude/rules/async-ui.md)
+- 종목별 차이 처리 규칙(spectator): [`.claude/rules/sport.md`](.claude/rules/sport.md)
 - 화면 변경을 dev API로 확인할 때: `.claude/skills/`의 `verify-manager`, `verify-spectator`
 - 디자인·Next.js·React 성능 작업: `.agents/skills/`의 해당 skill을 먼저 읽는다.

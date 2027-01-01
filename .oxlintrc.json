@@ -95,6 +95,12 @@
       }
     },
     {
+      "files": ["apps/spectator/**"],
+      "rules": {
+        "hcc/no-sport-comparison": "error"
+      }
+    },
+    {
       "files": ["apps/*/src/api/**"],
       "rules": {
         "eslint/no-restricted-imports": [

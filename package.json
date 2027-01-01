@@ -12,7 +12,6 @@
     "format": "turbo format",
     "lint": "turbo lint -- --type-aware",
     "lint:fix": "turbo lint:fix",
-    "lint:repo": "node scripts/check-sport-duplicates.mjs",
     "prepare": "husky",
     "test:run": "turbo test:run",
     "typecheck": "turbo typecheck"
@@ -34,9 +33,6 @@
     ],
     "*.{json,yml}": [
       "oxfmt"
-    ],
-    "apps/spectator/src/app/org/**/*.{ts,tsx}": [
-      "pnpm lint:repo"
     ]
   },
   "engines": {

@@ -96,6 +96,31 @@ const suspenseFallback = {
   }),
 };
 
+const SPORT_NAMES = new Set(['SOCCER', 'BASKETBALL', 'soccer', 'basketball']);
+const EQUALITY_OPERATORS = new Set(['===', '!==', '==', '!=']);
+
+/** 종목을 비교하면 새 종목이 조용히 다른 종목으로 처리된다. `Record` 설정은 누락을 컴파일 오류로 알려 준다. */
+const noSportComparison = {
+  create: (context) => {
+    const report = (node) =>
+      context.report({
+        node,
+        message:
+          "종목 이름을 비교하지 말고 'SPORTS[sport]', 'SPORT_UI[sport]' 같은 설정에서 꺼내 쓰세요. .claude/rules/sport.md 참고.",
+      });
+
+    return {
+      BinaryExpression(node) {
+        if (!EQUALITY_OPERATORS.has(node.operator)) return;
+        if ([node.left, node.right].some(({ value }) => SPORT_NAMES.has(value))) report(node);
+      },
+      SwitchCase(node) {
+        if (SPORT_NAMES.has(node.test?.value)) report(node);
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: 'hcc' },
   rules: {
@@ -103,5 +128,6 @@ export default {
     'no-serial-suspense': noSerialSuspense,
     'no-on-success-override': noOnSuccessOverride,
     'suspense-fallback': suspenseFallback,
+    'no-sport-comparison': noSportComparison,
   },
 };
