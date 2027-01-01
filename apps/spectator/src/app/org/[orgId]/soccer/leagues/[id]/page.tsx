@@ -9,14 +9,13 @@ import type { LeagueDetailType, LeagueTeamType } from '~/api';
 
 import { leagueQueries } from '~/api';
 import { GameCardsSkeleton } from '~/app/org/[orgId]/_components/card-list-skeleton';
+import { GameList } from '~/app/org/[orgId]/_components/leagues/game-list';
 import { RoundFilter } from '~/app/org/[orgId]/_components/leagues/round-filter';
 import { TeamFilter } from '~/app/org/[orgId]/_components/leagues/team-filter';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
-
-import { GameList } from '../_components/game-list';
 
 // 라운드와 팀 필터를 서버에서 searchParams 로 읽으므로 캐시하지 않고 요청마다 그린다(상위 layout 의 ISR 에서 뺀다)
 export const dynamic = 'force-dynamic';

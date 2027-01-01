@@ -8,7 +8,7 @@ The league page (`/leagues/<id>`) shows one league's games by round. The user pi
 - `league-teams` team buttons toggle `?teams=<leagueTeamId>,...`.
 - `league-bracket` `대진표 보기` opens a `대진표` sheet when the league has a bracket; fallback `대진표 이미지를 준비 중입니다.`
 - `league-games` game cards link to `/games/<id>`.
-- `league-empty` basketball with a filter that matches nothing: `선택한 팀의 경기 데이터가 없어요`.
+- `league-empty` a filter that matches nothing: `선택한 팀의 경기 데이터가 없어요`.
 
 ## How to get to it (user POV)
 

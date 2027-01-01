@@ -6,12 +6,11 @@ import { dehydrate, HydrationBoundary, noop } from '@tanstack/react-query';
 import { redirect } from 'next/navigation';
 
 import { leagueQueries } from '~/api';
+import { RecentTab } from '~/app/org/[orgId]/_components/home/recent-tab';
 import { RecentTabSkeleton } from '~/app/org/[orgId]/_components/home/recent-tab-skeleton';
 import { InstallGuidePopup } from '~/app/org/[orgId]/_components/install-guide-popup';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
-
-import { RecentTab } from './_components/tab';
 
 export const metadata: Metadata = { title: '홈' };
 
@@ -36,7 +35,7 @@ export default async function Page({ params }: Props) {
         <HydrationBoundary state={dehydrate(qc)}>
           <Suspense fallback={<RecentTabSkeleton />}>
             <div className="flex flex-1 px-5">
-              <RecentTab />
+              <RecentTab sport={SPORT_TYPE} />
             </div>
           </Suspense>
         </HydrationBoundary>

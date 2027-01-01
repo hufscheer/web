@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import { Suspense } from '@suspensive/react';
 
 import { LeagueListSkeleton } from '~/app/org/[orgId]/_components/card-list-skeleton';
+import { LeagueCardList } from '~/app/org/[orgId]/_components/previous/league-card-list';
 import { YearFilter } from '~/app/org/[orgId]/_components/previous/year-filter';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
-
-import { LeagueCardList } from './_components/league-card-list';
+import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 
 export const metadata: Metadata = { title: '대회' };
 
@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: PageProps) {
       <div className="column flex-1 px-5">
         <QueryErrorBoundary>
           <Suspense clientOnly fallback={<LeagueListSkeleton />}>
-            <LeagueCardList year={selectedYear} />
+            <LeagueCardList year={selectedYear} sport={SPORT_TYPE} />
           </Suspense>
         </QueryErrorBoundary>
       </div>

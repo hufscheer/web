@@ -1,9 +1,9 @@
-import { BasketballIcon } from '@hcc/icons';
 import { tokens, Typography } from '@hcc/ui';
 
 import type { TopScorerType, SportType } from '~/api';
 
-import { getSportScoreUnit } from '~/utils/sport-route';
+import { BALL_ICON } from '~/app/org/[orgId]/_components/ball-icon';
+import { SPORT_META } from '~/utils/sport-route';
 
 interface ScoreListProps {
   scorers: TopScorerType[];
@@ -14,7 +14,8 @@ interface ScoreListProps {
 export const ScoreList = ({ scorers, sport, limit = 3 }: ScoreListProps) => {
   if (!scorers) return null;
 
-  const scoreUnit = getSportScoreUnit(sport);
+  const { scoreUnit } = SPORT_META[sport];
+  const BallIcon = BALL_ICON[sport];
 
   return (
     <div className="mt-2 column gap-1">
@@ -26,7 +27,7 @@ export const ScoreList = ({ scorers, sport, limit = 3 }: ScoreListProps) => {
       {scorers.slice(0, limit).map((player) => (
         <div key={player.playerId} className="row-between">
           <div className="flex items-center gap-1">
-            <BasketballIcon size={14} />
+            <BallIcon size={14} />
             <Typography color={tokens.color.neutral[700]} fontSize={13} weight="medium">
               {player.playerName}
             </Typography>

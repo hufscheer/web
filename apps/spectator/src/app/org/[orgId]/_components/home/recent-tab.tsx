@@ -12,28 +12,26 @@ import type { GameListType, SportType } from '~/api';
 
 import { leagueQueries } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
-import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 import { useTracker } from '~/hooks/useTracker';
 
-export const RecentTab = () => {
+export const RecentTab = ({ sport }: { sport: SportType }) => {
   const { organizationId } = useOrganizationId();
   const { data: recentGames } = useSuspenseQuery(
     leagueQueries.recentGames({
-      sportType: SPORT_TYPE,
+      sportType: sport,
       organizationId,
     }),
   );
 
   const displayedLeagues = recentGames.filter(
     (league) =>
-      league.sportType === SPORT_TYPE &&
-      ['BEFORE_START', 'IN_PROGRESS'].includes(league.leagueProgress),
+      league.sportType === sport && ['BEFORE_START', 'IN_PROGRESS'].includes(league.leagueProgress),
   );
 
-  if (displayedLeagues.length === 0) return <EmptyLeague sport={SPORT_TYPE} />;
+  if (displayedLeagues.length === 0) return <EmptyLeague sport={sport} />;
 
   return (
     <div className="column w-full gap-3">
@@ -44,7 +42,7 @@ export const RecentTab = () => {
           leagueName={league.leagueName}
           games={league.games}
           organizationId={organizationId}
-          sport={SPORT_TYPE}
+          sport={sport}
         />
       ))}
     </div>

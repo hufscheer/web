@@ -3,14 +3,20 @@
 import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import type { SportType } from '~/api';
+
 import { gameQueries } from '~/api';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
+import { GAME_SPORT_UI } from '~/app/org/[orgId]/_components/game/game-sport-ui';
+import { cn } from '~/utils/cn';
 
 type Props = {
   gameId: number;
+  sport: SportType;
 };
 
-export const Banner = ({ gameId }: Props) => {
+export const Banner = ({ gameId, sport }: Props) => {
+  const { BannerDetail } = GAME_SPORT_UI[sport];
   const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const [homeTeam, awayTeam] = data.gameTeams;
 
@@ -24,6 +30,8 @@ export const Banner = ({ gameId }: Props) => {
           gameState={data.state}
           quarter={data.gameQuarter.label}
         />
+
+        {BannerDetail && <BannerDetail gameId={gameId} />}
       </div>
     </>
   );
@@ -31,10 +39,15 @@ export const Banner = ({ gameId }: Props) => {
 
 /* ----- skeleton ----- */
 
-export const BannerSkeleton = () => {
+export const BannerSkeleton = ({ sport }: Pick<Props, 'sport'>) => {
   return (
     <LoadingRegion className="animate-none" label="경기 정보 불러오는 중">
-      <Skeleton className="h-[84px] rounded-none bg-(--color-primary-100)" />
+      <Skeleton
+        className={cn(
+          'rounded-none bg-(--color-primary-100)',
+          GAME_SPORT_UI[sport].bannerSkeletonClassName,
+        )}
+      />
     </LoadingRegion>
   );
 };

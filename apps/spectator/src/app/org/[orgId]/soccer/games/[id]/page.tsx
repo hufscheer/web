@@ -10,20 +10,19 @@ import type { GameType } from '~/api';
 import { gameQueries } from '~/api';
 import { GameLiveSync } from '~/app/org/[orgId]/_components/game-live-sync';
 import { GameTabsRoot } from '~/app/org/[orgId]/_components/game-tabs-root';
+import { Banner, BannerSkeleton } from '~/app/org/[orgId]/_components/game/banner';
+import { CheerTalk } from '~/app/org/[orgId]/_components/game/cheer-talk';
 import { CheerVS, CheerVSSkeleton } from '~/app/org/[orgId]/_components/game/cheer-vs';
+import { LineupTab } from '~/app/org/[orgId]/_components/game/lineup-tab';
 import { RequireGame } from '~/app/org/[orgId]/_components/game/require-game';
 import { TabSpinner } from '~/app/org/[orgId]/_components/game/tab-spinner';
+import { TimelineTab } from '~/app/org/[orgId]/_components/game/timeline-tab';
 import { VideoTab } from '~/app/org/[orgId]/_components/game/video-tab';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
 import { Header } from '~/components/layout';
 import { TabTrigger } from '~/components/ui';
 import { routes } from '~/constants/routes';
-
-import { Banner, BannerSkeleton } from '../_components/banner';
-import { CheerTalk } from '../_components/cheer-talk';
-import { LineupTab } from '../_components/lineup-tab';
-import { TimelineTab } from '../_components/timeline-tab';
 
 type Props = {
   params: Promise<{ orgId: string; id: string }>;
@@ -52,8 +51,8 @@ const Page = async ({ params }: Props) => {
           <RequireGame gameId={id} />
         </Suspense>
 
-        <Suspense clientOnly fallback={<BannerSkeleton />}>
-          <Banner gameId={id} />
+        <Suspense clientOnly fallback={<BannerSkeleton sport={SPORT_TYPE} />}>
+          <Banner gameId={id} sport={SPORT_TYPE} />
         </Suspense>
 
         <QueryErrorBoundary message="응원 수를 불러오지 못했어요.">
@@ -102,7 +101,7 @@ const Page = async ({ params }: Props) => {
           <Tabs.Content value="timeline" className="overflow-y-auto outline-none">
             <QueryErrorBoundary message="타임라인을 불러오지 못했어요.">
               <Suspense clientOnly fallback={<TabSpinner />}>
-                <TimelineTab gameId={id} />
+                <TimelineTab gameId={id} sport={SPORT_TYPE} />
               </Suspense>
             </QueryErrorBoundary>
           </Tabs.Content>

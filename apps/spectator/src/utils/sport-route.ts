@@ -2,9 +2,10 @@ import type { SportType } from '~/api';
 
 export const DEFAULT_SPORT: SportType = 'SOCCER';
 
-export const getSportScoreUnit = (sport: SportType) => (sport === 'SOCCER' ? '골' : '점');
-
-export const getSportEmoji = (sport: SportType) => (sport === 'SOCCER' ? '⚽' : '🏀');
+export const SPORT_META = {
+  SOCCER: { scoreUnit: '골', emoji: '⚽' },
+  BASKETBALL: { scoreUnit: '점', emoji: '🏀' },
+} satisfies Record<SportType, { scoreUnit: string; emoji: string }>;
 
 export const sportToPathSegment = (sport: SportType) => sport.toLocaleLowerCase();
 

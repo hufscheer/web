@@ -1,16 +1,17 @@
 import { tokens, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
-import type { TimelineRecordType } from '~/api';
+import type { SportType, TimelineRecordType } from '~/api';
 
 import { getRecordIcon, getRecordSubtitle, getRecordTitle } from './_utils';
 
 type Props = {
   record: TimelineRecordType;
   homeTeamId: number;
+  sport: SportType;
 };
 
-export const EventRecord = ({ record, homeTeamId }: Props) => {
+export const EventRecord = ({ record, homeTeamId, sport }: Props) => {
   const isAway = record.gameTeamId !== homeTeamId;
 
   return (
@@ -23,7 +24,7 @@ export const EventRecord = ({ record, homeTeamId }: Props) => {
         weight="medium"
         lineHeight="none"
       />
-      {getRecordIcon(record)}
+      {getRecordIcon(record, sport)}
       <div className="column gap-1">
         <Typography
           color={tokens.color.neutral[900]}
@@ -39,7 +40,7 @@ export const EventRecord = ({ record, homeTeamId }: Props) => {
           weight="medium"
           lineHeight="none"
         >
-          {getRecordSubtitle(record)}
+          {getRecordSubtitle(record, sport)}
         </Typography>
       </div>
       <div

@@ -10,7 +10,6 @@ import { MatchHistory } from '~/app/org/[orgId]/_components/teams/match-history'
 import { ScorersModal } from '~/app/org/[orgId]/_components/teams/score-modal';
 import { TeamCard } from '~/app/org/[orgId]/_components/teams/team-card';
 import { TeamFilter, useTeamUnits } from '~/app/org/[orgId]/_components/teams/team-filter';
-import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 import { EmptyTeam } from './empty-team';
@@ -21,12 +20,10 @@ type ModalPayload = {
   teamId: number;
 } | null;
 
-export const TeamTab = () => {
+export const TeamTab = ({ sport }: { sport: SportType }) => {
   const { selected } = useTeamUnits();
   const { organizationId } = useOrganizationId();
   const [modal, setModal] = useState<ModalPayload>(null);
-
-  const sport: SportType = SPORT_TYPE;
 
   // TeamFilter 가 쓸 소속 목록을 팀 목록과 함께 받는다
   usePrefetchQuery(teamQueries.units({ sportType: sport, organizationId }));
@@ -51,7 +48,7 @@ export const TeamTab = () => {
             filteredData.length === 0 ? 'flex flex-1 flex-col px-5' : 'mb-5 column gap-3 px-5'
           }
         >
-          {filteredData.length === 0 && <EmptyTeam />}
+          {filteredData.length === 0 && <EmptyTeam sport={sport} />}
           {filteredData.map((team) => (
             <TeamCard key={team.teamDetail.teamId}>
               <TeamCard.Header team={team.teamDetail} />

@@ -4,17 +4,18 @@ import { SmsIcon } from '@hcc/icons';
 import { Button } from '@hcc/ui';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import { SPORT_TYPE } from '~/app/org/[orgId]/soccer/_constants';
-import { EmptyState } from '~/components/ui';
-import { replaceSportInPathname } from '~/utils/sport-route';
+import type { SportType } from '~/api';
 
-export const EmptyTeam = () => {
+import { EmptyState } from '~/components/ui';
+import { replaceSportInPathname, SPORT_META } from '~/utils/sport-route';
+
+export const EmptyTeam = ({ sport }: { sport: SportType }) => {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const handleClick = () => {
-    const nextPath = replaceSportInPathname(pathname, SPORT_TYPE);
+    const nextPath = replaceSportInPathname(pathname, sport);
     const qs = searchParams.toString();
     router.replace(qs ? `${nextPath}?${qs}` : nextPath, { scroll: false });
   };
@@ -26,7 +27,7 @@ export const EmptyTeam = () => {
       description="곧 새로운 팀으로 찾아올게요!"
       action={
         <Button color="primary" size="md" onClick={handleClick} className="gap-1">
-          <span>⚽</span>
+          <span>{SPORT_META[sport].emoji}</span>
           다른 팀 보러 가기
         </Button>
       }

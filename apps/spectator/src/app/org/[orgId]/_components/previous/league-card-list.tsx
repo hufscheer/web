@@ -11,15 +11,14 @@ import * as LeagueCard from '~/app/org/[orgId]/_components/previous/league-card'
 import { NearViewport } from '~/app/org/[orgId]/_components/previous/near-viewport';
 import { StatisticsSkeleton } from '~/app/org/[orgId]/_components/previous/statistics-skeleton';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
-import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 interface Props {
   year: number;
+  sport: SportType;
 }
 
-export const LeagueCardList = ({ year }: Props) => {
-  const sport: SportType = SPORT_TYPE;
+export const LeagueCardList = ({ year, sport }: Props) => {
   const { organizationId } = useOrganizationId();
 
   const { data } = useSuspenseQuery(
