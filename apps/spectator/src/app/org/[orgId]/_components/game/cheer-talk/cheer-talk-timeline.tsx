@@ -8,14 +8,19 @@ import { Fragment } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { type TimelineRecordType, gameQueries } from '~/api';
+import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
 import { useSuspenseGameTeamInfo } from '~/app/org/[orgId]/_hooks/useGameTeamInfo';
+import { useSport } from '~/hooks/useSport';
 
 type Props = {
   gameId: number;
 };
 
 type ScoreRecord = Extract<TimelineRecordType, { type: 'SCORE' }>;
-type AnyReplacementRecord = Extract<TimelineRecordType, { type: 'SOCCER_REPLACEMENT' }>;
+type AnyReplacementRecord = Extract<
+  TimelineRecordType,
+  { type: 'SOCCER_REPLACEMENT' | 'BASKETBALL_REPLACEMENT' }
+>;
 type OwnGoalRecord = Extract<TimelineRecordType, { type: 'OWN_GOAL' }>;
 
 export const CheerTalkTimeline = ({ gameId }: Props) => {
@@ -27,11 +32,8 @@ export const CheerTalkTimeline = ({ gameId }: Props) => {
   const lastRecord = data.timelines[0].records[0];
   if (!lastRecord) return null;
 
-  const isScore = lastRecord.type === 'SCORE';
-  const isReplacement = lastRecord.type === 'SOCCER_REPLACEMENT';
-  const isOwnGoal = lastRecord.type === 'OWN_GOAL';
-
-  if (!isScore && !isReplacement && !isOwnGoal) return null;
+  const content = renderRecord(lastRecord);
+  if (!content) return null;
 
   const direction = getTeamInfo(lastRecord.gameTeamId).direction;
 
@@ -43,15 +45,28 @@ export const CheerTalkTimeline = ({ gameId }: Props) => {
           direction === 'HOME' ? 'bg-[#002843]' : 'bg-[#9C1714]',
         )}
       >
-        {lastRecord.type === 'SCORE' && <Score record={lastRecord} />}
-        {lastRecord.type === 'SOCCER_REPLACEMENT' && <Replacement record={lastRecord} />}
-        {lastRecord.type === 'OWN_GOAL' && <OwnGoal record={lastRecord} />}
+        {content}
       </div>
     </div>
   );
 };
 
+const renderRecord = (record: TimelineRecordType) => {
+  switch (record.type) {
+    case 'SCORE':
+      return <Score record={record} />;
+    case 'OWN_GOAL':
+      return <OwnGoal record={record} />;
+    case 'SOCCER_REPLACEMENT':
+    case 'BASKETBALL_REPLACEMENT':
+      return <Replacement record={record} />;
+    default:
+      return null;
+  }
+};
+
 const Score = ({ record }: { record: ScoreRecord }) => {
+  const { BallIcon } = SPORT_UI[useSport()];
   const { recordedAt, teamImageUrl, teamName, playerName } = record;
 
   return (
@@ -66,7 +81,7 @@ const Score = ({ record }: { record: ScoreRecord }) => {
       </Typography>
 
       <div className="absolute top-1/2 left-1/2 center-y -translate-x-1/2 -translate-y-1/2 gap-2">
-        <SportsAndOutdoorsIcon className="text-white" size={18} />
+        <BallIcon className="text-white" size={18} />
         <div className="column-center-x">
           <Typography color={tokens.color.white} fontSize={12} weight="medium">
             {playerName} 선수 득점

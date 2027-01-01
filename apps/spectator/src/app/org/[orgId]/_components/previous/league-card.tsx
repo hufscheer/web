@@ -10,6 +10,7 @@ import { twMerge } from 'tailwind-merge';
 
 import { type LeagueType, leagueQueries } from '~/api';
 import { routes } from '~/constants/routes';
+import { SPORTS } from '~/constants/sports';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 import { useSport } from '~/hooks/useSport';
 
@@ -149,6 +150,7 @@ interface LeagueCardScorersProps extends ComponentProps<'div'> {
 
 export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersProps) => {
   const { leagueId } = useLeagueCardContext();
+  const { scoreUnit } = SPORTS[useSport()];
   const { data } = useSuspenseQuery(leagueQueries.topScorers({ leagueId }));
 
   return (
@@ -191,7 +193,8 @@ export const Scorers = ({ limit = 3, className, ...props }: LeagueCardScorersPro
                 color={tokens.color.neutral[500]}
                 weight="medium"
               >
-                {scorer.goalCount}골
+                {scorer.goalCount}
+                {scoreUnit}
               </Typography>
             </li>
           ))}
