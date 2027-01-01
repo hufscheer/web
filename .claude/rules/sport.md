@@ -14,14 +14,23 @@ paths:
 | 질문 | 방법 |
 | --- | --- |
 | 서버 값으로 구분되나? | `switch (record.type)`. 예: 자책골, 선수 교체 |
-| 문자열이나 숫자인가? | `constants/sports.ts`의 `SPORTS`. 예: 이름, 이모지, 득점 단위, URL 세그먼트 |
-| 여러 화면이 쓰는 컴포넌트나 아이콘인가? | `app/org/[orgId]/_components/sport-ui.ts`의 `SPORT_UI` |
-| 한 화면에서만 쓰는 UI나 동작인가? | `_components/<화면>/<화면>-sport-ui.ts`의 `<화면>_SPORT_UI`. 예: `GAME_SPORT_UI` |
+| 종목의 기본 정보(이름, 이모지, URL 세그먼트)이거나 여러 폴더가 쓰는 값인가? | `constants/sports.ts`의 `SPORTS` |
+| 여러 폴더가 쓰는 컴포넌트나 아이콘인가? | `app/org/[orgId]/_components/sport-ui.ts`의 `SPORT_UI` |
+| 한 폴더 안에서만 쓰는 값, UI, 동작인가? | 쓰는 파일 안의 `<대상>_BY_SPORT`. 파일로 분리할 때만 export한다. 예: `game/banner/index.tsx`의 `BANNER_BY_SPORT` |
 
 - 설정은 `satisfies Record<SportType, …>`로 선언한다. 종목을 추가할 때 빠진 곳이 컴파일 오류가 된다.
 - 종목 목록이 필요하면 `SPORT_TYPES`를 쓴다. 배열이나 정규식에 종목을 직접 적지 않는다.
-- 한 화면 전용 컴포넌트를 `SPORT_UI`에 넣지 않는다. 그 컴포넌트가 다른 화면의 번들에도 들어간다.
+- `<대상>_BY_SPORT`를 만들기 전에 같은 값이 `SPORTS`, `SPORT_UI`나 다른 `Record<SportType`에 있는지 검색한다. 다른 폴더에서도 필요해지면 복사하지 말고 `SPORTS`나 `SPORT_UI`로 옮긴다.
+- 한 화면에서만 쓰는 컴포넌트는 여러 파일이 쓰더라도 `SPORT_UI`에 넣지 않고 그 파일들의 공통 폴더에 둔다. `SPORT_UI`에 넣으면 다른 화면의 번들에도 들어간다.
+- `Partial<Record<SportType, …>>`이나 `?? 기본값`을 쓰지 않는다. 빠진 종목이 컴파일 오류로 드러나지 않는다.
 - `SPORTS`에는 React 컴포넌트를 넣지 않는다. `proxy.ts`도 이 파일을 쓴다.
+
+### `<대상>_BY_SPORT`를 파일로 분리하는 기준
+
+기본은 쓰는 파일 안에 둔다. 아래에 해당할 때만 분리한다.
+
+1. 설정 안에 JSX나 여러 줄짜리 로직이 들어가면 그 부분을 먼저 종목별 컴포넌트나 함수 파일로 뺀다. 설정은 원래 파일에 남긴다. 예: `quarter-score-toggle.tsx`
+2. 그래도 설정이 길어 컴포넌트를 읽는 데 방해가 되거나, 같은 폴더의 다른 파일도 그 설정을 쓰면 같은 폴더의 `<대상>-by-sport.ts`로 분리하고 export한다. 예: `banner-by-sport.ts`
 
 ## 종목을 얻는 방법
 
@@ -50,5 +59,6 @@ const { BallIcon } = SPORT_UI[sport];
 | 규칙 | 강제 수단 |
 | --- | --- |
 | 종목 이름을 비교하지 않는다 | oxlint `hcc/no-sport-comparison` (`pnpm lint`, CI) |
+| 같은 값을 여러 `<대상>_BY_SPORT`에 중복해서 적지 않는다 | 강제 수단 없음. 리뷰에서 확인한다 |
 | 모든 종목을 설정에 채운다 | `satisfies Record<SportType, …>` (`pnpm typecheck`, CI) |
 | `골`, 축구공 아이콘처럼 한 종목의 값을 화면에 직접 쓰지 않는다 | 강제 수단 없음. 두 종목 화면을 모두 보고 확인한다 |

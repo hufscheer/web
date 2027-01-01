@@ -1,13 +1,29 @@
 'use client';
 
+import type { ComponentType } from 'react';
+
 import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
+import type { SportType } from '~/api';
+
 import { gameQueries } from '~/api';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
-import { GAME_SPORT_UI } from '~/app/org/[orgId]/_components/game/game-sport-ui';
 import { useSport } from '~/hooks/useSport';
 import { cn } from '~/utils/cn';
+
+import { QuarterScoreToggle } from './quarter-score-toggle';
+
+type SportBanner = {
+  /** 점수판 아래에 붙는 종목 전용 영역 */
+  Detail: ComponentType<{ gameId: number }> | null;
+  skeletonClassName: string;
+};
+
+const BANNER_BY_SPORT = {
+  SOCCER: { Detail: null, skeletonClassName: 'h-[84px]' },
+  BASKETBALL: { Detail: QuarterScoreToggle, skeletonClassName: 'h-[120px]' },
+} satisfies Record<SportType, SportBanner>;
 
 type Props = {
   gameId: number;
@@ -15,7 +31,7 @@ type Props = {
 
 export const Banner = ({ gameId }: Props) => {
   const sport = useSport();
-  const { BannerDetail } = GAME_SPORT_UI[sport];
+  const { Detail } = BANNER_BY_SPORT[sport];
   const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const [homeTeam, awayTeam] = data.gameTeams;
 
@@ -30,7 +46,7 @@ export const Banner = ({ gameId }: Props) => {
           quarter={data.gameQuarter.label}
         />
 
-        {BannerDetail && <BannerDetail gameId={gameId} />}
+        {Detail && <Detail gameId={gameId} />}
       </div>
     </>
   );
@@ -45,7 +61,7 @@ export const BannerSkeleton = () => {
       <Skeleton
         className={cn(
           'rounded-none bg-(--color-primary-100)',
-          GAME_SPORT_UI[sport].bannerSkeletonClassName,
+          BANNER_BY_SPORT[sport].skeletonClassName,
         )}
       />
     </LoadingRegion>

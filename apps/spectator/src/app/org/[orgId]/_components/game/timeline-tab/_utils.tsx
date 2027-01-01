@@ -1,10 +1,29 @@
 import { FoulIcon, SportsAndOutdoorsIcon, TradeHorizontalIcon } from '@hcc/icons';
 
-import type { ProgressType, SportType, TimelineRecordType } from '~/api';
+import type { ProgressType, ScoreRecordType, SportType, TimelineRecordType } from '~/api';
 
-import { GAME_SPORT_UI } from '~/app/org/[orgId]/_components/game/game-sport-ui';
 import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
 import { cn } from '~/utils/cn';
+
+type RecordLabel = {
+  getScoreLabel: (record: ScoreRecordType) => string;
+  foulLabel: string;
+};
+
+const RECORD_LABEL_BY_SPORT = {
+  SOCCER: {
+    getScoreLabel: ({ assistPlayerName }) =>
+      assistPlayerName ? `${assistPlayerName} 도움` : '득점',
+    foulLabel: '',
+  },
+  BASKETBALL: {
+    getScoreLabel: ({ score, assistPlayerName }) => {
+      if (score === 1) return '자유투';
+      return assistPlayerName ? `${score}점슛 ${assistPlayerName} 도움` : `${score}점슛`;
+    },
+    foulLabel: '파울',
+  },
+} satisfies Record<SportType, RecordLabel>;
 
 export const getRecordIcon = (record: TimelineRecordType, sport: SportType) => {
   const { BallIcon } = SPORT_UI[sport];
@@ -74,7 +93,7 @@ export const getRecordSubtitle = (record: TimelineRecordType, sport: SportType) 
   switch (record.type) {
     case 'SCORE':
       if (record.ownGoalRecord) return '자책골';
-      return GAME_SPORT_UI[sport].getScoreLabel(record.scoreRecord);
+      return RECORD_LABEL_BY_SPORT[sport].getScoreLabel(record.scoreRecord);
     case 'OWN_GOAL':
       return '자책골';
     case 'SOCCER_REPLACEMENT':
@@ -85,7 +104,7 @@ export const getRecordSubtitle = (record: TimelineRecordType, sport: SportType) 
     case 'WARNING_CARD':
       return getWarningCardType(record);
     case 'FOUL':
-      return GAME_SPORT_UI[sport].foulLabel;
+      return RECORD_LABEL_BY_SPORT[sport].foulLabel;
     case 'PK':
       return record.pkRecord.isSuccess ? '성공' : '실축';
     default:
