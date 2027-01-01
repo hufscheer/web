@@ -4,12 +4,20 @@ import { tokens, Typography } from '@hcc/ui';
 import { useSuspenseQueries } from '@tanstack/react-query';
 import { Fragment } from 'react';
 
+import type { ProgressType } from '~/api';
+
 import { gameQueries } from '~/api';
 import { TextRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/text-record';
 import { WinnerRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/winner-record';
 
-import { getProgressSemantics } from './_utils';
 import { EventRecord } from './event-record';
+
+const PROGRESS_LABEL = {
+  GAME_START: '시작',
+  QUARTER_START: '시작',
+  QUARTER_END: '종료',
+  GAME_END: '종료',
+} satisfies Record<ProgressType, string>;
 
 type Props = {
   gameId: number;
@@ -59,7 +67,7 @@ export const TimelineTab = ({ gameId }: Props) => {
                   <TextRecord key={record.recordId} showDividerLine>
                     {record.progressRecord.gameProgressType === 'GAME_END'
                       ? '경기가 종료되었습니다.'
-                      : `${timeline.gameQuarter.label}이(가) ${getProgressSemantics(record.progressRecord.gameProgressType)}되었습니다.`}
+                      : `${timeline.gameQuarter.label}이(가) ${PROGRESS_LABEL[record.progressRecord.gameProgressType]}되었습니다.`}
                   </TextRecord>
                 );
               }

@@ -5,8 +5,8 @@ import type { TimelineRecordType } from '~/api';
 
 import { useSport } from '~/hooks/useSport';
 
-import { getRecordSubtitle, getRecordTitle } from './_utils';
 import { RecordIcon } from './record-icon';
+import { getRecordSubtitle, getRecordTitle } from './record-text';
 
 type Props = {
   record: TimelineRecordType;
