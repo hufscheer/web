@@ -1,5 +1,8 @@
 'use client';
 
+import { usePrefetchInfiniteQuery, usePrefetchQuery } from '@tanstack/react-query';
+
+import { gameQueries } from '~/api';
 import { CheerTalkList } from '~/app/org/[orgId]/_components/game/cheer-talk/cheer-talk-list';
 import { useCheerTalkStream } from '~/app/org/[orgId]/_hooks/useCheerTalkStream';
 
@@ -10,6 +13,9 @@ interface Props {
 }
 
 export const CheerTalk = ({ gameId }: Props) => {
+  // 아래 훅과 CheerTalkTimeline 이 차례로 기다리므로 함께 미리 받는다
+  usePrefetchInfiniteQuery(gameQueries.cheertalk({ gameId }));
+  usePrefetchQuery(gameQueries.timeline({ gameId }));
   const stream = useCheerTalkStream(gameId);
 
   return (

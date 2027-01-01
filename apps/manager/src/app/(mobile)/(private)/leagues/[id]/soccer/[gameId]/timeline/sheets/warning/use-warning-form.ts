@@ -1,14 +1,12 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import type { WarningType } from '~/api/types';
+import type { WarningType } from '~/api';
 
-import { useCreateTimelinesWarning } from '~/api/mutations/useCreateTimelineWarning';
-import { useSuspenseGameLineupPlaying } from '~/api/queries/useGameLineupPlaying';
-import { useSuspenseLeague } from '~/api/queries/useLeague';
-import { CARD_TYPE, QUARTER_TYPE } from '~/api/types';
+import { CARD_TYPE, QUARTER_TYPE, gameQueries, leagueQueries, timelineMutations } from '~/api';
 import {
   type SelectOption,
   usePlayerSelection,
@@ -41,9 +39,10 @@ type Params = {
 };
 
 export function useWarningForm({ leagueId, gameId, onSubmitted }: Params) {
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: lineup } = useSuspenseGameLineupPlaying({ gameId });
-  const { mutate: createWarning, isPending } = useCreateTimelinesWarning({ gameId });
+  const [{ data: league }, { data: lineup }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), gameQueries.lineupPlaying({ gameId })],
+  });
+  const { mutate: createWarning, isPending } = useMutation(timelineMutations.createWarning());
 
   const { teamId, playerId, playerOptions, isDisabled, onChangeTeam, onChangePlayer } =
     usePlayerSelection(lineup);

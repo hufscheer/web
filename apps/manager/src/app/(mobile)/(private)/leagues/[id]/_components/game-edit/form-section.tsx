@@ -2,12 +2,20 @@
 
 import { Button, Input, Spinner, Typography, toast } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
+import {
+  useMutation,
+  usePrefetchQuery,
+  useSuspenseQueries,
+  useSuspenseQuery,
+} from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
 import { twMerge } from 'tailwind-merge';
 
-import { type GameUpdateFormType, useSuspenseGame, useSuspenseLeague, useUpdateGames } from '~/api';
+import { type GameUpdateFormType, gameQueries, leagueQueries, gameMutations } from '~/api';
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { InputSelect } from '~/components/ui/input-select';
 import { getRoundOptions } from '~/constants/leagues';
 import { handleFormError } from '~/utils/form-util';
@@ -34,8 +42,9 @@ type BasicStepProps = {
 
 const GameEditBasicStep = ({ leagueId, gameId, onNext }: BasicStepProps) => {
   const { register, watch, setValue, control } = useFormContext<GameUpdateFormType>();
-  const { data: league } = useSuspenseLeague({ leagueId });
-  const { data: game } = useSuspenseGame({ gameId });
+  const [{ data: league }, { data: game }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), gameQueries.detail({ gameId })],
+  });
   const isThirdPlaceMatchEnabled = league.thirdPlaceMatchEnabled === true;
 
   const [name, round, startTime] = watch(['name', 'round', 'startTime']);
@@ -52,7 +61,7 @@ const GameEditBasicStep = ({ leagueId, gameId, onNext }: BasicStepProps) => {
       <div className="flex-1 overflow-y-auto">
         <Typography weight="semibold">경기 정보</Typography>
 
-        <div className="column mt-4 gap-3">
+        <div className="mt-4 column gap-3">
           <Input
             {...register('name', { required: '명칭은 필수 입력값이에요.' })}
             size="lg"
@@ -143,7 +152,7 @@ const GameEditVideoStep = ({ onPrevious, onSubmit }: VideoStepProps) => {
       <div className="flex-1 overflow-y-auto">
         <Typography weight="semibold">영상</Typography>
 
-        <div className="column mt-4 gap-3">
+        <div className="mt-4 column gap-3">
           <Input size="lg" type="text" placeholder="영상 URL" {...register('videoId')} />
         </div>
       </div>
@@ -171,7 +180,9 @@ const GameEditVideoStep = ({ onPrevious, onSubmit }: VideoStepProps) => {
 
 const FormSectionInner = ({ leagueId, gameId }: Props) => {
   const router = useRouter();
-  const { data } = useSuspenseGame({ gameId });
+  // 첫 단계(GameEditBasicStep)가 쓸 대회를 경기와 함께 받는다
+  usePrefetchQuery(leagueQueries.detail({ leagueId }));
+  const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
 
   const [step, setStep] = useState<0 | 1 | 2>(0);
 
@@ -187,7 +198,7 @@ const FormSectionInner = ({ leagueId, gameId }: Props) => {
     },
   });
 
-  const { mutate } = useUpdateGames();
+  const { mutate } = useMutation(gameMutations.update());
 
   const handleFormSubmit = (formData: GameUpdateFormType) => {
     if (step !== 2) {
@@ -224,9 +235,11 @@ const FormSectionInner = ({ leagueId, gameId }: Props) => {
 
         <div className="mt-6 flex-1 overflow-hidden">
           {step === 0 && (
-            <Suspense fallback={<Spinner className="self-center" />} clientOnly>
-              <GameEditBasicStep leagueId={leagueId} gameId={gameId} onNext={() => setStep(1)} />
-            </Suspense>
+            <QueryErrorBoundary message="경기 정보를 불러오지 못했어요.">
+              <Suspense fallback={<Spinner className="self-center" />} clientOnly>
+                <GameEditBasicStep leagueId={leagueId} gameId={gameId} onNext={() => setStep(1)} />
+              </Suspense>
+            </QueryErrorBoundary>
           )}
 
           {step === 1 && (
@@ -252,8 +265,10 @@ const FormSectionInner = ({ leagueId, gameId }: Props) => {
 
 export const FormSection = ({ leagueId, gameId }: Props) => {
   return (
-    <Suspense clientOnly>
-      <FormSectionInner leagueId={leagueId} gameId={gameId} />
-    </Suspense>
+    <QueryErrorBoundary message="경기 정보를 불러오지 못했어요.">
+      <Suspense clientOnly fallback={<PageSpinner />}>
+        <FormSectionInner leagueId={leagueId} gameId={gameId} />
+      </Suspense>
+    </QueryErrorBoundary>
   );
 };

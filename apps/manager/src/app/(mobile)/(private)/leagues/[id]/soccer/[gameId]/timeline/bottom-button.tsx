@@ -4,7 +4,7 @@ import { AddCircleIcon, ErrorIcon, SettingsIcon, SmsIcon, TradeIcon } from '@hcc
 import { Button } from '@hcc/ui';
 import { useRouter } from 'next/navigation';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { routes } from '~/constants/routes';
 

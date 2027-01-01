@@ -1,20 +1,14 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
 import { CheckSmallIcon, CloseIcon, HCCBigLogo } from '@hcc/icons';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
 import type { TeamUnitType } from '~/api';
 import type { SportType } from '~/app/(desktop)/_types';
 
-import {
-  queryKeys,
-  useCreateTeams,
-  useDeleteTeamLogo,
-  useDeleteTeamPlayer,
-  useUpdateTeams,
-} from '~/api';
+import { gameQueries, teamMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import {
   ErrorText,
@@ -66,11 +60,12 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
   const [uploading, setUploading] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const { uploadImage } = useImageUpload();
-  const { mutateAsync: createTeam } = useCreateTeams();
-  const { mutateAsync: updateTeam } = useUpdateTeams();
+  const { mutateAsync: saveTeam } = useMutation(teamMutations.batch());
+  const { mutateAsync: createTeam } = useMutation(teamMutations.create());
+  const { mutateAsync: updateTeam } = useMutation(teamMutations.update());
   const queryClient = useQueryClient();
-  const { mutateAsync: deleteTeamLogo } = useDeleteTeamLogo();
-  const { mutateAsync: deleteTeamPlayer } = useDeleteTeamPlayer();
+  const { mutateAsync: deleteTeamLogo } = useMutation(teamMutations.deleteLogo());
+  const { mutateAsync: deleteTeamPlayer } = useMutation(teamMutations.deletePlayer());
   // 일부만 지워진 채 다시 저장해도 이미 지운 선수를 또 지우려 하지 않게 기억한다
   const removedTeamPlayerIds = useRef(new Set<number>());
 
@@ -88,7 +83,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
     try {
       setLogoImageUrl(await uploadImage(file));
     } catch (e) {
-      pushError(await parseHTTPError(e, '이미지를 올리지 못했어요.'));
+      pushError(parseHTTPError(e, '이미지를 올리지 못했어요.'));
     } finally {
       setUploading(false);
     }
@@ -102,7 +97,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       setLogoImageUrl('');
       push('로고를 삭제했어요');
     } catch (e) {
-      pushError(await parseHTTPError(e, '로고를 삭제하지 못했어요.'));
+      pushError(parseHTTPError(e, '로고를 삭제하지 못했어요.'));
     }
   };
 
@@ -124,29 +119,31 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       const changedLogo =
         logoImageUrl && logoImageUrl !== initial?.logoImageUrl ? logoImageUrl : null;
       if (isEdit) {
-        await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
-        // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
-        void queryClient.invalidateQueries({ queryKey: queryKeys.games._def });
-
-        // PATCH 는 명단을 upsert 만 한다. 빠진 선수는 따로 지워야 서버에서 사라진다
-        const rosterIds = new Set(roster.map((p) => p.playerId));
-        const removed = (initial?.teamPlayers ?? []).filter(
-          (p) =>
-            p.teamPlayerId != null &&
-            !rosterIds.has(p.playerId) &&
-            !removedTeamPlayerIds.current.has(p.teamPlayerId),
-        );
-        const results = await Promise.allSettled(
-          removed.map((p) => deleteTeamPlayer({ teamPlayerId: p.teamPlayerId as number })),
-        );
         const failures: { name: string; reason: unknown }[] = [];
-        results.forEach((result, i) => {
-          if (result.status === 'fulfilled')
-            removedTeamPlayerIds.current.add(removed[i].teamPlayerId as number);
-          else failures.push({ name: removed[i].name, reason: result.reason });
+        await saveTeam(async () => {
+          await updateTeam({ id: teamId, ...input, sportType, logoImageUrl: changedLogo });
+          // 서버가 예정 경기 라인업 등번호를 팀 번호로 맞춘다. 캐시된 경기 라인업도 새로 받게 한다
+          void queryClient.invalidateQueries({ queryKey: gameQueries.all });
+
+          // PATCH 는 명단을 upsert 만 한다. 빠진 선수는 따로 지워야 서버에서 사라진다
+          const rosterIds = new Set(roster.map((p) => p.playerId));
+          const removed = (initial?.teamPlayers ?? []).filter(
+            (p) =>
+              p.teamPlayerId != null &&
+              !rosterIds.has(p.playerId) &&
+              !removedTeamPlayerIds.current.has(p.teamPlayerId),
+          );
+          const results = await Promise.allSettled(
+            removed.map((p) => deleteTeamPlayer({ teamPlayerId: p.teamPlayerId as number })),
+          );
+          results.forEach((result, i) => {
+            if (result.status === 'fulfilled')
+              removedTeamPlayerIds.current.add(removed[i].teamPlayerId as number);
+            else failures.push({ name: removed[i].name, reason: result.reason });
+          });
         });
         if (failures.length > 0) {
-          const detail = await parseHTTPError(failures[0].reason, '');
+          const detail = parseHTTPError(failures[0].reason, '');
           setError(
             `${failures.map((f) => f.name).join(', ')} 선수는 빼지 못했어요.${detail ? ` ${detail}` : ''}`,
           );
@@ -158,7 +155,7 @@ export const TeamForm = ({ sportType, units, teamId, initial }: Props) => {
       push(isEdit ? '팀이 수정되었어요' : '팀이 생성되었어요');
       router.push(routes.teams(sportType));
     } catch (e) {
-      setError(await parseHTTPError(e, '요청을 처리하지 못했어요.'));
+      setError(parseHTTPError(e, '요청을 처리하지 못했어요.'));
       setPending(false);
     }
   };

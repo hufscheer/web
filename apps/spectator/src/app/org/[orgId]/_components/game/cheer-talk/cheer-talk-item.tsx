@@ -1,9 +1,10 @@
 import { formatTime } from '@hcc/toolkit';
 import { Button, tokens, Modal, Typography } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import Image from 'next/image';
 import { useState } from 'react';
 
-import { type TeamDirection, useCreateCheerTalkReport } from '~/api';
+import { type TeamDirection, cheerTalkMutations } from '~/api';
 import { cn } from '~/utils/cn';
 
 type Props = {
@@ -24,7 +25,7 @@ export default function CheerTalkItem({
   isBlocked,
 }: Props) {
   const [open, setOpen] = useState(false);
-  const { mutate: report } = useCreateCheerTalkReport();
+  const { mutate: report } = useMutation(cheerTalkMutations.report());
 
   const handleReport = () => {
     report({ cheerTalkId });

@@ -1,8 +1,10 @@
 import { SendFillIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { type FormEvent, useCallback, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import { type GameStateType, type GameTeamType, useCreateCheerTalk } from '~/api';
+import { type GameStateType, type GameTeamType, cheerTalkMutations } from '~/api';
+import { handleHTTPError } from '~/utils/http-error';
 
 interface CheerTalkFormProps {
   gameTeams: GameTeamType[];
@@ -19,7 +21,15 @@ export const CheerTalkForm = ({
   onInputFocus,
   onSent,
 }: CheerTalkFormProps) => {
-  const { mutate } = useCreateCheerTalk();
+  const { mutate } = useMutation({
+    ...cheerTalkMutations.create(),
+    onError: (error) =>
+      handleHTTPError(error, (status) => {
+        if (status === 400) return '부적절한 단어가 포함되어 있어 전송할 수 없어요';
+        if (status === 429) return '메시지를 너무 많이 보내고 있어요. 잠시 후 다시 시도해 주세요.';
+        return '메시지 전송에 실패했어요 다시 시도해 주세요';
+      }),
+  });
   const [message, setMessage] = useState('');
   const [teamId, setTeamId] = useState(gameTeams[0]?.gameTeamId ?? 0);
 
@@ -56,14 +66,14 @@ export const CheerTalkForm = ({
 
   if (gameTeams.length === 0) return null;
   return (
-    <form className="column relative w-full gap-1 bg-[#F7F8FB] px-4 py-3" onSubmit={handleSubmit}>
+    <form className="relative column w-full gap-1 bg-[#F7F8FB] px-4 py-3" onSubmit={handleSubmit}>
       <div className="center-y w-full gap-3 overflow-hidden">
         <fieldset
           className="center-y shrink-0 gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5"
           disabled={isFinished}
         >
           {gameTeams.map((team) => (
-            <label className="center-y font-Regular gap-1 text-xs" key={team.gameTeamId}>
+            <label className="font-Regular center-y gap-1 text-xs" key={team.gameTeamId}>
               <input
                 type="radio"
                 checked={teamId === team.gameTeamId}

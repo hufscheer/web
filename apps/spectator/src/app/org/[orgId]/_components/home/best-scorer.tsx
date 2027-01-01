@@ -1,8 +1,9 @@
 'use client';
 
 import { Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { useSuspenseLeagueRecentSummary } from '~/api/queries/useLeagueRecentSummary';
+import { leagueQueries } from '~/api';
 
 import {
   RankingBoard,
@@ -12,7 +13,7 @@ import {
 } from './ranking-board';
 
 export const BestScorer = () => {
-  const { data: leagueRecentSummary } = useSuspenseLeagueRecentSummary();
+  const { data: leagueRecentSummary } = useSuspenseQuery(leagueQueries.recentSummary());
 
   return (
     <RankingBoard>

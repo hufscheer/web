@@ -7,6 +7,12 @@
   }
 }
 
+@keyframes donut-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 .spinner {
   position: relative;
   display: inline-block;
@@ -22,4 +28,10 @@
   --hcc-spinner-border-width: inherit;
   --hcc-spinner-border-color: inherit;
   --hcc-spinner-bg-color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: donut-pulse 2s ease-in-out infinite;
+  }
 }

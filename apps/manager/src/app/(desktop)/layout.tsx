@@ -3,6 +3,8 @@ import '~/app/(desktop)/globals.css';
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
+import { OfflineBanner } from '@hcc/ui';
+
 import { Provider } from './provider';
 
 export const metadata: Metadata = {
@@ -15,6 +17,7 @@ const RootLayout = ({ children }: PropsWithChildren) => {
     <html lang="ko">
       <body>
         <Provider>{children}</Provider>
+        <OfflineBanner>인터넷 연결이 끊겼어요. 연결되면 이어서 불러올게요.</OfflineBanner>
       </body>
     </html>
   );

@@ -1,10 +1,11 @@
 'use client';
 
 import { DeleteOutlineIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import { useDeleteLeagues } from '~/api';
+import { leagueMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
@@ -21,15 +22,15 @@ export const LeagueDeleteButton = ({
   const router = useRouter();
   const { toasts, pushError } = useToasts();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteLeague, isPending } = useDeleteLeagues();
+  const { mutate: deleteLeague, isPending } = useMutation(leagueMutations.delete());
 
   const confirm = () =>
     deleteLeague(
       { leagueId },
       {
         onSuccess: () => router.push(routes.leagues),
-        onError: async (error) => {
-          pushError(await parseHTTPError(error, '대회를 삭제하지 못했어요.'));
+        onError: (error) => {
+          pushError(parseHTTPError(error, '대회를 삭제하지 못했어요.'));
           setOpen(false);
         },
       },

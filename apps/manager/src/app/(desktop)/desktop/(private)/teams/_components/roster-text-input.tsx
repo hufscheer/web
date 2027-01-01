@@ -2,12 +2,13 @@
 
 import type { ChangeEvent, ComponentProps, DragEvent } from 'react';
 
-import { HTTPError } from 'ky';
+import { HTTPError } from '@hcc/api-base';
+import { useMutation } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 
 import type { ExtractNLResponse } from '~/api';
 
-import { useExtractNL } from '~/api';
+import { nlMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText } from '~/app/(desktop)/_components/ui/field';
 import { prepareImageForUpload } from '~/app/(desktop)/_utils/prepare-image-for-upload';
@@ -34,7 +35,7 @@ const toNotice = ({ sourceType, truncated }: ExtractNLResponse) =>
     .filter(Boolean)
     .join(' ');
 
-const toErrorMessage = async (error: unknown) =>
+const toErrorMessage = (error: unknown) =>
   error instanceof HTTPError && error.response.status === 429
     ? parseHTTPError(error, RATE_LIMITED_MESSAGE)
     : parseHTTPError(error, FAILED_MESSAGE);
@@ -52,7 +53,7 @@ export const RosterTextInput = ({
   className,
   ...textareaProps
 }: Props) => {
-  const { mutateAsync: extract } = useExtractNL();
+  const { mutateAsync: extract } = useMutation(nlMutations.extract());
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState(false);
@@ -81,7 +82,7 @@ export const RosterTextInput = ({
       setNotice(toNotice(result));
       textareaRef.current?.focus();
     } catch (e) {
-      setError(await toErrorMessage(e));
+      setError(toErrorMessage(e));
     } finally {
       setReading(false);
     }

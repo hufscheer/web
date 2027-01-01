@@ -1,6 +1,6 @@
-import { HTTPError } from 'ky';
+import { HTTPError } from '@hcc/api-base';
 
-import { refreshPushToken, registerPushDevice } from '~/api/mutations/usePushDevice';
+import { refreshPushToken, registerPushDevice } from '~/api';
 
 import { registerServiceWorker } from './service-worker';
 

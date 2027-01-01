@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "unicorn", "jsx-a11y"],
+  "jsPlugins": ["./scripts/oxlint-plugin-hcc.mjs"],
   "categories": {
     "correctness": "warn"
   },
@@ -24,7 +25,12 @@
     "eslint/dot-notation": "off",
     "typescript/ban-types": "off",
     "unicorn/no-array-for-each": "off",
-    "eslint/no-console": ["error", { "allow": ["warn", "error"] }],
+    "eslint/no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
     "react/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
     "typescript/no-unused-vars": [
@@ -52,6 +58,81 @@
               {
                 "regex": "^\\.\\./\\.\\.(/|$)",
                 "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/**"],
+      "rules": {
+        "hcc/prefetch-catch": "error",
+        "hcc/no-serial-suspense": "error",
+        "hcc/no-on-success-override": "error",
+        "hcc/suspense-fallback": "error",
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "ky",
+                "message": "요청은 'src/api'의 fetcher로, HTTPError는 '@hcc/api-base'에서 가져오세요."
+              }
+            ],
+            "patterns": [
+              {
+                "regex": "^\\.\\./\\.\\.(/|$)",
+                "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              },
+              {
+                "regex": "^(~|\\.\\.?)/api/",
+                "message": "API 레이어 밖에서는 '~/api'에서, 안에서는 상대 경로로 import하세요. fetcher는 'src/api' 안에서만 씁니다."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["apps/*/src/api/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@tanstack/react-query",
+                "importNames": [
+                  "useQuery",
+                  "useSuspenseQuery",
+                  "useInfiniteQuery",
+                  "useSuspenseInfiniteQuery",
+                  "useQueries",
+                  "useSuspenseQueries",
+                  "useMutation",
+                  "useQueryClient"
+                ],
+                "message": "'src/api'에는 queryOptions, mutationOptions만 정의하고 훅은 쓰는 쪽에서 부르세요. docs/API.md 참고."
+              },
+              {
+                "name": "@hcc/api-base",
+                "importNames": ["getQueryClient"],
+                "message": "'src/api'에서 조회를 감싼 함수를 만들지 말고, 서버 컴포넌트에서 'getQueryClient().query(쿼리 정의)'를 직접 부르세요. docs/API.md 참고."
+              },
+              {
+                "name": "ky",
+                "message": "요청은 'src/api'의 fetcher로, HTTPError는 '@hcc/api-base'에서 가져오세요."
+              }
+            ],
+            "patterns": [
+              {
+                "regex": "^\\.\\./\\.\\.(/|$)",
+                "message": "상대 경로는 '../'까지만 허용합니다. 2단계 이상 상위는 '~/' 절대 경로를 사용하세요."
+              },
+              {
+                "regex": "^(~|\\.\\.?)/api/",
+                "message": "API 레이어 밖에서는 '~/api'에서, 안에서는 상대 경로로 import하세요. fetcher는 'src/api' 안에서만 씁니다."
               }
             ]
           }

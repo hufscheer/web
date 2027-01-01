@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 
 import { BasketballIcon, SportsAndOutdoorsIcon } from '@hcc/icons';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 type IconProps = { size?: number; className?: string };
 

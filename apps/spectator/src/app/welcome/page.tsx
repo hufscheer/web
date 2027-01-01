@@ -2,10 +2,11 @@
 
 import { HCCBigLogo } from '@hcc/icons';
 import { Button } from '@hcc/ui';
-import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { Suspense } from '@suspensive/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { routes } from '~/constants/routes';
 import { startOrgSession } from '~/utils/org-session';
 import { DEFAULT_SPORT } from '~/utils/sport-route';
@@ -32,11 +33,11 @@ export default function Page() {
 
         <HeroBanner />
 
-        <ErrorBoundary fallback={<OrganizationList.Error />}>
+        <QueryErrorBoundary message="학교 정보를 불러오지 못했어요.">
           <Suspense clientOnly fallback={<OrganizationList.Skeleton />}>
             <OrganizationList selectedId={selectedId} handleSelectedId={setSelectedId} />
           </Suspense>
-        </ErrorBoundary>
+        </QueryErrorBoundary>
       </div>
 
       <Button

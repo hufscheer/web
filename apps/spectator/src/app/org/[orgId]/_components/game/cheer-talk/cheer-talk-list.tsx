@@ -1,8 +1,9 @@
 'use client';
 import { Spinner } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { type GameCheerTalkWithTeamInfo, useSuspenseGame } from '~/api';
+import { type GameCheerTalkWithTeamInfo, gameQueries } from '~/api';
 import { NoticeBanner } from '~/app/org/[orgId]/_components/NoticeBanner';
 import { useChatScroll } from '~/app/org/[orgId]/_hooks/useChatScroll';
 import { useNewMessageNotifier } from '~/app/org/[orgId]/_hooks/useNewMessageNotifier';
@@ -30,7 +31,7 @@ export const CheerTalkList = ({
   isFetching,
   isFetchingNextPage,
 }: CheerTalkListProps) => {
-  const { data: game } = useSuspenseGame({ gameId });
+  const { data: game } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const notice = useNoticeBanner(gameId);
 
   const messages = useMemo(
@@ -48,7 +49,7 @@ export const CheerTalkList = ({
   });
 
   const notifier = useNewMessageNotifier({
-    socketTalkList,
+    messages,
     isNearBottom: scroll.isNearBottom,
     scrollToBottom: scroll.scrollToBottom,
   });
@@ -107,8 +108,9 @@ export const mergeCheerTalks = (
 ): GameCheerTalkWithTeamInfo[] => {
   const map = new Map<number, GameCheerTalkWithTeamInfo>();
 
-  fetched.forEach((talk) => map.set(talk.cheerTalkId, talk));
+  // 소켓 응원톡은 올라온 순간의 값이다. 다시 받은 목록에는 그 뒤의 차단 여부가 들어 있어 목록이 이긴다
   socket.forEach((talk) => map.set(talk.cheerTalkId, talk));
+  fetched.forEach((talk) => map.set(talk.cheerTalkId, talk));
 
   return Array.from(map.values()).sort((a, b) => a.cheerTalkId - b.cheerTalkId);
 };

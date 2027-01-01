@@ -3,7 +3,7 @@ import { cn } from '~/utils/cn';
 export const Bar = ({ className }: { className?: string }) => (
   <div
     className={cn(
-      'animate-pulse rounded-[var(--radius-chip)] bg-[var(--color-neutral-100)]',
+      'animate-pulse rounded-[var(--radius-chip)] bg-[var(--color-neutral-200)]',
       className,
     )}
   />

@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import type { TrophyType } from '~/api/types/teams';
+import type { TrophyType } from '~/api';
 
 type Props = {
   trophies?: TrophyType[];

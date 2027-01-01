@@ -1,13 +1,13 @@
 'use client';
 
-import { useQueries, useSuspenseQueries } from '@hcc/api-base';
 import { ChevronForwardIcon } from '@hcc/icons';
+import { useQueries, useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 
 import type { GameLineupType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { leagueQueries, cheerTalkQueries, gameQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';
@@ -113,10 +113,10 @@ export const Dashboard = () => {
     { data: livePage },
   ] = useSuspenseQueries({
     queries: [
-      queryKeys.leagues.league,
-      queryKeys.cheertalks.reported({ cursor: 0, size: REPORTED_SIZE }),
-      queryKeys.games.listAll({ state: 'SCHEDULED', size: GAME_PAGE_SIZE }),
-      queryKeys.games.listAll({ state: 'PLAYING', size: GAME_PAGE_SIZE }),
+      leagueQueries.league,
+      cheerTalkQueries.reported({ cursor: 0, size: REPORTED_SIZE }),
+      gameQueries.listAll({ state: 'SCHEDULED', size: GAME_PAGE_SIZE }),
+      gameQueries.listAll({ state: 'PLAYING', size: GAME_PAGE_SIZE }),
     ],
   });
   const leagues = rawLeagues.map(toManagerLeague);
@@ -130,7 +130,7 @@ export const Dashboard = () => {
   const stale = scheduled.filter((g) => g.startTime.slice(0, 10) < today).sort(byTime);
 
   const lineupStatus = useQueries({
-    queries: todayGames.map((game) => queryKeys.games.lineup({ gameId: game.gameId })),
+    queries: todayGames.map((game) => gameQueries.lineup({ gameId: game.gameId })),
     combine: (results) =>
       new Map(results.map((result, index) => [todayGames[index].gameId, lineupStatusOf(result)])),
   });

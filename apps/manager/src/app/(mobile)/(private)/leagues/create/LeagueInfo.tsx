@@ -35,7 +35,7 @@ const SPORT_OPTIONS: { value: SportType; label: string }[] = [
 const LeagueInfoRoot = ({ children }: { children: ReactNode }) => {
   return (
     <div className="column h-full gap-1.5 bg-white p-5">
-      <Suspense clientOnly>
+      <Suspense clientOnly fallback={null}>
         <div className="flex flex-col gap-4">
           <div className="text-lg font-semibold text-black">대회 정보</div>
           {children}

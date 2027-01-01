@@ -1,36 +1,28 @@
 'use client';
 
-import { useSuspenseQueries } from '@hcc/api-base';
+import { usePrefetchQuery, useQuery, useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import type {
-  GameLineupPlayingType,
-  ProgressAvailableActionsResponse,
-  QuarterScoreType,
-  SportType,
-} from '~/api';
+import type { GameLineupPlayingType, SportType } from '~/api';
 import type { Lineup, LineupPlayer, Position } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { gameQueries } from '~/api';
 import { useConsoleSync } from '~/app/(desktop)/_hooks/useConsoleSync';
 import { toGame, toLineups, toTimeline } from '~/app/(desktop)/_utils/convert';
 
 import { LiveConsole } from './live-console';
 
+const POLL_INTERVAL_MS = 30_000;
+
 // 여러 매니저가 다른 기기에서 같은 경기를 기록한다. 들어올 때 서버 값을 다시 받고, 다른 기기의 기록은
 // 서버 WebSocket 알림을 받아 다시 받는다(useConsoleSync). 알림을 놓치는 경우(연결 끊김)와 알림이 없는
 // 라인업 직접 수정에 대비해 화면이 보이는 동안 30초마다도 다시 받는다. 탭이 가려지면 react-query 가
 // 멈춘다(refetchIntervalInBackground 기본값 false)
-const POLL_INTERVAL_MS = 30_000;
 const fresh = { staleTime: 0, refetchInterval: POLL_INTERVAL_MS };
 
-const orFallback = async <T,>(load: () => T | Promise<T>, fallback: T) => {
-  try {
-    return await load();
-  } catch {
-    return fallback;
-  }
-};
+// 쿼터별 점수·진행 후보는 곁다리다. 못 받아도 기록은 할 수 있어야 하므로 suspense 로 기다리지 않는다.
+// staleTime 이 0 이면 방금 미리 받은 값을 또 받는다
+const optional = { ...fresh, staleTime: 1_000 };
 
 /**
  * 전체 라인업 조회는 관객 기준으로 포지션을 가린다(선발 전원이 입력하기 전, 후보). 매니저가 방금
@@ -57,34 +49,24 @@ const withPlayingPositions = (lineups: [Lineup, Lineup], playing: GameLineupPlay
 };
 
 export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: SportType }) => {
-  const quarterScoresQuery = queryKeys.games.quarterScores({ gameId });
-  const progressQuery = queryKeys.games.progressAvailable({ gameId });
+  const quarterScoresQuery = gameQueries.quarterScores({ gameId });
+  const progressQuery = gameQueries.progressAvailable({ gameId });
 
   useConsoleSync(gameId);
 
-  const [detail, lineup, playing, timeline, quarterScores, progress] = useSuspenseQueries({
+  usePrefetchQuery(quarterScoresQuery);
+  usePrefetchQuery(progressQuery);
+
+  const [detail, lineup, playing, timeline] = useSuspenseQueries({
     queries: [
-      { ...queryKeys.games.detail({ gameId }), ...fresh },
-      { ...queryKeys.games.lineup({ gameId }), ...fresh },
-      { ...queryKeys.games.lineupPlaying({ gameId }), ...fresh },
-      { ...queryKeys.games.timeline({ gameId }), ...fresh },
-      // 쿼터별 점수·진행 후보는 곁다리다. 못 받아도 기록은 할 수 있어야 한다
-      {
-        ...quarterScoresQuery,
-        ...fresh,
-        queryFn: (context: Parameters<typeof quarterScoresQuery.queryFn>[0]) =>
-          orFallback(() => quarterScoresQuery.queryFn(context), [] as QuarterScoreType[]),
-      },
-      {
-        ...progressQuery,
-        ...fresh,
-        queryFn: (context: Parameters<typeof progressQuery.queryFn>[0]) =>
-          orFallback<ProgressAvailableActionsResponse>(() => progressQuery.queryFn(context), {
-            availableActions: [],
-          }),
-      },
+      { ...gameQueries.detail({ gameId }), ...fresh },
+      { ...gameQueries.lineup({ gameId }), ...fresh },
+      { ...gameQueries.lineupPlaying({ gameId }), ...fresh },
+      { ...gameQueries.timeline({ gameId }), ...fresh },
     ],
   });
+  const { data: quarterScores } = useQuery({ ...quarterScoresQuery, ...optional });
+  const { data: progress, isError: hasProgressError } = useQuery({ ...progressQuery, ...optional });
 
   const game = useMemo(() => toGame(detail.data, sportType), [detail.data, sportType]);
   const serverLineups = useMemo(
@@ -101,8 +83,9 @@ export const GameConsole = ({ gameId, sportType }: { gameId: number; sportType: 
       game={game}
       serverLineups={serverLineups}
       serverRecords={serverRecords}
-      progressActions={progress.data.availableActions ?? []}
-      quarterScores={quarterScores.data ?? []}
+      progressActions={progress && (progress.availableActions ?? [])}
+      hasProgressError={hasProgressError}
+      quarterScores={quarterScores ?? []}
     />
   );
 };

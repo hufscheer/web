@@ -9,8 +9,8 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - **Monorepo**: Turborepo + pnpm (`pnpm@10`, `node >= 20`)
 - **Frontend**: React 19, Next.js 16 (App Router), TypeScript
 - **Styling**: 앱은 Tailwind CSS 4, `@hcc/ui`는 vanilla-extract(일부 기존 컴포넌트는 CSS Modules)
-- **Data**: TanStack Query, `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
-- **Tooling**: oxlint, oxfmt, Vitest(`packages/toolkit`, `apps/manager`)
+- **Data**: TanStack Query(버전은 pnpm `catalog`), `ky`(`@hcc/api-base` 경유), 실시간 갱신은 STOMP WebSocket(`@stomp/stompjs`)
+- **Tooling**: oxlint, oxfmt, Vitest(`packages/api-base`, `packages/toolkit`, `apps/manager`)
 - **Deploy**: Vercel
 
 > **대회(League) · 게임(Game) · 응원톡(CheerTalk) 같은 도메인 명사가 등장하면** `docs/DOMAIN.md`에서 정의를 먼저 확인한다. 영문 표기는 코드·타입·라우트에 그대로 사용된다.
@@ -30,7 +30,8 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 - 요청된 도메인 범위 안에서만 변경한다. 무관 파일은 건드리지 않는다.
 - 로직은 앱의 `src/`에 둔다. spectator와 manager가 실제로 함께 쓸 때만 `packages/*`로 옮긴다.
-- API 호출은 `@hcc/api-base`와 각 앱의 `src/api/` 레이어 컨벤션을 따른다.
+- API 호출, 쿼리, mutation을 추가하거나 고치기 전에 [`docs/API.md`](docs/API.md)를 읽고 따른다.
+- 데이터를 조회하는 화면을 추가하거나 고치기 전에 [`docs/ASYNC_UI.md`](docs/ASYNC_UI.md)를 읽고 따른다. `Suspense`, 오류 경계, 스켈레톤, 재시도 규칙이 있다.
 - 재사용 컴포넌트는 `@hcc/ui`에 두고, 앱별 화면은 그걸 조립해 구성한다. manager 데스크톱도 같다. 데스크톱의 기존 자체 컴포넌트(`_components/ui`)는 [#663](https://github.com/hufscheer/web/issues/663)에서 옮기는 중이므로, 새 화면은 `@hcc/ui`에 있는 것을 쓰고 같은 역할의 컴포넌트를 새로 만들지 않는다.
 
 ## Code conventions
@@ -62,7 +63,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 - 비동기 런타임 API는 `await` 필수: `cookies()`, `headers()`, `draftMode()`, `params`, `searchParams`.
 - manager 모바일 폼은 `react-hook-form`을 쓴다.
 - spectator의 URL 쿼리 상태는 `nuqs`로 관리한다. manager에는 `nuqs`가 없다.
-- 로딩·에러 상태는 Suspense와 Error Boundary로 선언적으로 처리한다.
+- 로딩·에러 상태는 Suspense와 Error Boundary로 선언적으로 처리한다. 영역마다 오류 경계를 바깥에, `Suspense`를 안쪽에 둔다.
 - 요청 인터셉션 파일은 두 앱 모두 `src/proxy.ts`다 (Next 16 규약, default export 이름은 `proxy`).
 
 ### Styling
@@ -72,7 +73,7 @@ Claude Code가 이 레포지토리에서 작업할 때 참고하는 단일 지�
 
 ### UX states
 
-- 신규 기능은 **empty / loading / error** 세 상태를 모두 설계한다.
+- 신규 기능은 **empty / loading / error** 세 상태를 모두 설계한다. 조회 실패를 empty로 보여 주지 않는다.
 - 실시간 점수·쿼터·타임라인 데이터는 결측·지연·중복에 방어적으로 대응한다.
 
 ## Branch & commit
@@ -109,15 +110,20 @@ CI(`.github/workflows/ci.yml`)는 PR마다 `pnpm lint`, `pnpm lint:repo`, `pnpm 
 | --- | --- |
 | spectator 종목 트리(`apps/spectator/src/app/org/[orgId]/<sport>/`)에는 종목별 파일만 둔다. 모든 종목에서 똑같은 코드는 `apps/spectator/src/app/org/[orgId]/_components/`(또는 `_hooks/`)에 둔다. | `scripts/check-sport-duplicates.mjs` (`pnpm lint:repo`, lint-staged, CI) |
 | 화면에서 종목 이름을 비교하지 않는다(`sportType === 'SOCCER'`, `isBasketball`). 값 차이는 `satisfies Record<SportType, …>` 설정에, UI·동작 차이는 종목별 컴포넌트에 두고 설정에서 고른다. 서버 값으로 구분되면 `record.type`으로 분기한다. `[sport]`의 `page.tsx`는 파라미터 검증과 조립만 한다. 새 코드에 적용하며, 기존 위반은 [#664](https://github.com/hufscheer/web/issues/664)에서 고친다. | `Record`에서 빠진 종목은 `pnpm typecheck` (CI). 종목 이름 비교와 page 역할은 아직 잡는 도구가 없어 리뷰에서 확인(비교 검사는 #664에서 추가 예정). |
-| `src/api/types`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
+| `src/api/<도메인>/types.ts`의 필드 이름을 바꾸면 두 종목 트리의 모든 사용처를 함께 고친다. | `pnpm typecheck` (CI) |
 | spectator 링크는 조직을 유지한다. URL은 `~/constants/routes`의 `routes`로 만들고 문자열 리터럴로 만들지 않는다. | 조직 화면용 `routes.*` 헬퍼는 타입으로 `orgId`를 요구한다. 리터럴 사용은 리뷰에서 확인. |
+| 앱에서는 `ky`를 직접 import하지 않고, API 코드는 `~/api`에서만 가져온다([`docs/API.md`](docs/API.md)). | oxlint `no-restricted-imports` (`pnpm lint`, CI) |
+| `Suspense`에는 `fallback`을 주고, 한 함수에서 `useSuspenseQuery`를 이어 부르지 않는다. mutation 정의를 펼친 뒤 `onSuccess`를 덮어쓰지 않는다. | oxlint `hcc/*` (`scripts/oxlint-plugin-hcc.mjs`, `pnpm lint`, CI) |
+| 화면에서 `error.response`의 본문을 읽지 않는다. 서버 문구는 `HTTPError.userMessage`를, 저장 실패 문구는 앱의 `src/utils/http-error.ts`를 쓴다([`docs/API.md`](docs/API.md)). | 강제 수단 없음. 리뷰에서 확인. |
 | manager의 세션 만료(401) 처리는 `apps/manager/src/api/fetcher.ts` 한 곳에 둔다. 화면별 토큰 검사를 추가하지 않는다. | 강제 수단 없음. 리뷰에서 확인. |
 | 콘솔 출력은 `console.warn`·`console.error`만 쓴다. 훅은 조건문·반복문 밖에서 호출한다. | oxlint `no-console`, `rules-of-hooks` (`pnpm lint`, CI) |
 | 커밋 메시지는 Conventional Commits를 따른다. | commitlint (`commit-msg` 훅) |
-| `src/api/types`의 필드를 바꾸기 전에 API 문서에서 응답 형태를 확인한다. 서버와 달라도 타입은 컴파일된다. | 강제 수단 없음(타입을 생성할 API 스키마가 없음). 판단. |
+| `src/api/<도메인>/types.ts`의 필드를 바꾸기 전에 API 문서에서 응답 형태를 확인한다. 서버와 달라도 타입은 컴파일된다. | 강제 수단 없음(타입을 생성할 API 스키마가 없음). 판단. |
 
 ## 추가 참고
 
 - 도메인 용어·엔티티 관계: [`docs/DOMAIN.md`](docs/DOMAIN.md)
+- API 레이어 규칙: [`docs/API.md`](docs/API.md)
+- 로딩과 오류 UI 규칙: [`docs/ASYNC_UI.md`](docs/ASYNC_UI.md)
 - 화면 변경을 dev API로 확인할 때: `.claude/skills/`의 `verify-manager`, `verify-spectator`
 - 디자인·Next.js·React 성능 작업: `.agents/skills/`의 해당 skill을 먼저 읽는다.

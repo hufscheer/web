@@ -2,6 +2,8 @@ import { Typography } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import Link from 'next/link';
 
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
@@ -19,9 +21,11 @@ const Page = () => {
       <Header title="대회 관리" menu={<LeagueCreateMenu />} arrow />
 
       <div className="column h-full w-full gap-1.5 overflow-y-auto">
-        <Suspense clientOnly>
-          <LeagueOverview />
-        </Suspense>
+        <QueryErrorBoundary message="대회 목록을 불러오지 못했어요.">
+          <Suspense clientOnly fallback={<PageSpinner />}>
+            <LeagueOverview />
+          </Suspense>
+        </QueryErrorBoundary>
       </div>
     </>
   );

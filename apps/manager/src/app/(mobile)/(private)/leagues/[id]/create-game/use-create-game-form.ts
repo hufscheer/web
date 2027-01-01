@@ -1,11 +1,12 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
-import { type GameFormType, useCreateGames } from '~/api';
+import { type GameFormType, gameMutations } from '~/api';
 import { handleFormError } from '~/utils/form-util';
 
 import { getGameFormDefaults, type Step } from './constants';
@@ -17,7 +18,7 @@ type UseCreateGameFormProps = {
 
 export const useCreateGameForm = ({ leagueId }: UseCreateGameFormProps) => {
   const router = useRouter();
-  const { mutate } = useCreateGames();
+  const { mutate } = useMutation(gameMutations.create());
   const [step, setStep] = useState<Step>(0);
 
   const form = useForm<GameFormType>({

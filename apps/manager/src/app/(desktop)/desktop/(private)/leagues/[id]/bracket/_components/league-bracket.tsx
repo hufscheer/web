@@ -1,11 +1,11 @@
 'use client';
 
-import { useSuspenseQueries } from '@hcc/api-base';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 
 import type { Bracket } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { leagueQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { routes } from '~/app/(desktop)/_constants/routes';
@@ -34,9 +34,9 @@ const placementOf = (bracket: Bracket) => {
 export const LeagueBracket = ({ leagueId }: { leagueId: number }) => {
   const [{ data: leagueData }, { data: leagueTeams }, { data: bracket }] = useSuspenseQueries({
     queries: [
-      queryKeys.leagues.detail({ leagueId }),
-      queryKeys.leagues.teams({ leagueId }),
-      queryKeys.leagues.bracket({ leagueId }),
+      leagueQueries.detail({ leagueId }),
+      leagueQueries.teams({ leagueId }),
+      leagueQueries.bracket({ leagueId }),
     ],
   });
 

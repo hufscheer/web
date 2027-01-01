@@ -1,9 +1,10 @@
 'use client';
 
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
-import { useCreatePlayers, useUpdatePlayers } from '~/api';
+import { playerMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText, Field, FormCard, TextInput } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
@@ -38,8 +39,8 @@ export const PlayerForm = ({ playerId, initialName, initialStudentNumber, teamNa
   const [added, setAdded] = useState<{ name: string; studentNumber: string }[]>([]);
   const nameRef = useRef<HTMLInputElement>(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const { mutateAsync: createPlayer } = useCreatePlayers();
-  const { mutateAsync: updatePlayer } = useUpdatePlayers();
+  const { mutateAsync: createPlayer } = useMutation(playerMutations.create());
+  const { mutateAsync: updatePlayer } = useMutation(playerMutations.update());
 
   const isEdit = playerId !== undefined;
   const invalid = validate(name, studentNumber);
@@ -71,7 +72,7 @@ export const PlayerForm = ({ playerId, initialName, initialStudentNumber, teamNa
       push(isEdit ? '선수가 수정되었어요' : '선수가 등록되었어요');
       router.push(routes.players);
     } catch (e) {
-      pushError(await parseHTTPError(e, '요청을 처리하지 못했어요.'));
+      pushError(parseHTTPError(e, '요청을 처리하지 못했어요.'));
       setPending(false);
     }
   };

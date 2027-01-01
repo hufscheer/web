@@ -1,14 +1,13 @@
-import { useQueryClient } from '@hcc/api-base';
+import { HTTPError } from '@hcc/api-base';
 import { toast } from '@hcc/ui';
 import { sendGAEvent } from '@next/third-parties/google';
-import { HTTPError } from 'ky';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import type { PushFollowsType } from '~/api';
 
-import { replacePushFollows, usePushFollows } from '~/api';
-import { handleHTTPError } from '~/api/http-error';
-import { queryKeys } from '~/api/queryKey';
+import { replacePushFollows, pushQueries } from '~/api';
+import { handleHTTPError } from '~/utils/http-error';
 import {
   ensurePushDevice,
   getFcmToken,
@@ -41,7 +40,11 @@ export const useTeamNotification = (teamId: number) => {
 
   // 기기 설정에서 알림 권한을 끄면 서버 구독이 남아 있어도 꺼진 것으로 보여준다.
   const deviceKey = permission === 'granted' ? (device?.deviceKey ?? null) : null;
-  const { data: follows, error } = usePushFollows(deviceKey);
+  const { data: follows, error } = useQuery({
+    ...pushQueries.follows({ deviceKey: deviceKey ?? '' }),
+    // 등록된 기기가 없으면 요청하지 않는다
+    enabled: deviceKey !== null,
+  });
   const isFollowing = follows?.teamIds.includes(teamId) ?? false;
 
   // 토큰이 무효해져 서버가 기기를 지운 경우
@@ -51,7 +54,7 @@ export const useTeamNotification = (teamId: number) => {
 
   const fetchFollows = async (key: string) => {
     try {
-      return await qc.fetchQuery(queryKeys.push.follows({ deviceKey: key }));
+      return await qc.query(pushQueries.follows({ deviceKey: key }));
     } catch (error) {
       if (isPushDeviceNotFound(error)) return null;
       throw error;
@@ -61,7 +64,7 @@ export const useTeamNotification = (teamId: number) => {
   const saveTeamIds = async (key: string, current: PushFollowsType, teamIds: number[]) => {
     const next = { ...current, teamIds };
     await replacePushFollows({ deviceKey: key, ...next });
-    qc.setQueryData(queryKeys.push.follows({ deviceKey: key }).queryKey, next);
+    qc.setQueryData(pushQueries.follows({ deviceKey: key }).queryKey, next);
   };
 
   const subscribe = async () => {

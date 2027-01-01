@@ -2,7 +2,7 @@
 
 import { notFound, useParams } from 'next/navigation';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { Header } from '~/components/layout';
 

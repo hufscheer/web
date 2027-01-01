@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 
-import type { GameLineupPlayingType } from '~/api/types';
+import type { GameLineupPlayingType } from '~/api';
 
 export type SelectOption = { label: string; value: string };
 

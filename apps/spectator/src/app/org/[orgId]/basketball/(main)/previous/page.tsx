@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 
-import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { Suspense } from '@suspensive/react';
 
-import { ErrorMessage } from '~/app/org/[orgId]/_components/error-message';
+import { LeagueListSkeleton } from '~/app/org/[orgId]/_components/card-list-skeleton';
 import { YearFilter } from '~/app/org/[orgId]/_components/previous/year-filter';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 
 import { LeagueCardList } from './_components/league-card-list';
 
@@ -22,14 +23,14 @@ export default async function Page({ searchParams }: PageProps) {
 
   return (
     <div className="flex flex-1 flex-col">
-      <ErrorBoundary fallback={<ErrorMessage />}>
-        <Suspense clientOnly>
-          <YearFilter selectedYear={selectedYear} />
-          <div className="column flex-1 px-5">
+      <YearFilter selectedYear={selectedYear} />
+      <div className="column flex-1 px-5">
+        <QueryErrorBoundary>
+          <Suspense clientOnly fallback={<LeagueListSkeleton />}>
             <LeagueCardList year={selectedYear} />
-          </div>
-        </Suspense>
-      </ErrorBoundary>
+          </Suspense>
+        </QueryErrorBoundary>
+      </div>
     </div>
   );
 }

@@ -2,16 +2,17 @@
 
 import { ChevronForwardIcon } from '@hcc/icons';
 import { Badge, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 
-import { useSuspenseLeaguesHome } from '~/api';
+import { leagueQueries } from '~/api';
 import { routes } from '~/constants/routes';
 import { SportIcon } from '~/constants/sports';
 
 import { GameCard } from './game-card';
 
 export const MatchOverview = () => {
-  const { data } = useSuspenseLeaguesHome();
+  const { data } = useSuspenseQuery(leagueQueries.home);
 
   return (
     <div className="column w-full flex-1 gap-1.5 overflow-y-auto pt-1.5">

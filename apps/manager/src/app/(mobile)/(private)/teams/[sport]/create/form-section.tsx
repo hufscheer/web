@@ -1,19 +1,19 @@
 'use client';
 
 import { toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
-import type { TeamFormType } from '~/api';
-import type { SportType } from '~/api/types';
+import type { TeamFormType, SportType } from '~/api';
 
-import { useCreateTeams } from '~/api';
+import { teamMutations } from '~/api';
 import { TeamForm } from '~/app/(mobile)/(private)/teams/_components/team-form';
 import { useImageUpload } from '~/hooks';
 import { parseHTTPError } from '~/utils/http-error';
 
 export function FormSection({ sportType }: { sportType: SportType }) {
   const router = useRouter();
-  const { mutateAsync: createTeam } = useCreateTeams();
+  const { mutateAsync: createTeam } = useMutation(teamMutations.create());
   const { uploadImage } = useImageUpload();
 
   const handleSubmit = async (data: TeamFormType) => {
@@ -29,7 +29,7 @@ export function FormSection({ sportType }: { sportType: SportType }) {
       toast.success('팀이 생성되었어요');
       router.back();
     } catch (error) {
-      toast.error(await parseHTTPError(error, '팀 생성에 실패했어요'));
+      toast.error(parseHTTPError(error, '팀 생성에 실패했어요'));
     }
   };
 

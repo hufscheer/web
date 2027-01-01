@@ -1,8 +1,9 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQueries } from '@tanstack/react-query';
 
-import { type GameStateType, useSuspenseGames, useSuspenseLeague } from '~/api';
+import { type GameStateType, gameQueries, leagueQueries } from '~/api';
 import { GameCard } from '~/app/(mobile)/(private)/_components/game-card';
 
 type Props = {
@@ -11,8 +12,12 @@ type Props = {
 };
 
 export const GameList = ({ id, state }: Props) => {
-  const { data } = useSuspenseGames({ league_id: id, state, size: 100 });
-  const { data: league } = useSuspenseLeague({ leagueId: id });
+  const [{ data }, { data: league }] = useSuspenseQueries({
+    queries: [
+      gameQueries.list({ league_id: id, state, size: 100 }),
+      leagueQueries.detail({ leagueId: id }),
+    ],
+  });
 
   return (
     <div>
@@ -46,19 +51,5 @@ export const GameList = ({ id, state }: Props) => {
         </Typography>
       )}
     </div>
-  );
-};
-
-export const GameListError = () => {
-  return (
-    <Typography
-      className="bg-white p-5 text-center"
-      color={tokens.color.neutral[500]}
-      fontSize={14}
-      weight="medium"
-      lineHeight="none"
-    >
-      경기 데이터를 불러오는 중에 오류가 발생했어요.
-    </Typography>
   );
 };

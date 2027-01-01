@@ -4,6 +4,7 @@ import { Spinner } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import { FormProvider } from 'react-hook-form';
 
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { SwitchCase } from '~/components/feature';
 
 import { StepProgress } from '../_components/step-progress';
@@ -30,19 +31,23 @@ export const CreateGame = ({ leagueId }: Props) => {
             value={step}
             caseBy={{
               0: (
-                <Suspense fallback={<Spinner className="self-center" />} clientOnly>
-                  <BasicInfoStep leagueId={leagueId} onNext={goNext} onSubmit={submit} />
-                </Suspense>
+                <QueryErrorBoundary message="경기 정보를 불러오지 못했어요.">
+                  <Suspense fallback={<Spinner className="self-center" />} clientOnly>
+                    <BasicInfoStep leagueId={leagueId} onNext={goNext} onSubmit={submit} />
+                  </Suspense>
+                </QueryErrorBoundary>
               ),
               1: (
-                <Suspense fallback={<Spinner className="self-center" />} clientOnly>
-                  <LineupStep
-                    leagueId={leagueId}
-                    onNext={goNext}
-                    onPrevious={goPrev}
-                    onSubmit={submit}
-                  />
-                </Suspense>
+                <QueryErrorBoundary message="라인업 정보를 불러오지 못했어요.">
+                  <Suspense fallback={<Spinner className="self-center" />} clientOnly>
+                    <LineupStep
+                      leagueId={leagueId}
+                      onNext={goNext}
+                      onPrevious={goPrev}
+                      onSubmit={submit}
+                    />
+                  </Suspense>
+                </QueryErrorBoundary>
               ),
               2: <VideoStep onPrevious={goPrev} />,
             }}

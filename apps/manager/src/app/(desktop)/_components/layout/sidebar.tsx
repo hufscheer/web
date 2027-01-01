@@ -11,11 +11,12 @@ import {
   SmsIcon,
   SportsAndOutdoorsIcon,
 } from '@hcc/icons';
+import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
 
-import { useMemberInfo } from '~/api';
+import { memberQueries } from '~/api';
 import { openCommandPalette } from '~/app/(desktop)/_components/layout/command-palette';
 import { BASE, routes } from '~/app/(desktop)/_constants/routes';
 import { useMyLiveGames } from '~/app/(desktop)/_hooks/useMyGames';
@@ -67,7 +68,7 @@ const logout = async () => {
 
 export const Sidebar = () => {
   const pathname = usePathname();
-  const { data: member } = useMemberInfo();
+  const { data: member } = useQuery(memberQueries.info);
   const liveGames = useMyLiveGames();
   const collapsed = useSyncExternalStore(collapseStore.subscribe, collapseStore.get, () => false);
 

@@ -3,12 +3,14 @@
 import type { ComponentProps } from 'react';
 
 import { Collapsible } from '@base-ui/react';
-import { Skeleton } from '@hcc/ui';
+import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { useSuspenseGame } from '~/api';
+import { gameQueries } from '~/api';
 import { QuarterScore } from '~/app/org/[orgId]/_components/game/banner/quarter-score';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { cn } from '~/utils/cn';
 
 type Props = {
@@ -16,7 +18,7 @@ type Props = {
 };
 
 export const Banner = ({ gameId }: Props) => {
-  const { data } = useSuspenseGame({ gameId });
+  const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const [homeTeam, awayTeam] = data.gameTeams;
 
   return (
@@ -40,9 +42,9 @@ export const Banner = ({ gameId }: Props) => {
 
 export const BannerSkeleton = () => {
   return (
-    <>
-      <Skeleton className="h-24 bg-(--color-primary-100)" />
-    </>
+    <LoadingRegion className="animate-none" label="경기 정보 불러오는 중">
+      <Skeleton className="h-[120px] rounded-none bg-(--color-primary-100)" />
+    </LoadingRegion>
   );
 };
 
@@ -56,9 +58,11 @@ const QuarterScoreToggle = ({ gameId }: QuarterScoreToggleProps) => {
   return (
     <Collapsible.Root className="flex flex-col items-center">
       <Collapsible.Panel className="w-full pt-3">
-        <Suspense fallback={<Skeleton className="h-20 rounded-lg" />}>
-          <QuarterScore gameId={gameId} />
-        </Suspense>
+        <QueryErrorBoundary message="쿼터별 점수를 불러오지 못했어요.">
+          <Suspense fallback={<Skeleton className="h-20 rounded-lg" />}>
+            <QuarterScore gameId={gameId} />
+          </Suspense>
+        </QueryErrorBoundary>
       </Collapsible.Panel>
       <Collapsible.Trigger
         render={(props, state) => <QuarterScoreTrigger open={state.open} {...props} />}

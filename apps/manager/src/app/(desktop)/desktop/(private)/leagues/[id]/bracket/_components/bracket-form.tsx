@@ -1,12 +1,13 @@
 'use client';
 
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import type { BracketEntryType, LeagueTeamType } from '~/api';
 import type { League } from '~/app/(desktop)/_types';
 
-import { useUpdateBracket } from '~/api';
+import { leagueMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText, SelectInput } from '~/app/(desktop)/_components/ui/field';
 import { routes } from '~/app/(desktop)/_constants/routes';
@@ -31,7 +32,7 @@ export const BracketForm = ({
   initialPlacement: Placement;
 }) => {
   const router = useRouter();
-  const { mutateAsync: saveBracket } = useUpdateBracket();
+  const { mutateAsync: saveBracket } = useMutation(leagueMutations.updateBracket());
 
   // 예선(100)은 토너먼트 트리가 아니라 대진표를 만들 수 없다
   const sizes = roundsUpTo(league.maxRound).filter((size) => size !== 100);
@@ -87,7 +88,7 @@ export const BracketForm = ({
       await saveBracket({ leagueId: league.leagueId, size, entries });
       router.push(routes.league(league.leagueId));
     } catch (e) {
-      setError(await parseHTTPError(e, '대진표를 저장하지 못했어요.'));
+      setError(parseHTTPError(e, '대진표를 저장하지 못했어요.'));
       setPending(false);
     }
   };

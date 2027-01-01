@@ -1,10 +1,11 @@
 'use client';
 
 import { DeleteOutlineIcon } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import { useDeletePlayers } from '~/api';
+import { playerMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ConfirmDialog } from '~/app/(desktop)/_components/ui/confirm-dialog';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
@@ -21,15 +22,15 @@ export const PlayerDeleteButton = ({
   const router = useRouter();
   const { toasts, pushError } = useToasts();
   const [open, setOpen] = useState(false);
-  const { mutate: deletePlayer, isPending, isSuccess } = useDeletePlayers();
+  const { mutate: deletePlayer, isPending, isSuccess } = useMutation(playerMutations.delete());
 
   const confirm = () =>
     deletePlayer(
       { id: playerId },
       {
         onSuccess: () => router.push(routes.players),
-        onError: async (error) => {
-          pushError(await parseHTTPError(error, '선수를 삭제하지 못했어요.'));
+        onError: (error) => {
+          pushError(parseHTTPError(error, '선수를 삭제하지 못했어요.'));
           setOpen(false);
         },
       },

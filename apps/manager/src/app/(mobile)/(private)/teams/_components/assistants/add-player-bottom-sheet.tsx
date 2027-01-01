@@ -2,19 +2,18 @@
 
 import { SendFillIcon } from '@hcc/icons';
 import { BottomSheet, Button, Modal, toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import type { SportType } from '~/api/types/leagues';
-import type { ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerData } from '~/api/types/nl';
+import type { SportType, ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerData } from '~/api';
 
-import { useCheckDuplicateNL } from '~/api/mutations/useCheckDuplicateNL';
-import { useParseNL } from '~/api/mutations/useParseNL';
-import { useRegisterNL } from '~/api/mutations/useRegisterNL';
+import { nlMutations } from '~/api';
 import hccLogo from '~/app/icon.png';
 import { useImageUpload } from '~/hooks';
+import { parseHTTPError } from '~/utils/http-error';
 
 import { ChatMessage } from './chat-message';
 import { TypingIndicator } from './loading/typing-indicator';
@@ -74,10 +73,12 @@ export const AddPlayerBottomSheet = ({
   const [displayMessages, setDisplayMessages] = useState<ChatMessageType[]>([]);
   const [showLeaveModal, setShowLeaveModal] = useState(false);
 
-  const { mutate: parseNL, isPending: isParsing } = useParseNL();
-  const { mutate: checkDuplicateNL, isPending: isCheckingDuplicate } = useCheckDuplicateNL();
+  const { mutate: parseNL, isPending: isParsing } = useMutation(nlMutations.parse());
+  const { mutate: checkDuplicateNL, isPending: isCheckingDuplicate } = useMutation(
+    nlMutations.checkDuplicate(),
+  );
   const { uploadImage } = useImageUpload();
-  const { mutate: registerNL, isPending: isRegistering } = useRegisterNL();
+  const { mutate: registerNL, isPending: isRegistering } = useMutation(nlMutations.register());
 
   const scrollToBottom = useCallback(() => {
     setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }), 100);
@@ -165,16 +166,12 @@ export const AddPlayerBottomSheet = ({
               setStage('final-list');
             }
           },
-          onError: async (error) => {
+          onError: (error) => {
             console.error('[CheckDuplicateNL Error]', error);
-            let errorMessage = '죄송해요. 중복 확인 중 오류가 발생했어요. 다시 시도해주세요.';
-            try {
-              const body = await (error as { response?: Response }).response?.json();
-              if (body?.displayMessage) errorMessage = body.displayMessage;
-              else if (body?.message) errorMessage = body.message;
-            } catch {
-              /* ignore */
-            }
+            const errorMessage = parseHTTPError(
+              error,
+              '죄송해요. 중복 확인 중 오류가 발생했어요. 다시 시도해주세요.',
+            );
             setDisplayMessages((prev) => [
               ...prev,
               {
@@ -330,16 +327,12 @@ export const AddPlayerBottomSheet = ({
           router.push(`/teams/${sportPath}`);
         }, 500);
       },
-      onError: async (error) => {
+      onError: (error) => {
         console.error('[RegisterNL Error]', error);
-        let errorMessage = '죄송해요. 등록 중 오류가 발생했어요. 다시 시도해주세요.';
-        try {
-          const body = await (error as { response?: Response }).response?.json();
-          if (body?.displayMessage) errorMessage = body.displayMessage;
-          else if (body?.message) errorMessage = body.message;
-        } catch {
-          /* ignore */
-        }
+        const errorMessage = parseHTTPError(
+          error,
+          '죄송해요. 등록 중 오류가 발생했어요. 다시 시도해주세요.',
+        );
         setDisplayMessages((prev) => [
           ...prev,
           {

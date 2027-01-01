@@ -3,17 +3,18 @@
 import { ChevronForwardIcon } from '@hcc/icons';
 import { formatTime } from '@hcc/toolkit';
 import { Badge, Button, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
-import { useSuspenseLeaguesLeague } from '~/api';
+import { leagueQueries } from '~/api';
 import { getRoundLabel } from '~/constants/leagues';
 import { routes } from '~/constants/routes';
 import { SportIcon } from '~/constants/sports';
 
 export const LeagueOverview = () => {
-  const { data } = useSuspenseLeaguesLeague();
+  const { data } = useSuspenseQuery(leagueQueries.league);
   const router = useRouter();
   return (
     <Fragment>
@@ -66,7 +67,7 @@ export const LeagueOverview = () => {
             </div>
           </Link>
 
-          <div className="row-between mt-4 gap-2.5">
+          <div className="mt-4 row-between gap-2.5">
             {/* <Button
               className="flex-1"
               size="sm"

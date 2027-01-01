@@ -1,6 +1,8 @@
-import { ErrorBoundary, Suspense } from '@suspensive/react';
+import { Suspense } from '@suspensive/react';
 import { notFound } from 'next/navigation';
 
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { Header } from '~/components/layout';
 
 import { LeagueEditContainer } from './_components/form-section';
@@ -18,14 +20,14 @@ const Page = async ({ params }: Props) => {
 
   return (
     <>
-      <ErrorBoundary
-        fallback={<div className="p-4">대회 정보를 불러오는 중 오류가 발생했어요.</div>}
-      >
-        <Suspense fallback={null} clientOnly>
-          <Header title="대회 정보 수정" arrow menu={<LeagueDeleteMenu leagueId={id} />} />
-          <LeagueEditContainer leagueId={id} />
-        </Suspense>
-      </ErrorBoundary>
+      <Header title="대회 정보 수정" arrow menu={<LeagueDeleteMenu leagueId={id} />} />
+      <div className="h-full">
+        <QueryErrorBoundary message="대회 정보를 불러오는 중에 오류가 발생했어요.">
+          <Suspense fallback={<PageSpinner />} clientOnly>
+            <LeagueEditContainer leagueId={id} />
+          </Suspense>
+        </QueryErrorBoundary>
+      </div>
       {/* <div className="column h-full overflow-y-auto">{id}</div> */}
     </>
   );

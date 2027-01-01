@@ -1,12 +1,13 @@
 'use client';
 
+import { useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
-import { type GameListType, type GameStateType, useSuspenseGames } from '~/api';
+import { type GameListType, type GameStateType, gameQueries } from '~/api';
 import { GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
@@ -69,12 +70,10 @@ export const GameList = (props: Props) => {
     league_team_id: props.selectedTeams.join(','),
     size: 20,
   };
-  const { data: playing } = useSuspenseGames({ ...query, state: 'PLAYING' });
-  const { data: scheduled } = useSuspenseGames({ ...query, state: 'SCHEDULED' });
-  const { data: finished } = useSuspenseGames({ ...query, state: 'FINISHED' });
-  const gamesByState = [playing, scheduled, finished].map((data) =>
-    data.content.flatMap((league) => league.games),
-  );
+  const results = useSuspenseQueries({
+    queries: states.map((state) => gameQueries.list({ ...query, state })),
+  });
+  const gamesByState = results.map(({ data }) => data.content.flatMap((league) => league.games));
 
   if (gamesByState.every((games) => games.length === 0)) {
     return (

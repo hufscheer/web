@@ -1,14 +1,14 @@
 'use client';
 
-import { useQuery, useSuspenseQuery } from '@hcc/api-base';
+import { HTTPError } from '@hcc/api-base';
 import { AddIcon, ChevronForwardIcon } from '@hcc/icons';
-import { HTTPError } from 'ky';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
 import type { Player, SportType } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { playerQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { Button } from '~/app/(desktop)/_components/ui/button';
@@ -37,12 +37,12 @@ export default function PlayersClient() {
   const keyword = useDebounce(query, 250).trim();
   const [sport, setSport] = useState<'ALL' | SportType | 'NONE'>('ALL');
 
-  const { data: firstPage } = useSuspenseQuery(queryKeys.players.search({ size: 100 }));
+  const { data: firstPage } = useSuspenseQuery(playerQueries.search({ size: 100 }));
   const players = useMemo(() => firstPage.content.map(toPlayer), [firstPage]);
 
   // 서버가 이름·학번 검색을 지원한다. 첫 페이지만 받아 두고 거르면 뒤쪽 선수가 안 잡힌다
   const searching = keyword !== '';
-  const search = useQuery({ ...queryKeys.players.search(searchOf(keyword)), enabled: searching });
+  const search = useQuery({ ...playerQueries.search(searchOf(keyword)), enabled: searching });
   const searched = useMemo(() => (search.data?.content ?? []).map(toPlayer), [search.data]);
 
   // 검색 실패를 "결과 없음"으로 보여 주면 없는 선수를 또 만들게 된다

@@ -1,10 +1,11 @@
 'use client';
 
 import { Button } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useDeferredValue, useMemo, useState } from 'react';
 
-import { useManagerTeams, useTeamUnits, type SportType } from '~/api';
+import { type SportType, teamQueries } from '~/api';
 import { KoFuzzy } from '~/utils/ko-fuzzy';
 
 type RegisteredTeam = {
@@ -48,10 +49,10 @@ export const SelectTeam = ({
   maxSelectCount,
   sportType,
 }: TeamCreationFormProps) => {
-  const { data: teamUnits = [], isLoading: isUnitsLoading } = useTeamUnits(sportType);
-  const unitNames = useMemo(() => teamUnits.map((u) => u.unitName), [teamUnits]);
-  const { data: teams = [], isLoading: isTeamsLoading } = useManagerTeams(unitNames, sportType);
-  const isLoading = isUnitsLoading || isTeamsLoading;
+  const { data: teams } = useSuspenseQuery({
+    ...teamQueries.manager,
+    select: (data) => data.filter((team) => team.sportType === sportType),
+  });
   const deferredValue = useDeferredValue(value);
 
   const groupedByUnit = useMemo(() => {
@@ -123,9 +124,6 @@ export const SelectTeam = ({
       onRegister(selectedTeams);
     }
   };
-  if (isLoading) {
-    return <div className="p-4 text-center">팀 정보를 불러오는 중입니다...</div>;
-  }
   if (affiliations.length === 0) {
     return <div className="p-4 text-center">불러올 팀 정보가 없습니다.</div>;
   }

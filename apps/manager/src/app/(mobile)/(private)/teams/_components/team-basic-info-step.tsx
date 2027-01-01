@@ -1,12 +1,15 @@
 import { CheckCircleIcon, DeleteForeverIcon, FilterHdrIcon, AddIcon } from '@hcc/icons';
-import { Button, Input, LEGACY_Select, Typography } from '@hcc/ui';
+import { Button, Input, LEGACY_Select, LoadingRegion, Skeleton, Typography } from '@hcc/ui';
+import { Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useRef } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { twMerge } from 'tailwind-merge';
 
 import type { TeamFormType } from '~/api';
 
-import { useTeamUnits } from '~/api/queries/useTeamUnits';
+import { teamQueries } from '~/api';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { ImageUploader } from '~/components/ui';
 import { colorPalette } from '~/constants/teams';
 
@@ -17,7 +20,6 @@ type Props = {
 export const TeamBasicInfoStep = ({ onNext }: Props) => {
   const { register, control, watch } = useFormContext<TeamFormType>();
   const colorInputRef = useRef<HTMLInputElement>(null);
-  const { data: units = [] } = useTeamUnits(watch('sportType'));
 
   const isValid = Boolean(watch('name').trim() && watch('unit').trim() && watch('teamColor'));
   const defaultPalette = [...colorPalette];
@@ -26,7 +28,7 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
       <div className="min-h-0 flex-1 overflow-y-auto">
         <Typography weight="semibold">팀 정보</Typography>
 
-        <div className="column mt-4 gap-3">
+        <div className="mt-4 column gap-3">
           <Controller
             name="logoImageUrl"
             control={control}
@@ -35,7 +37,7 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
                 <div className="flex w-full justify-between rounded-lg border border-neutral-100 p-4">
                   <ImageUploader onChange={(file) => field.onChange(file)}>
                     {(src) => (
-                      <span className="center relative h-20 w-20 cursor-pointer overflow-hidden rounded-lg bg-neutral-50">
+                      <span className="relative center h-20 w-20 cursor-pointer overflow-hidden rounded-lg bg-neutral-50">
                         <FilterHdrIcon size={40} />
 
                         <span
@@ -71,18 +73,18 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
             placeholder="팀 이름"
           />
 
-          <LEGACY_Select
-            {...register('unit', { required: '소속은 필수 입력값이에요.' })}
-            size="lg"
-            placeholder="소속"
-            required
-          >
-            {units.map((unit) => (
-              <option key={unit.id} value={unit.unitName}>
-                {unit.unitName}
-              </option>
-            ))}
-          </LEGACY_Select>
+          <QueryErrorBoundary message="소속 목록을 불러오지 못했어요.">
+            <Suspense
+              clientOnly
+              fallback={
+                <LoadingRegion>
+                  <Skeleton className="h-[52px] w-full p-0" />
+                </LoadingRegion>
+              }
+            >
+              <UnitSelect />
+            </Suspense>
+          </QueryErrorBoundary>
         </div>
 
         <Typography className="mt-4 mb-2" weight="semibold">
@@ -165,5 +167,25 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
         </Button>
       </div>
     </div>
+  );
+};
+
+const UnitSelect = () => {
+  const { register, watch } = useFormContext<TeamFormType>();
+  const { data: units } = useSuspenseQuery(teamQueries.units({ sportType: watch('sportType') }));
+
+  return (
+    <LEGACY_Select
+      {...register('unit', { required: '소속은 필수 입력값이에요.' })}
+      size="lg"
+      placeholder="소속"
+      required
+    >
+      {units.map((unit) => (
+        <option key={unit.id} value={unit.unitName}>
+          {unit.unitName}
+        </option>
+      ))}
+    </LEGACY_Select>
   );
 };

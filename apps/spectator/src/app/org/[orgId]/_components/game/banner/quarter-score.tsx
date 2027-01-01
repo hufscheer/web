@@ -2,12 +2,12 @@
 
 import type { ComponentType, ReactNode } from 'react';
 
+import { useSuspenseQueries } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import type { GameQuarterScoresType } from '~/api';
 
-import { useSuspenseGame } from '~/api';
-import { useSuspenseGameQuarterScores } from '~/api/queries/useGameQuarterScores';
+import { gameQueries } from '~/api';
 import { cn } from '~/utils/cn';
 
 const QUARTER_LABELS = ['1Q', '2Q', '3Q', '4Q', 'OT'];
@@ -17,8 +17,9 @@ interface QuarterScoreProps {
 }
 
 export const QuarterScore = ({ gameId }: QuarterScoreProps) => {
-  const { data: quarterScores } = useSuspenseGameQuarterScores({ gameId });
-  const { data: gameInfo } = useSuspenseGame({ gameId });
+  const [{ data: quarterScores }, { data: gameInfo }] = useSuspenseQueries({
+    queries: [gameQueries.quarterScores({ gameId }), gameQueries.detail({ gameId })],
+  });
 
   const [homeTeam, awayTeam] = gameInfo.gameTeams;
 

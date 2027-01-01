@@ -1,4 +1,4 @@
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 export const SPORT_SLUGS = ['soccer', 'basketball'] as const;
 export type SportSlug = (typeof SPORT_SLUGS)[number];

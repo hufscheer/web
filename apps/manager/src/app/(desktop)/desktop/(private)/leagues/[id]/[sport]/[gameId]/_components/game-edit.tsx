@@ -1,11 +1,11 @@
 'use client';
 
-import { useSuspenseQueries } from '@hcc/api-base';
+import { useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 
 import type { SportType } from '~/api';
 
-import { queryKeys } from '~/api';
+import { gameQueries, leagueQueries } from '~/api';
 import { NotFoundState } from '~/app/(desktop)/_components/error-state';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { Button } from '~/app/(desktop)/_components/ui/button';
@@ -25,10 +25,10 @@ export const GameEdit = ({ leagueId, gameId, sportType }: Props) => {
   const [{ data: detail }, { data: league }, { data: lineups }, { data: playing }] =
     useSuspenseQueries({
       queries: [
-        queryKeys.games.detail({ gameId }),
-        queryKeys.leagues.detail({ leagueId }),
-        queryKeys.games.lineup({ gameId }),
-        queryKeys.games.lineupPlaying({ gameId }),
+        gameQueries.detail({ gameId }),
+        leagueQueries.detail({ leagueId }),
+        gameQueries.lineup({ gameId }),
+        gameQueries.lineupPlaying({ gameId }),
       ],
     });
 

@@ -1,22 +1,40 @@
 'use client';
 import { SmsIcon } from '@hcc/icons';
-import { Skeleton } from '@hcc/ui';
+import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
+import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-import type { SportType } from '~/api';
+import type { SportType, TeamSummaryType } from '~/api';
 
-import { useSuspenseTeamGames, useTeamWithSummaryPlaceholder } from '~/api';
+import { teamQueries } from '~/api';
 import { EmptyState, GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
+import { GameCardSkeleton } from '../card-list-skeleton';
+import { QueryErrorBoundary } from '../query-error-boundary';
 import { TeamCard } from './team-card';
 import { TeamTrophy } from './trophy';
 
+/** 팀 목록에서 넘어왔으면 목록의 팀 정보를 먼저 보여주고, 상세 응답이 오면 바꾼다 */
+const useTeamWithSummaryPlaceholder = (id: number) => {
+  const queryClient = useQueryClient();
+
+  return useQuery({
+    ...teamQueries.detail({ id }),
+    placeholderData: () =>
+      queryClient
+        .getQueriesData<TeamSummaryType[]>({ queryKey: teamQueries.allSummary })
+        .flatMap(([, summaries]) => summaries ?? [])
+        .find((summary) => summary.teamDetail.teamId === id)?.teamDetail,
+    throwOnError: true,
+  });
+};
+
 export const TeamInfo = ({ id }: { id: number }) => {
-  const { data: team } = useTeamWithSummaryPlaceholder({ id });
+  const { data: team } = useTeamWithSummaryPlaceholder(id);
 
   if (!team) return <TeamInfoSkeleton />;
 
@@ -26,9 +44,11 @@ export const TeamInfo = ({ id }: { id: number }) => {
         <TeamCard.Header team={team} />
         <TeamCard.Divider />
         <TeamTrophy trophies={team.trophies} />
-        <Suspense clientOnly fallback={<TeamGamesSkeleton />}>
-          <TeamGames id={id} sportType={team.sportType} />
-        </Suspense>
+        <QueryErrorBoundary message="경기 기록을 불러오지 못했어요.">
+          <Suspense clientOnly fallback={<TeamGamesSkeleton />}>
+            <TeamGames id={id} sportType={team.sportType} />
+          </Suspense>
+        </QueryErrorBoundary>
       </TeamCard>
     </div>
   );
@@ -37,7 +57,7 @@ export const TeamInfo = ({ id }: { id: number }) => {
 const TeamGames = ({ id, sportType }: { id: number; sportType: SportType }) => {
   const router = useRouter();
   const { organizationId } = useOrganizationId();
-  const { data: games } = useSuspenseTeamGames({ id });
+  const { data: games } = useSuspenseQuery(teamQueries.games({ id }));
 
   return (
     <TeamCard.Content className={games.length === 0 ? 'flex-1' : undefined}>
@@ -89,10 +109,10 @@ const TeamGames = ({ id, sportType }: { id: number; sportType: SportType }) => {
 /* ----- skeleton ----- */
 
 const TeamGamesSkeleton = () => (
-  <div className="flex flex-col gap-5">
-    <Skeleton className="h-28 rounded-lg" />
-    <Skeleton className="h-28 rounded-lg" />
-  </div>
+  <LoadingRegion className="flex flex-col gap-5">
+    <GameCardSkeleton />
+    <GameCardSkeleton />
+  </LoadingRegion>
 );
 
 export const TeamInfoSkeleton = () => (
@@ -100,7 +120,7 @@ export const TeamInfoSkeleton = () => (
     <TeamCard className="flex flex-1 flex-col">
       <div className="flex items-center gap-3">
         <Skeleton className="size-8 shrink-0 rounded-full p-0" />
-        <Skeleton className="h-5 w-32" />
+        <Skeleton className="h-5 w-32 p-0" />
       </div>
       <TeamCard.Divider />
       <TeamGamesSkeleton />

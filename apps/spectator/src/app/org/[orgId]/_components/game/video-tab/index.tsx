@@ -1,15 +1,16 @@
 'use client';
 
 import { tokens, Typography } from '@hcc/ui';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { useSuspenseGameVideo } from '~/api';
+import { gameQueries } from '~/api';
 
 type Props = {
   gameId: number;
 };
 
 export const VideoTab = ({ gameId }: Props) => {
-  const { data } = useSuspenseGameVideo({ gameId });
+  const { data } = useSuspenseQuery(gameQueries.video({ gameId }));
 
   if (!data || !data.videoId) {
     return (

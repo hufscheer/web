@@ -2,11 +2,12 @@
 
 import { DeleteForeverIcon } from '@hcc/icons';
 import { Button, Typography, toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import Image from 'next/image';
 
 import type { TimelineRecord } from '~/api';
 
-import { useDeleteTimeline } from '~/api/mutations/useDeleteTimeline';
+import { timelineMutations } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 import { useTimelineDeleteMode } from './timeline-delete-context';
@@ -55,7 +56,7 @@ export const TimelineRecordDeleteButton = ({
   className?: string;
 }) => {
   const { isDeleteMode } = useTimelineDeleteMode();
-  const { mutate: deleteTimeline } = useDeleteTimeline({ gameId });
+  const { mutate: deleteTimeline } = useMutation(timelineMutations.delete());
 
   if (!isDeleteMode) return null;
 

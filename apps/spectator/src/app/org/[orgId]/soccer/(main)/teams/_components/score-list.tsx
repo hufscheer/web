@@ -1,8 +1,7 @@
 import { SportsAndOutdoorsIcon } from '@hcc/icons';
 import { tokens, Typography } from '@hcc/ui';
 
-import type { TopScorerType } from '~/api';
-import type { SportType } from '~/api/types';
+import type { TopScorerType, SportType } from '~/api';
 
 import { getSportScoreUnit } from '~/utils/sport-route';
 
@@ -18,7 +17,7 @@ export const ScoreList = ({ scorers, sport, limit = 3 }: ScoreListProps) => {
   const scoreUnit = getSportScoreUnit(sport);
 
   return (
-    <div className="column mt-2 gap-1">
+    <div className="mt-2 column gap-1">
       {scorers.length === 0 && (
         <Typography color={tokens.color.neutral[500]} fontSize={13} weight="medium">
           아직 득점 기록이 없어요

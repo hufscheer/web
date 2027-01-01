@@ -1,14 +1,15 @@
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-import { useLeaguesLeague, useSuspenseLeaguesLeague } from '~/api';
+import { leagueQueries } from '~/api';
 import { toManagerLeague } from '~/app/(desktop)/_utils/convert';
 
 export const useMyLeagues = () => {
-  const { data } = useLeaguesLeague();
+  const { data } = useQuery(leagueQueries.league);
   return useMemo(() => (data ?? []).map(toManagerLeague), [data]);
 };
 
 export const useSuspenseMyLeagues = () => {
-  const { data } = useSuspenseLeaguesLeague();
+  const { data } = useSuspenseQuery(leagueQueries.league);
   return useMemo(() => data.map(toManagerLeague), [data]);
 };

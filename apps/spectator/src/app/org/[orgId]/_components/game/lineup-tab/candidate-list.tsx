@@ -3,20 +3,14 @@
 import { Accordion, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
-import { LineupNotRegisteredError, useSuspenseGame, useSuspenseGameLineup } from '~/api';
+import type { GameLineupType, GameType } from '~/api';
 
 type Props = {
-  gameId: number;
+  gameTeams: GameType['gameTeams'];
+  lineup: GameLineupType[];
 };
 
-export const CandidateList = ({ gameId }: Props) => {
-  const { data: game } = useSuspenseGame({ gameId });
-  const { data: lineup } = useSuspenseGameLineup({ gameId });
-
-  if (game.gameTeams.length !== 2 || lineup.length !== 2) {
-    throw new LineupNotRegisteredError();
-  }
-
+export const CandidateList = ({ gameTeams, lineup }: Props) => {
   return (
     <Accordion type="single" collapsible>
       <Accordion.Item value="candidates">
@@ -33,7 +27,7 @@ export const CandidateList = ({ gameId }: Props) => {
 
         <Accordion.Content>
           <div className="grid grid-cols-[50%_1px_50%] pt-5">
-            {game.gameTeams.map((team, index) => (
+            {gameTeams.map((team, index) => (
               <div
                 key={team.gameTeamId}
                 className={twMerge('column w-full gap-3 px-5', index === 0 ? 'order-1' : 'order-3')}

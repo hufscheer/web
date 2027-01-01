@@ -1,9 +1,9 @@
 'use client';
 
-import { useQuery } from '@hcc/api-base';
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import { queryKeys } from '~/api';
+import { playerQueries } from '~/api';
 import { TextInput } from '~/app/(desktop)/_components/ui/field';
 import { useDebounce } from '~/hooks';
 
@@ -21,7 +21,7 @@ export const PlayerPicker = ({ excludeIds, onPick }: Props) => {
   const [query, setQuery] = useState('');
   const keyword = useDebounce(query, 250).trim();
   const { data, isFetching } = useQuery({
-    ...queryKeys.players.search(searchOf(keyword)),
+    ...playerQueries.search(searchOf(keyword)),
     enabled: keyword !== '',
   });
 

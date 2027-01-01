@@ -8,19 +8,13 @@ import {
   SportsAndOutdoorsIcon,
   TradeMonoIcon,
 } from '@hcc/icons';
+import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 
 import type { ProgressAvailableAction } from '~/api';
 import type { Game, Lineup, LineupPlayer, TimelineRecord } from '~/app/(desktop)/_types';
 
-import {
-  useCreateTimelineFoul,
-  useCreateTimelinePK,
-  useCreateTimelineScore,
-  useCreateTimelinesProgress,
-  useCreateTimelinesReplace,
-  useCreateTimelinesWarning,
-} from '~/api';
+import { timelineMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { recordCopy } from '~/app/(desktop)/_utils/convert';
 import { cn } from '~/utils/cn';
@@ -35,7 +29,9 @@ type Props = {
   onAddRecord: (record: NewRecord) => void;
   onSubstitute: (teamIndex: 0 | 1, outId: number, inId: number) => void;
   /** 지금 기록할 수 있는 진행 동작. 쿼터 목록을 화면에 박아 두면 상태 머신을 건너뛴 전환이 눌려 400 이 난다 */
-  progressActions: ProgressAvailableAction[];
+  /** 아직 받지 못했으면 undefined 다. 빈 배열은 기록할 진행이 없다는 뜻이다 */
+  progressActions: ProgressAvailableAction[] | undefined;
+  hasProgressError: boolean;
   onToast: (message: string) => void;
   onError: (message: string) => void;
   onSaved: (saved: boolean) => void;
@@ -79,18 +75,18 @@ export const RecordPanel = ({
   onAddRecord,
   onSubstitute,
   progressActions,
+  hasProgressError,
   onToast,
   onError,
   onSaved,
 }: Props) => {
   const [saving, startSaving] = useTransition();
-  const byGame = { gameId: game.gameId };
-  const { mutateAsync: createScore } = useCreateTimelineScore(byGame);
-  const { mutateAsync: createReplacement } = useCreateTimelinesReplace(byGame);
-  const { mutateAsync: createFoul } = useCreateTimelineFoul(byGame);
-  const { mutateAsync: createWarning } = useCreateTimelinesWarning(byGame);
-  const { mutateAsync: createPk } = useCreateTimelinePK(byGame);
-  const { mutateAsync: createProgress } = useCreateTimelinesProgress(byGame);
+  const { mutateAsync: createScore } = useMutation(timelineMutations.createScore());
+  const { mutateAsync: createReplacement } = useMutation(timelineMutations.createReplacement());
+  const { mutateAsync: createFoul } = useMutation(timelineMutations.createFoul());
+  const { mutateAsync: createWarning } = useMutation(timelineMutations.createWarning());
+  const { mutateAsync: createPk } = useMutation(timelineMutations.createPK());
+  const { mutateAsync: createProgress } = useMutation(timelineMutations.createProgress());
 
   const base = {
     gameId: game.gameId,
@@ -111,7 +107,7 @@ export const RecordPanel = ({
         onToast(done);
         onSaved(true);
       } catch (error) {
-        onError(await parseHTTPError(error, '기록을 저장하지 못했어요.'));
+        onError(parseHTTPError(error, '기록을 저장하지 못했어요.'));
         onSaved(false);
       }
     });
@@ -751,9 +747,13 @@ export const RecordPanel = ({
 
         {tab === 'progress' && (
           <div className="flex flex-col gap-1.5">
-            {progressActions.length === 0 ? (
+            {!progressActions?.length ? (
               <p className="text-t7 rounded-[var(--radius-control)] border border-[var(--color-greyscale-50)] px-3 py-4 text-center text-[var(--color-neutral-400)]">
-                지금 기록할 수 있는 진행이 없어요.
+                {progressActions
+                  ? '지금 기록할 수 있는 진행이 없어요.'
+                  : hasProgressError
+                    ? '진행 목록을 불러오지 못했어요. 잠시 후 다시 불러올게요.'
+                    : '진행 목록을 불러오는 중…'}
               </p>
             ) : (
               progressActions.map((action) => {

@@ -6,8 +6,9 @@ import { Suspense } from '@suspensive/react';
 import Link from 'next/link';
 import { notFound, useParams, useSearchParams } from 'next/navigation';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
 
@@ -43,16 +44,18 @@ const Page = () => {
 
       <div className="column h-full overflow-hidden bg-white">
         <SportTabs />
-        <Suspense
-          fallback={
-            <div className="center p-5">
-              <Spinner size="lg" color="neutral" />
-            </div>
-          }
-          clientOnly
-        >
-          <TeamList edit={edit} sportType={sportType} />
-        </Suspense>
+        <QueryErrorBoundary message="팀 목록을 불러오지 못했어요.">
+          <Suspense
+            fallback={
+              <div className="center p-5">
+                <Spinner size="lg" color="neutral" />
+              </div>
+            }
+            clientOnly
+          >
+            <TeamList edit={edit} sportType={sportType} />
+          </Suspense>
+        </QueryErrorBoundary>
 
         <div className="fixed bottom-5 ml-5 w-full max-w-[calc(min(var(--app-max-width),100%)-40px)] gap-0.5">
           <Button

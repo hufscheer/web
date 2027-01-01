@@ -1,21 +1,12 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { GameLineupPlayingType, GameLineupType } from '~/api';
 import type { Game, Lineup, TeamPlayerRow } from '~/app/(desktop)/_types';
 
-import {
-  queryKeys,
-  useCreateGameTeamsLineup,
-  useDeleteGameTeamsLineup,
-  useUpdateGamesCandidate,
-  useUpdateGamesCaptainRegister,
-  useUpdateGamesCaptainRevoke,
-  useUpdateGamesPosition,
-  useUpdateGamesStarter,
-} from '~/api';
+import { teamQueries, gameQueries, lineupMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { ErrorText } from '~/app/(desktop)/_components/ui/field';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
@@ -26,7 +17,7 @@ import {
   type LineupEntry,
 } from '~/app/(desktop)/desktop/(private)/leagues/[id]/create-game/_components/lineup-panel';
 import { getStarterLimit } from '~/constants/leagues';
-import { parseHTTPError } from '~/utils/http-error';
+import { parseHTTPError, UserFacingError } from '~/utils/http-error';
 
 import { isEmptyPlan, planTeam, type TeamPlan } from './lineup-plan';
 
@@ -156,7 +147,7 @@ const runPlan = async (
     await api.revokeCaptain({ gameId, lineupPlayerId: plan.captain.lineupPlayerId });
   } else if (plan.captain?.action === 'register') {
     const id = ids.get(plan.captain.playerId);
-    if (typeof id !== 'number') throw new Error('주장으로 지정할 선수를 찾지 못했어요.');
+    if (typeof id !== 'number') throw new UserFacingError('주장으로 지정할 선수를 찾지 못했어요.');
     await api.registerCaptain({ gameId, lineupPlayerId: id });
   }
 
@@ -173,13 +164,14 @@ type Props = {
 export const LineupEditor = ({ game, lineups, playing }: Props) => {
   const queryClient = useQueryClient();
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: addLineup } = useCreateGameTeamsLineup();
-  const { mutateAsync: removeLineup } = useDeleteGameTeamsLineup();
-  const { mutateAsync: toStarter } = useUpdateGamesStarter();
-  const { mutateAsync: toCandidate } = useUpdateGamesCandidate();
-  const { mutateAsync: registerCaptain } = useUpdateGamesCaptainRegister();
-  const { mutateAsync: revokeCaptain } = useUpdateGamesCaptainRevoke();
-  const { mutateAsync: updatePosition } = useUpdateGamesPosition();
+  const { mutateAsync: saveLineup } = useMutation(lineupMutations.batch());
+  const { mutateAsync: addLineup } = useMutation(lineupMutations.createPlayer());
+  const { mutateAsync: removeLineup } = useMutation(lineupMutations.deletePlayer());
+  const { mutateAsync: toStarter } = useMutation(lineupMutations.updateToStarter());
+  const { mutateAsync: toCandidate } = useMutation(lineupMutations.updateToCandidate());
+  const { mutateAsync: registerCaptain } = useMutation(lineupMutations.registerCaptain());
+  const { mutateAsync: revokeCaptain } = useMutation(lineupMutations.revokeCaptain());
+  const { mutateAsync: updatePosition } = useMutation(lineupMutations.updatePosition());
 
   const starterLimit = getStarterLimit(game.sportType);
 
@@ -189,7 +181,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
   const [seen, setSeen] = useState({ lineups, playing });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // 저장 중에는 각 요청이 라인업 쿼리를 새로 불러와 데이터가 계속 바뀐다. 끝난 뒤에 한 번만 다시 시작한다
+  // 저장이 끝나면 라인업 쿼리를 다시 받는다. 그 데이터로 save 가 화면을 한 번만 다시 시작한다
   const pendingRef = useRef(false);
 
   // 서버 데이터가 새로 오면 편집 중이던 내용을 버리고 그 상태로 다시 시작한다
@@ -212,9 +204,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       let didFail = false;
       if (teamId !== null) {
         try {
-          rows = toTeamPlayerRows(
-            await queryClient.fetchQuery(queryKeys.teams.teamplayers({ id: teamId })),
-          );
+          rows = toTeamPlayerRows(await queryClient.query(teamQueries.teamplayers({ id: teamId })));
         } catch {
           didFail = true;
         }
@@ -259,37 +249,31 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
       updatePosition,
     };
     try {
-      for (const side of [0, 1] as Side[]) {
-        await runPlan(
-          api,
-          game.gameId,
-          game.gameTeams[side].gameTeamId,
-          original[side],
-          plans[side],
-        );
-      }
+      await saveLineup(async () => {
+        for (const side of [0, 1] as Side[]) {
+          await runPlan(
+            api,
+            game.gameId,
+            game.gameTeams[side].gameTeamId,
+            original[side],
+            plans[side],
+          );
+        }
+      });
       push('라인업을 저장했어요');
     } catch (e) {
-      const message = await parseHTTPError(
-        e,
-        e instanceof Error && e.message ? e.message : '라인업을 저장하지 못했어요.',
-      );
+      const message = parseHTTPError(e, '라인업을 저장하지 못했어요.');
       pushError(message);
       setError(
         `${message} 라인업이 일부만 저장됐을 수 있어요. 화면을 서버 상태로 다시 불러왔어요.`,
       );
     } finally {
-      // 성공이든 실패든 서버 상태를 다시 읽어 편집 화면을 그 상태로 다시 시작한다
+      // 성공이든 실패든 저장이 끝나며 다시 받은 서버 상태로 편집 화면을 다시 시작한다. 그 조회가 실패했을 때만
+      // 무효화된 채로 남아 있어 여기서 한 번 더 요청한다
       try {
         const [freshLineups, freshPlaying] = await Promise.all([
-          queryClient.fetchQuery({
-            ...queryKeys.games.lineup({ gameId: game.gameId }),
-            staleTime: 0,
-          }),
-          queryClient.fetchQuery({
-            ...queryKeys.games.lineupPlaying({ gameId: game.gameId }),
-            staleTime: 0,
-          }),
+          queryClient.query(gameQueries.lineup({ gameId: game.gameId })),
+          queryClient.query(gameQueries.lineupPlaying({ gameId: game.gameId })),
         ]);
         setSeen({ lineups: freshLineups, playing: freshPlaying });
         setEdited(build(freshLineups, freshPlaying, game, rosters));

@@ -4,7 +4,7 @@ import { CalendarMonthIcon } from '@hcc/icons';
 import { Typography } from '@hcc/ui';
 import Link from 'next/link';
 
-import type { SportType } from '~/api/types';
+import type { SportType } from '~/api';
 
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';

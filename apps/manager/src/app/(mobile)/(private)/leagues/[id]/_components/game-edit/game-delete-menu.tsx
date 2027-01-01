@@ -1,9 +1,10 @@
 'use client';
 
 import { tokens, Typography, toast } from '@hcc/ui';
+import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
-import { useDeleteGames } from '~/api';
+import { gameMutations } from '~/api';
 import { AlertDialog } from '~/components/ui';
 
 type Props = {
@@ -13,7 +14,7 @@ type Props = {
 
 export const GameDeleteMenu = ({ leagueId, gameId }: Props) => {
   const router = useRouter();
-  const { mutateAsync } = useDeleteGames();
+  const { mutateAsync } = useMutation(gameMutations.delete());
 
   const handleGameDelete = async (): Promise<void> => {
     try {

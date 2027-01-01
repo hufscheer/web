@@ -1,14 +1,14 @@
 'use client';
 
-import { useQueryClient, useSuspenseQueries } from '@hcc/api-base';
 import { AddIcon, ChevronForwardIcon, SettingsIcon, SmsIcon } from '@hcc/icons';
+import { useQueryClient, useSuspenseQueries } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import type { GameStateType } from '~/api';
 import type { Game } from '~/app/(desktop)/_types';
 
-import { queryKeys } from '~/api';
+import { gameQueries, leagueQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { SportTag } from '~/app/(desktop)/_components/sport-tag';
 import { Badge, LiveBadge } from '~/app/(desktop)/_components/ui/badge';
@@ -24,7 +24,7 @@ import { LeagueStatisticsPanel } from './league-statistics';
 
 // `/leagues/{id}/games` 는 삭제된 팀을 가리키는 경기가 있으면 500 이라 상태별 목록으로 받는다
 const gamesOf = (leagueId: number, state: GameStateType) =>
-  queryKeys.games.list({ league_id: leagueId, state, size: 100 });
+  gameQueries.list({ league_id: leagueId, state, size: 100 });
 
 function GameStateBadge({ state }: { state: Game['state'] }) {
   if (state === 'PLAYING') return <LiveBadge />;
@@ -32,18 +32,23 @@ function GameStateBadge({ state }: { state: Game['state'] }) {
   return <Badge variant="primary">예정</Badge>;
 }
 
+const noop = () => {};
+
 /** 통계는 실패해도 페이지가 떠야 해서 따로 받는다. 본문을 기다리지 않게 먼저 요청해 둔다 */
 const usePrefetchStatistics = (leagueId: number) => {
   const queryClient = useQueryClient();
   const payload = { leagueId };
 
-  const statistics = queryKeys.leagues.statistics(payload);
-  const topScorers = queryKeys.leagues.topScorers(payload);
-  const cheerCount = queryKeys.leagues.cheerCount(payload);
+  const statistics = leagueQueries.statistics(payload);
+  const topScorers = leagueQueries.topScorers(payload);
+  const cheerCount = leagueQueries.cheerCount(payload);
 
-  if (!queryClient.getQueryState(statistics.queryKey)) void queryClient.prefetchQuery(statistics);
-  if (!queryClient.getQueryState(topScorers.queryKey)) void queryClient.prefetchQuery(topScorers);
-  if (!queryClient.getQueryState(cheerCount.queryKey)) void queryClient.prefetchQuery(cheerCount);
+  if (!queryClient.getQueryState(statistics.queryKey))
+    void queryClient.query(statistics).catch(noop);
+  if (!queryClient.getQueryState(topScorers.queryKey))
+    void queryClient.query(topScorers).catch(noop);
+  if (!queryClient.getQueryState(cheerCount.queryKey))
+    void queryClient.query(cheerCount).catch(noop);
 };
 
 export const LeagueDetail = ({ leagueId }: { leagueId: number }) => {
@@ -52,11 +57,11 @@ export const LeagueDetail = ({ leagueId }: { leagueId: number }) => {
 
   const [{ data: leagueData }, playing, scheduled, finished] = useSuspenseQueries({
     queries: [
-      queryKeys.leagues.detail({ leagueId }),
+      leagueQueries.detail({ leagueId }),
       gamesOf(leagueId, 'PLAYING'),
       gamesOf(leagueId, 'SCHEDULED'),
       gamesOf(leagueId, 'FINISHED'),
-      // queryKeys.leagues.bracket({ leagueId }),
+      // leagueQueries.bracket({ leagueId }),
     ],
   });
 

@@ -1,6 +1,8 @@
 'use client';
 
-import { useSuspensePlayer } from '~/api';
+import { useSuspenseQuery } from '@tanstack/react-query';
+
+import { playerQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { PlayerForm } from '~/app/(desktop)/desktop/(private)/players/_components/player-form';
 import { getSportConfig } from '~/constants/sports';
@@ -8,7 +10,7 @@ import { getSportConfig } from '~/constants/sports';
 import { PlayerDeleteButton } from './player-delete-button';
 
 export const PlayerDetail = ({ playerId }: { playerId: number }) => {
-  const { data: player } = useSuspensePlayer({ id: playerId });
+  const { data: player } = useSuspenseQuery(playerQueries.detail({ id: playerId }));
   const teams = player.teams ?? [];
 
   return (

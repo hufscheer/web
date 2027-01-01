@@ -1,12 +1,12 @@
 'use client';
 
-import { useQueryClient } from '@hcc/api-base';
 import { HCCBigLogo } from '@hcc/icons';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 import type { CheckDuplicateNLResponse } from '~/api';
 
-import { postPlayers, queryKeys, useCheckDuplicateNL, useParseNL } from '~/api';
+import { postPlayers, playerQueries, nlMutations } from '~/api';
 import { Button } from '~/app/(desktop)/_components/ui/button';
 import { Toasts, useToasts } from '~/app/(desktop)/_components/ui/toast';
 import { RosterTextInput } from '~/app/(desktop)/desktop/(private)/teams/_components/roster-text-input';
@@ -24,8 +24,8 @@ type CheckedPlayer = CheckDuplicateNLResponse['players'][number];
 export const PlayerRosterAssistant = ({ onClose }: Props) => {
   const qc = useQueryClient();
   const { toasts, push, pushError } = useToasts();
-  const { mutateAsync: parseRoster } = useParseNL();
-  const { mutateAsync: checkDuplicates } = useCheckDuplicateNL();
+  const { mutateAsync: parseRoster } = useMutation(nlMutations.parse());
+  const { mutateAsync: checkDuplicates } = useMutation(nlMutations.checkDuplicate());
 
   const [text, setText] = useState('');
   const [checked, setChecked] = useState<CheckedPlayer[] | null>(null);
@@ -64,7 +64,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
       // 이미 있는 선수는 처음부터 빼 둔다. 넣어도 서버가 학번 중복으로 막는다
       setExcluded(result.players.filter((p) => p.status !== 'NEW').map((p) => p.studentNumber));
     } catch (e) {
-      pushError(await parseHTTPError(e, '명단을 읽지 못했어요'));
+      pushError(parseHTTPError(e, '명단을 읽지 못했어요'));
     } finally {
       setParsing(false);
     }
@@ -82,9 +82,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
       try {
         await postPlayers({ name: player.name, studentNumber: player.studentNumber });
       } catch (e) {
-        failures.push(
-          `${player.name}(${player.studentNumber}) — ${await parseHTTPError(e, '실패')}`,
-        );
+        failures.push(`${player.name}(${player.studentNumber}) — ${parseHTTPError(e, '실패')}`);
       }
       setProgress({ done: i + 1, total: targets.length });
     }
@@ -92,7 +90,7 @@ export const PlayerRosterAssistant = ({ onClose }: Props) => {
     setSaving(false);
     setProgress(null);
     // 한 명씩 다시 불러오지 않고 끝나고 한 번만 갱신한다
-    void qc.invalidateQueries({ queryKey: queryKeys.players._def });
+    void qc.invalidateQueries({ queryKey: playerQueries.all });
 
     if (failures.length === 0) {
       push(`${targets.length}명 등록했어요`);
