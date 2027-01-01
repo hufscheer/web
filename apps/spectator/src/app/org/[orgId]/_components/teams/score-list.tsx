@@ -2,7 +2,7 @@ import { tokens, Typography } from '@hcc/ui';
 
 import type { TopScorerType } from '~/api';
 
-import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
+import { BallIcon } from '~/app/org/[orgId]/_components/ball-icon';
 import { SPORTS } from '~/constants/sports';
 import { useSport } from '~/hooks/useSport';
 
@@ -16,7 +16,6 @@ export const ScoreList = ({ scorers, limit = 3 }: ScoreListProps) => {
   if (!scorers) return null;
 
   const { scoreUnit } = SPORTS[sport];
-  const { BallIcon } = SPORT_UI[sport];
 
   return (
     <div className="mt-2 column gap-1">

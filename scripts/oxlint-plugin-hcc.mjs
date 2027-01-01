@@ -106,7 +106,7 @@ const noSportComparison = {
       context.report({
         node,
         message:
-          "종목 이름을 비교하지 말고 'SPORTS[sport]', 'SPORT_UI[sport]' 같은 설정에서 꺼내 쓰세요. .claude/rules/sport.md 참고.",
+          "종목 이름을 비교하지 말고 'SPORTS[sport]'나 '<대상>_BY_SPORT[sport]' 설정에서 꺼내 쓰세요. .claude/rules/sport.md 참고.",
       });
 
     return {

@@ -1,9 +1,4 @@
-import { FoulIcon, SportsAndOutdoorsIcon, TradeHorizontalIcon } from '@hcc/icons';
-
 import type { ProgressType, ScoreRecordType, SportType, TimelineRecordType } from '~/api';
-
-import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
-import { cn } from '~/utils/cn';
 
 type RecordLabel = {
   getScoreLabel: (record: ScoreRecordType) => string;
@@ -24,51 +19,6 @@ const RECORD_LABEL_BY_SPORT = {
     foulLabel: '파울',
   },
 } satisfies Record<SportType, RecordLabel>;
-
-export const getRecordIcon = (record: TimelineRecordType, sport: SportType) => {
-  const { BallIcon } = SPORT_UI[sport];
-
-  switch (record.type) {
-    case 'SCORE':
-      return (
-        <BallIcon
-          size={16}
-          className={record.ownGoalRecord ? 'text-[var(--color-danger-600)]' : undefined}
-        />
-      );
-    case 'OWN_GOAL':
-      return <SportsAndOutdoorsIcon size={16} className="text-[var(--color-danger-600)]" />;
-    case 'SOCCER_REPLACEMENT':
-    case 'BASKETBALL_REPLACEMENT':
-      return <TradeHorizontalIcon size={16} />;
-    case 'WARNING_CARD':
-      return (
-        <div
-          className={cn(
-            'h-4 w-3 rounded-sm',
-            record.warningCardRecord?.warningCardType === 'YELLOW'
-              ? 'bg-[var(--color-yellow-400)]'
-              : 'bg-[var(--color-danger-600)]',
-          )}
-        />
-      );
-    case 'FOUL':
-      return <FoulIcon size={16} />;
-    case 'PK':
-      return (
-        <SportsAndOutdoorsIcon
-          size={16}
-          className={
-            record.pkRecord.isSuccess
-              ? 'text-[var(--color-green-600)]'
-              : 'text-[var(--color-danger-600)]'
-          }
-        />
-      );
-    default:
-      return null;
-  }
-};
 
 export const getRecordTitle = (record: TimelineRecordType) => {
   if (record.type === 'SOCCER_REPLACEMENT' || record.type === 'BASKETBALL_REPLACEMENT') {

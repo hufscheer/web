@@ -8,7 +8,7 @@ type SportMeta = {
   scoreUnit: string;
 };
 
-/** 종목의 기본 정보와 여러 폴더가 쓰는 값. 컴포넌트나 아이콘은 `_components/sport-ui.ts`에 둔다(.claude/rules/sport.md) */
+/** 종목의 기본 정보와 여러 폴더가 쓰는 값. 컴포넌트는 넣지 않는다(.claude/rules/sport.md) */
 export const SPORTS = {
   SOCCER: { slug: 'soccer', label: '축구', emoji: '⚽', scoreUnit: '골' },
   BASKETBALL: { slug: 'basketball', label: '농구', emoji: '🏀', scoreUnit: '점' },

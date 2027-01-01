@@ -14,23 +14,41 @@ paths:
 | 질문 | 방법 |
 | --- | --- |
 | 서버 값으로 구분되나? | `switch (record.type)`. 예: 자책골, 선수 교체 |
+| UI가 다른가? | 종목을 스스로 고르는 컴포넌트를 만든다. 예: `BallIcon`, `BannerDetail` |
 | 종목의 기본 정보(이름, 이모지, URL 세그먼트)이거나 여러 폴더가 쓰는 값인가? | `constants/sports.ts`의 `SPORTS` |
-| 여러 폴더가 쓰는 컴포넌트나 아이콘인가? | `app/org/[orgId]/_components/sport-ui.ts`의 `SPORT_UI` |
-| 한 폴더 안에서만 쓰는 값, UI, 동작인가? | 쓰는 파일 안의 `<대상>_BY_SPORT`. 파일로 분리할 때만 export한다. 예: `game/banner/index.tsx`의 `BANNER_BY_SPORT` |
+| 한 폴더 안에서만 쓰는 값이나 문구인가? | 쓰는 파일 안의 `<대상>_BY_SPORT`. 계산이 필요하면 `sport`를 받는 순수 함수로 감싼다. 예: `getRecordSubtitle(record, sport)` |
 
-- 설정은 `satisfies Record<SportType, …>`로 선언한다. 종목을 추가할 때 빠진 곳이 컴파일 오류가 된다.
+- 설정은 모듈 수준의 객체로 두고 `satisfies Record<SportType, …>`로 선언한다. 종목을 추가할 때 빠진 곳이 컴파일 오류가 된다.
+- `Partial<Record<SportType, …>>`이나 `?? 기본값`을 쓰지 않는다. 빠진 종목이 드러나지 않는다.
 - 종목 목록이 필요하면 `SPORT_TYPES`를 쓴다. 배열이나 정규식에 종목을 직접 적지 않는다.
-- `<대상>_BY_SPORT`를 만들기 전에 같은 값이 `SPORTS`, `SPORT_UI`나 다른 `Record<SportType`에 있는지 검색한다. 다른 폴더에서도 필요해지면 복사하지 말고 `SPORTS`나 `SPORT_UI`로 옮긴다.
-- 한 화면에서만 쓰는 컴포넌트는 여러 파일이 쓰더라도 `SPORT_UI`에 넣지 않고 그 파일들의 공통 폴더에 둔다. `SPORT_UI`에 넣으면 다른 화면의 번들에도 들어간다.
-- `Partial<Record<SportType, …>>`이나 `?? 기본값`을 쓰지 않는다. 빠진 종목이 컴파일 오류로 드러나지 않는다.
+- 설정을 만들기 전에 같은 값이 `SPORTS`나 다른 `Record<SportType`에 있는지 검색한다. 다른 폴더에서도 필요해지면 복사하지 말고 `SPORTS`로 옮긴다.
 - `SPORTS`에는 React 컴포넌트를 넣지 않는다. `proxy.ts`도 이 파일을 쓴다.
 
-### `<대상>_BY_SPORT`를 파일로 분리하는 기준
+### UI는 컴포넌트가 고른다
 
-기본은 쓰는 파일 안에 둔다. 아래에 해당할 때만 분리한다.
+쓰는 쪽은 종목에 따라 무엇이 나오는지 모른다. `Banner`는 `<BannerDetail>`을 놓기만 하고, 그것이 쿼터 점수인지, 비어 있는지는 `BannerDetail`이 정한다.
 
-1. 설정 안에 JSX나 여러 줄짜리 로직이 들어가면 그 부분을 먼저 종목별 컴포넌트나 함수 파일로 뺀다. 설정은 원래 파일에 남긴다. 예: `quarter-score-toggle.tsx`
-2. 그래도 설정이 길어 컴포넌트를 읽는 데 방해가 되거나, 같은 폴더의 다른 파일도 그 설정을 쓰면 같은 폴더의 `<대상>-by-sport.ts`로 분리하고 export한다. 예: `banner-by-sport.ts`
+```tsx
+// game/banner/banner-detail.tsx
+const BANNER_DETAIL_BY_SPORT = {
+  SOCCER: null,
+  BASKETBALL: QuarterScoreToggle,
+} satisfies Record<SportType, ComponentType<Props> | null>;
+
+export const BannerDetail = ({ gameId }: Props) => {
+  const Detail = BANNER_DETAIL_BY_SPORT[useSport()];
+  return Detail && <Detail gameId={gameId} />;
+};
+```
+
+- 설정 객체는 고르는 컴포넌트와 같은 파일에 두고 export하지 않는다.
+- 설정에는 모듈에 정의된 컴포넌트만 넣는다. 렌더링 중에 컴포넌트를 만들면 상태가 초기화된다.
+- 컴포넌트 파일은 쓰는 곳들의 가장 가까운 공통 폴더에 둔다. 여러 화면이 쓰면 `app/org/[orgId]/_components/`다.
+- JSX를 반환하는 `get…` 함수 대신 컴포넌트를 만든다. 예: `RecordIcon`
+
+### 종목 훅은 `useSport()` 하나만 둔다
+
+정적 객체에서 값을 꺼내는 일은 훅이 아니다. `use<대상>BySport` 같은 훅을 만들지 않는다.
 
 ## 종목을 얻는 방법
 
@@ -41,17 +59,7 @@ paths:
 | 순수 함수, `[sport]` 밖에서도 쓰는 컴포넌트(`Header.LinkLogo`) | 인자나 prop으로 받는다 |
 | 데이터에 종목이 있을 때 | 그 값. 예: `team.sportType` |
 
-- `SPORTS`, `SPORT_UI` 객체를 서버 컴포넌트에서 클라이언트 컴포넌트로 넘기지 않는다. 컴포넌트와 함수는 직렬화되지 않는다.
-
-## 쓰는 방법
-
-```tsx
-const sport = useSport();
-const { scoreUnit } = SPORTS[sport];
-const { BallIcon } = SPORT_UI[sport];
-```
-
-- 설정을 직접 꺼낸다. `getSportEmoji()` 같은 getter를 만들지 않는다.
+- `SPORTS` 값은 `SPORTS[sport].scoreUnit`처럼 직접 꺼낸다. `getSportEmoji()` 같은 getter를 만들지 않는다.
 - 변수, prop, 인자 이름은 `sport`다. `sportType`은 API 필드에만 쓴다.
 
 ## 강제 수단
@@ -59,6 +67,7 @@ const { BallIcon } = SPORT_UI[sport];
 | 규칙 | 강제 수단 |
 | --- | --- |
 | 종목 이름을 비교하지 않는다 | oxlint `hcc/no-sport-comparison` (`pnpm lint`, CI) |
-| 같은 값을 여러 `<대상>_BY_SPORT`에 중복해서 적지 않는다 | 강제 수단 없음. 리뷰에서 확인한다 |
+| 같은 값을 여러 설정에 중복해서 적지 않는다 | 강제 수단 없음. 리뷰에서 확인한다 |
+| 종목별 UI는 그 UI를 맡은 컴포넌트가 고른다 | 강제 수단 없음. 리뷰에서 확인한다 |
 | 모든 종목을 설정에 채운다 | `satisfies Record<SportType, …>` (`pnpm typecheck`, CI) |
 | `골`, 축구공 아이콘처럼 한 종목의 값을 화면에 직접 쓰지 않는다 | 강제 수단 없음. 두 종목 화면을 모두 보고 확인한다 |

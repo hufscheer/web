@@ -8,9 +8,8 @@ import { Fragment } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { type TimelineRecordType, gameQueries } from '~/api';
-import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
+import { BallIcon } from '~/app/org/[orgId]/_components/ball-icon';
 import { useSuspenseGameTeamInfo } from '~/app/org/[orgId]/_hooks/useGameTeamInfo';
-import { useSport } from '~/hooks/useSport';
 
 type Props = {
   gameId: number;
@@ -66,7 +65,6 @@ const renderRecord = (record: TimelineRecordType) => {
 };
 
 const Score = ({ record }: { record: ScoreRecord }) => {
-  const { BallIcon } = SPORT_UI[useSport()];
   const { recordedAt, teamImageUrl, teamName, playerName } = record;
 
   return (

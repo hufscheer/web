@@ -5,7 +5,8 @@ import type { TimelineRecordType } from '~/api';
 
 import { useSport } from '~/hooks/useSport';
 
-import { getRecordIcon, getRecordSubtitle, getRecordTitle } from './_utils';
+import { getRecordSubtitle, getRecordTitle } from './_utils';
+import { RecordIcon } from './record-icon';
 
 type Props = {
   record: TimelineRecordType;
@@ -26,7 +27,7 @@ export const EventRecord = ({ record, homeTeamId }: Props) => {
         weight="medium"
         lineHeight="none"
       />
-      {getRecordIcon(record, sport)}
+      <RecordIcon record={record} />
       <div className="column gap-1">
         <Typography
           color={tokens.color.neutral[900]}
