@@ -1,4 +1,3 @@
-import { BasketballIcon, FoulIcon, TradeHorizontalIcon } from '@hcc/icons';
 import { tokens, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
@@ -6,48 +5,13 @@ import type { TimelineRecordTypeBySport } from '~/api';
 
 import { TimelineRecordDeleteButton } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete';
 
+import { BasketballRecordIcon } from './basketball-record-icon';
+import { getRecordSubtitle, getRecordTitle } from './basketball-record-text';
+
 type Props = {
   record: TimelineRecordTypeBySport<'BASKETBALL'>;
   homeTeamId: number;
   gameId: number;
-};
-
-const getBasketballIcon = (record: TimelineRecordTypeBySport<'BASKETBALL'>) => {
-  switch (record.type) {
-    case 'SCORE':
-      return <BasketballIcon size={16} />;
-    case 'BASKETBALL_REPLACEMENT':
-      return <TradeHorizontalIcon size={16} />;
-    case 'FOUL':
-      return <FoulIcon size={16} />;
-  }
-};
-
-const getBasketballSubtitle = (record: TimelineRecordTypeBySport<'BASKETBALL'>) => {
-  switch (record.type) {
-    case 'SCORE': {
-      const score = record.scoreRecord?.score;
-      if (score === 1) return '자유투';
-      return record.scoreRecord?.assistPlayerName
-        ? `${score}점슛 ${record.scoreRecord.assistPlayerName} 도움`
-        : `${score}점슛`;
-    }
-    case 'BASKETBALL_REPLACEMENT':
-      return record.replacementRecord.isFoulOut
-        ? `${record.playerName} 파울아웃`
-        : `${record.playerName} OUT`;
-    case 'FOUL':
-      return '파울';
-    default:
-      return '';
-  }
-};
-
-const getBasketballTitle = (record: TimelineRecordTypeBySport<'BASKETBALL'>): string => {
-  if (record.type === 'BASKETBALL_REPLACEMENT') {
-    return `${record.replacementRecord.replacedPlayerName} IN`;
-  }
-  return record.playerName;
 };
 
 export const BasketballEventRecord = ({ record, homeTeamId, gameId }: Props) => {
@@ -69,7 +33,7 @@ export const BasketballEventRecord = ({ record, homeTeamId, gameId }: Props) => 
           weight="medium"
           lineHeight="none"
         />
-        {getBasketballIcon(record)}
+        <BasketballRecordIcon record={record} />
         <div className="column gap-1">
           <Typography
             color={tokens.color.neutral[900]}
@@ -77,7 +41,7 @@ export const BasketballEventRecord = ({ record, homeTeamId, gameId }: Props) => 
             weight="medium"
             lineHeight="none"
           >
-            {getBasketballTitle(record)}
+            {getRecordTitle(record)}
           </Typography>
           <Typography
             color={tokens.color.neutral[500]}
@@ -85,7 +49,7 @@ export const BasketballEventRecord = ({ record, homeTeamId, gameId }: Props) => 
             weight="medium"
             lineHeight="none"
           >
-            {getBasketballSubtitle(record)}
+            {getRecordSubtitle(record)}
           </Typography>
         </div>
         <div

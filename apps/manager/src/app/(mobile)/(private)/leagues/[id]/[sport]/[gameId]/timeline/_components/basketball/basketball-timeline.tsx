@@ -6,7 +6,7 @@ import { Fragment, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { gameQueries } from '~/api';
-import { getProgressSemantics } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
+import { PROGRESS_LABEL } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/progress-label';
 import { TextRecord } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/text-record';
 import { useTimelineDeleteMode } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
 
@@ -127,7 +127,7 @@ export const BasketballTimeline = ({ gameId }: Props) => {
                 <TextRecord key={record.recordId} showDividerLine>
                   {record.progressRecord.gameProgressType === 'GAME_END'
                     ? '경기가 종료되었습니다.'
-                    : `${activeTimeline.gameQuarter.label}이(가) ${getProgressSemantics(record.progressRecord.gameProgressType)}되었습니다.`}
+                    : `${activeTimeline.gameQuarter.label}이(가) ${PROGRESS_LABEL[record.progressRecord.gameProgressType]}되었습니다.`}
                 </TextRecord>
               );
             }

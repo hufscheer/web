@@ -5,13 +5,15 @@ import { notFound } from 'next/navigation';
 import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { BlockedList } from '~/app/(mobile)/(private)/leagues/[id]/_components/game-cheertalk/blocked-list';
 import { Header } from '~/components/layout';
+import { parseSport } from '~/utils/sport';
 
 type Props = {
-  params: Promise<{ id: string; gameId: string }>;
+  params: Promise<{ id: string; sport: string; gameId: string }>;
 };
 
 const Page = async ({ params }: Props) => {
-  const { id: _id, gameId: _gameId } = await params;
+  const { id: _id, sport, gameId: _gameId } = await params;
+  parseSport(sport);
 
   if (!_gameId || Number.isNaN(Number(_gameId))) notFound();
   if (!_id || Number.isNaN(Number(_id))) notFound();

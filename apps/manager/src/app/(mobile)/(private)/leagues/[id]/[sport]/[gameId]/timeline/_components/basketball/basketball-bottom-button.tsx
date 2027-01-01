@@ -5,6 +5,7 @@ import { Button } from '@hcc/ui';
 import { useRouter } from 'next/navigation';
 
 import { routes } from '~/constants/routes';
+import { useSport } from '~/hooks/useSport';
 
 export type BasketballBottomSheetType = 'addScore' | 'changeStatus' | 'substitute' | 'foul';
 
@@ -18,6 +19,7 @@ export function BasketballBottomButton({
   onOpen: (type: BasketballBottomSheetType) => void;
 }) {
   const router = useRouter();
+  const sport = useSport();
   return (
     <div className="flex w-full flex-col gap-2 border-t border-neutral-100 bg-white p-5">
       <div className="row-between gap-2">
@@ -62,7 +64,7 @@ export function BasketballBottomButton({
           color="black"
           variant="ghost"
           size="sm"
-          onClick={() => router.push(`/${routes.game_cheertalks(leagueId, gameId, 'BASKETBALL')}`)}
+          onClick={() => router.push(`/${routes.game_cheertalks(leagueId, gameId, sport)}`)}
         >
           <SmsIcon /> 응원톡
         </Button>

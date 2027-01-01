@@ -3,12 +3,10 @@ import { twMerge } from 'tailwind-merge';
 
 import type { TimelineRecordTypeBySport } from '~/api';
 
-import {
-  getRecordIcon,
-  getRecordSubtitle,
-  getRecordTitle,
-} from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
 import { TimelineRecordDeleteButton } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete';
+
+import { SoccerRecordIcon } from './soccer-record-icon';
+import { getRecordSubtitle, getRecordTitle } from './soccer-record-text';
 
 type Props = {
   record: TimelineRecordTypeBySport<'SOCCER'>;
@@ -16,7 +14,7 @@ type Props = {
   gameId?: number;
 };
 
-export const EventRecord = ({ record, homeTeamId, gameId }: Props) => {
+export const SoccerEventRecord = ({ record, homeTeamId, gameId }: Props) => {
   const isAway = record.gameTeamId !== homeTeamId;
 
   return (
@@ -37,7 +35,7 @@ export const EventRecord = ({ record, homeTeamId, gameId }: Props) => {
         >
           {record.type === 'PK' ? 'P.S' : `${record.recordedAt}'`}
         </Typography>
-        {getRecordIcon(record)}
+        <SoccerRecordIcon record={record} />
         <div className="column gap-1">
           <Typography
             color={tokens.color.neutral[900]}

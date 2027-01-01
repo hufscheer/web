@@ -5,17 +5,17 @@ import { useSuspenseQueries } from '@tanstack/react-query';
 import { Fragment } from 'react';
 
 import { gameQueries } from '~/api';
-import { getProgressSemantics } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/_utils';
+import { PROGRESS_LABEL } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/progress-label';
 import { TextRecord } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/text-record';
 import { useTimelineDeleteMode } from '~/app/(mobile)/(private)/leagues/[id]/_components/timeline/timeline-delete-context';
 
-import { EventRecord } from './event-record';
+import { SoccerEventRecord } from './soccer-event-record';
 
 type Props = {
   gameId: number;
 };
 
-export const Timeline = ({ gameId }: Props) => {
+export const SoccerTimeline = ({ gameId }: Props) => {
   const { isDeleteMode } = useTimelineDeleteMode();
   const [{ data: game }, { data }] = useSuspenseQueries({
     queries: [gameQueries.detail({ gameId }), gameQueries.timeline({ gameId })],
@@ -61,7 +61,7 @@ export const Timeline = ({ gameId }: Props) => {
                   >
                     {record.progressRecord.gameProgressType === 'GAME_END'
                       ? '경기가 종료되었습니다.'
-                      : `${timeline.gameQuarter.label}이(가) ${getProgressSemantics(record.progressRecord.gameProgressType)}되었습니다.`}
+                      : `${timeline.gameQuarter.label}이(가) ${PROGRESS_LABEL[record.progressRecord.gameProgressType]}되었습니다.`}
                   </TextRecord>
                 );
               }
@@ -77,7 +77,7 @@ export const Timeline = ({ gameId }: Props) => {
               }
 
               return (
-                <EventRecord
+                <SoccerEventRecord
                   key={record.recordId}
                   record={record}
                   homeTeamId={homeTeamId}

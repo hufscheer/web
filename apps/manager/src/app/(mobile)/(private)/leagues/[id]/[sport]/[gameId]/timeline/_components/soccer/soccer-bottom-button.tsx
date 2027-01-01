@@ -4,24 +4,22 @@ import { AddCircleIcon, ErrorIcon, SettingsIcon, SmsIcon, TradeIcon } from '@hcc
 import { Button } from '@hcc/ui';
 import { useRouter } from 'next/navigation';
 
-import type { SportType } from '~/api';
-
 import { routes } from '~/constants/routes';
+import { useSport } from '~/hooks/useSport';
 
-export type BottomSheetType = 'addScore' | 'changeStatus' | 'substitute' | 'warning';
+export type SoccerBottomSheetType = 'addScore' | 'changeStatus' | 'substitute' | 'warning';
 
-export function BottomButton({
+export function SoccerBottomButton({
   leagueId,
   gameId,
-  sportType,
   onOpen,
 }: {
   leagueId: number;
   gameId: number;
-  sportType: SportType;
-  onOpen: (type: BottomSheetType) => void;
+  onOpen: (type: SoccerBottomSheetType) => void;
 }) {
   const router = useRouter();
+  const sport = useSport();
   return (
     <div className="flex w-full flex-col gap-2 border-t border-neutral-100 bg-white p-5">
       <div className="row-between gap-2">
@@ -66,7 +64,7 @@ export function BottomButton({
           color="black"
           variant="ghost"
           size="sm"
-          onClick={() => router.push(`/${routes.game_cheertalks(leagueId, gameId, sportType)}`)}
+          onClick={() => router.push(`/${routes.game_cheertalks(leagueId, gameId, sport)}`)}
         >
           <SmsIcon /> 응원톡
         </Button>

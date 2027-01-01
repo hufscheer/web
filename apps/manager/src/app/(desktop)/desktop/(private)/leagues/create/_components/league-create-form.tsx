@@ -119,7 +119,7 @@ export const LeagueCreateForm = () => {
                       : 'border-[var(--color-greyscale-50)] bg-[var(--color-canvas)] text-[var(--color-neutral-600)] hover:bg-[var(--color-greyscale-25)]',
                   )}
                 >
-                  {SPORTS[sport].emoji} {SPORTS[sport].label}
+                  {`${SPORTS[sport].emoji} ${SPORTS[sport].label}`}
                 </button>
               ))}
             </div>
