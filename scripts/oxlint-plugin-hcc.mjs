@@ -17,7 +17,7 @@ const prefetchCatch = {
         context.report({
           node: call,
           message:
-            "미리 불러오기에는 '.catch(noop)'을 붙이세요. 'noop'은 '@tanstack/react-query'에서 가져옵니다. docs/API.md 참고.",
+            "미리 불러오기에는 '.catch(noop)'을 붙이세요. 'noop'은 '@tanstack/react-query'에서 가져옵니다. .claude/rules/api-usage.md 참고.",
         });
       }
     },
@@ -50,7 +50,7 @@ const noSerialSuspense = {
           context.report({
             node,
             message:
-              "'useSuspenseQuery'를 이어 부르면 차례로 요청합니다. 'useSuspenseQueries'로 묶으세요. 앞 응답이 있어야 다음 요청을 만들 수 있으면 이유를 적고 이 줄만 끄세요. docs/ASYNC_UI.md 참고.",
+              "'useSuspenseQuery'를 이어 부르면 차례로 요청합니다. 'useSuspenseQueries'로 묶으세요. 앞 응답이 있어야 다음 요청을 만들 수 있으면 이유를 적고 이 줄만 끄세요. .claude/rules/async-ui.md 참고.",
           });
         }
       },
@@ -73,7 +73,7 @@ const noOnSuccessOverride = {
         context.report({
           node: override,
           message:
-            "정의의 'onSuccess'를 덮어써 무효화가 사라집니다. 화면 동작은 'mutate(payload, { onSuccess })'로 넘기세요. docs/API.md 참고.",
+            "정의의 'onSuccess'를 덮어써 무효화가 사라집니다. 화면 동작은 'mutate(payload, { onSuccess })'로 넘기세요. .claude/rules/api-usage.md 참고.",
         });
       }
     },
@@ -90,7 +90,7 @@ const suspenseFallback = {
       context.report({
         node,
         message:
-          "'Suspense'에 'fallback'을 주세요. 보여 줄 자리가 없는 것만 'fallback={null}'로 둡니다. docs/ASYNC_UI.md 참고.",
+          "'Suspense'에 'fallback'을 주세요. 보여 줄 자리가 없는 것만 'fallback={null}'로 둡니다. .claude/rules/async-ui.md 참고.",
       });
     },
   }),
