@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 
 import { routes } from '~/constants/routes';
-import { DEFAULT_SPORT } from '~/utils/sport-route';
+import { DEFAULT_SPORT } from '~/constants/sports';
 
 type Props = {
   params: Promise<{ orgId: string }>;

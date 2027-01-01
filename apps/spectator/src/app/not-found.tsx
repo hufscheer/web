@@ -5,9 +5,9 @@ import { Jersey_15 } from 'next/font/google';
 import { useRouter } from 'next/navigation';
 
 import { routes } from '~/constants/routes';
+import { DEFAULT_SPORT } from '~/constants/sports';
 import { cn } from '~/utils/cn';
 import { readOrgCookie } from '~/utils/org-session';
-import { DEFAULT_SPORT } from '~/utils/sport-route';
 
 const font = Jersey_15({
   subsets: ['latin'],

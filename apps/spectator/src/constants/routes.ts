@@ -1,16 +1,17 @@
 import type { SportType } from '~/api';
 
+import { SPORTS } from './sports';
+
 type OrgScope = { orgId: number };
 type SportRouteParams = OrgScope & { sport: SportType };
 type TeamRouteParams = OrgScope & { id: number; sport: SportType };
 type GamesRouteParams = OrgScope & { id: number; sport: SportType };
 type LeaguesRouteParams = OrgScope & { id: number; sport: SportType };
 
-const sportSegment = (sport: SportType) => sport.toLocaleLowerCase();
 const orgSegment = (orgId: number) => `/org/${orgId}`;
 
 const orgSport = ({ orgId, sport }: SportRouteParams) =>
-  `${orgSegment(orgId)}/${sportSegment(sport)}`;
+  `${orgSegment(orgId)}/${SPORTS[sport].slug}`;
 
 export const routes = {
   root: '/',

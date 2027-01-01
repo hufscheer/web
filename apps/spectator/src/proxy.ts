@@ -2,12 +2,12 @@ import type { NextRequest } from 'next/server';
 
 import { NextResponse } from 'next/server';
 
+import { DEFAULT_SPORT, SPORTS } from '~/constants/sports';
 import { ORG_COOKIE_MAX_AGE, ORG_COOKIE_NAME } from '~/utils/org-session';
-import { DEFAULT_SPORT, sportToPathSegment } from '~/utils/sport-route';
 
 const isPositiveInteger = (value: number) => Number.isInteger(value) && value > 0;
 
-const DEFAULT_SPORT_PATH = `/${sportToPathSegment(DEFAULT_SPORT)}`;
+const DEFAULT_SPORT_PATH = `/${SPORTS[DEFAULT_SPORT].slug}`;
 
 const ORG_SEGMENT_REGEX = /^\/org\/([^/]+)(\/.*)?$/;
 

@@ -8,8 +8,8 @@ import { useState } from 'react';
 
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { routes } from '~/constants/routes';
+import { DEFAULT_SPORT } from '~/constants/sports';
 import { startOrgSession } from '~/utils/org-session';
-import { DEFAULT_SPORT } from '~/utils/sport-route';
 
 import { HeroBanner } from './_components/hero-banner';
 import { OrganizationList } from './_components/organization-list';

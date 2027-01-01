@@ -7,7 +7,7 @@ import type { TeamPlayerType, SportType } from '~/api';
 import { teamQueries } from '~/api';
 import { TabSpinner } from '~/app/org/[orgId]/_components/game/tab-spinner';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
-import { SPORT_META } from '~/utils/sport-route';
+import { SPORTS } from '~/constants/sports';
 
 type Row = TeamPlayerType & {
   rank: number;
@@ -28,7 +28,7 @@ export function ScorersModal({
   teamId,
   sport,
 }: TopScorersModalProps) {
-  const { emoji } = SPORT_META[sport];
+  const { emoji } = SPORTS[sport];
 
   return (
     <Modal open={open} onOpenChange={onOpenChange}>
@@ -73,7 +73,7 @@ export function ScorersModal({
 }
 
 const ScorersTable = ({ teamId, sport }: Pick<TopScorersModalProps, 'teamId' | 'sport'>) => {
-  const { scoreUnit } = SPORT_META[sport];
+  const { scoreUnit } = SPORTS[sport];
   const { data: players } = useSuspenseQuery(teamQueries.players({ id: teamId }));
   const rows: Row[] = (() => {
     const sorted = [...(players ?? [])].sort((a, b) => b.totalGoalCount - a.totalGoalCount);

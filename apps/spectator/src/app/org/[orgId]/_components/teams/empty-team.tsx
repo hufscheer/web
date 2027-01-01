@@ -7,7 +7,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { SportType } from '~/api';
 
 import { EmptyState } from '~/components/ui';
-import { replaceSportInPathname, SPORT_META } from '~/utils/sport-route';
+import { SPORTS } from '~/constants/sports';
+import { replaceSportInPathname } from '~/utils/sport';
 
 export const EmptyTeam = ({ sport }: { sport: SportType }) => {
   const pathname = usePathname();
@@ -27,7 +28,7 @@ export const EmptyTeam = ({ sport }: { sport: SportType }) => {
       description="곧 새로운 팀으로 찾아올게요!"
       action={
         <Button color="primary" size="md" onClick={handleClick} className="gap-1">
-          <span>{SPORT_META[sport].emoji}</span>
+          <span>{SPORTS[sport].emoji}</span>
           다른 팀 보러 가기
         </Button>
       }

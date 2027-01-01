@@ -6,12 +6,8 @@ import { Suspense } from 'react';
 
 import type { SportType } from '~/api';
 
-import { replaceSportInPathname } from '~/utils/sport-route';
-
-const SPORT_TABS: { value: SportType; label: string; emoji: string }[] = [
-  { value: 'SOCCER', label: '축구', emoji: '⚽' },
-  { value: 'BASKETBALL', label: '농구', emoji: '🏀' },
-];
+import { SPORT_TYPES, SPORTS } from '~/constants/sports';
+import { replaceSportInPathname } from '~/utils/sport';
 
 interface Props {
   sport: SportType;
@@ -31,14 +27,14 @@ const SportTabInner = ({ sport }: Props) => {
   return (
     <Tabs.Root value={sport} onValueChange={handleChange}>
       <Tabs.List className="flex items-center justify-center gap-1 border-b border-neutral-100 px-8">
-        {SPORT_TABS.map(({ value, label, emoji }) => (
+        {SPORT_TYPES.map((value) => (
           <Tabs.Trigger
             key={value}
             value={value}
             className="flex w-100 cursor-pointer justify-center gap-1.5 border-b-1 px-4 py-3 text-sm font-semibold transition-colors duration-150 data-[state=active]:border-(--color-primary-600) data-[state=active]:text-(--color-primary-600) data-[state=inactive]:border-transparent data-[state=inactive]:text-(--color-greyscale-300)"
           >
-            <span>{emoji}</span>
-            {label}
+            <span>{SPORTS[value].emoji}</span>
+            {SPORTS[value].label}
           </Tabs.Trigger>
         ))}
       </Tabs.List>

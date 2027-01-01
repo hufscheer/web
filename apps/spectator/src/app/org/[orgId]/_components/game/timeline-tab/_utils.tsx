@@ -2,12 +2,12 @@ import { FoulIcon, SportsAndOutdoorsIcon, TradeHorizontalIcon } from '@hcc/icons
 
 import type { ProgressType, SportType, TimelineRecordType } from '~/api';
 
-import { BALL_ICON } from '~/app/org/[orgId]/_components/ball-icon';
 import { GAME_SPORT_UI } from '~/app/org/[orgId]/_components/game/game-sport-ui';
+import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
 import { cn } from '~/utils/cn';
 
 export const getRecordIcon = (record: TimelineRecordType, sport: SportType) => {
-  const BallIcon = BALL_ICON[sport];
+  const { BallIcon } = SPORT_UI[sport];
 
   switch (record.type) {
     case 'SCORE':

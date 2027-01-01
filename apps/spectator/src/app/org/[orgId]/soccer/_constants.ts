@@ -1,4 +1,3 @@
-import { toSportType } from '~/utils/sport';
+import type { SportType } from '~/api';
 
-export const SPORT_SLUG = 'soccer' as const;
-export const SPORT_TYPE = toSportType(SPORT_SLUG);
+export const SPORT_TYPE: SportType = 'SOCCER';
