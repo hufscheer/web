@@ -95,7 +95,7 @@
       }
     },
     {
-      "files": ["apps/spectator/**"],
+      "files": ["apps/spectator/**", "apps/manager/**"],
       "rules": {
         "hcc/no-sport-comparison": "error"
       }
