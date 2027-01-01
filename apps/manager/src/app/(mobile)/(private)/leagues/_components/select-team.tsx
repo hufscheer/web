@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@hcc/ui';
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useDeferredValue, useMemo, useState } from 'react';
 
@@ -49,7 +49,7 @@ export const SelectTeam = ({
   maxSelectCount,
   sportType,
 }: TeamCreationFormProps) => {
-  const { data: teams = [], isLoading } = useQuery({
+  const { data: teams } = useSuspenseQuery({
     ...teamQueries.manager,
     select: (data) => data.filter((team) => team.sportType === sportType),
   });
@@ -124,9 +124,6 @@ export const SelectTeam = ({
       onRegister(selectedTeams);
     }
   };
-  if (isLoading) {
-    return <div className="p-4 text-center">팀 정보를 불러오는 중입니다...</div>;
-  }
   if (affiliations.length === 0) {
     return <div className="p-4 text-center">불러올 팀 정보가 없습니다.</div>;
   }

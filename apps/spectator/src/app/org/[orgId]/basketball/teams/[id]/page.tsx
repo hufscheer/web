@@ -7,6 +7,7 @@ import { redirect } from 'next/navigation';
 import type { TeamDetailType } from '~/api';
 
 import { teamQueries } from '~/api';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { TeamInfo, TeamInfoSkeleton } from '~/app/org/[orgId]/_components/team-detail/team-info';
 import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { Header } from '~/components/layout';
@@ -33,9 +34,11 @@ const Page = async ({ params }: Props) => {
       />
 
       <div className="flex flex-1 flex-col">
-        <Suspense clientOnly fallback={<TeamInfoSkeleton />}>
-          <TeamInfo id={id} />
-        </Suspense>
+        <QueryErrorBoundary message="팀 정보를 불러오지 못했어요.">
+          <Suspense clientOnly fallback={<TeamInfoSkeleton />}>
+            <TeamInfo id={id} />
+          </Suspense>
+        </QueryErrorBoundary>
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 'use client';
 
-import { ErrorBoundary, Suspense } from '@suspensive/react';
 import { usePrefetchQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -87,19 +86,15 @@ export const TeamTab = () => {
       </div>
 
       {modal && (
-        <ErrorBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <ScorersModal
-              open={open}
-              onOpenChange={(next) => {
-                if (!next) setModal(null);
-              }}
-              teamId={modal.teamId}
-              teamName={modal.teamName}
-              sport={sport}
-            />
-          </Suspense>
-        </ErrorBoundary>
+        <ScorersModal
+          open={open}
+          onOpenChange={(next) => {
+            if (!next) setModal(null);
+          }}
+          teamId={modal.teamId}
+          teamName={modal.teamName}
+          sport={sport}
+        />
       )}
     </>
   );

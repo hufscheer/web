@@ -36,6 +36,8 @@
 
 - 경계는 컴포넌트마다가 아니라 함께 나타나고 함께 실패해도 되는 영역마다 하나씩 둔다. 한 경계 안의 여러 자식이 각자 조회하면 부모에서 `usePrefetchQuery`로 함께 시작한다(manager `league-sections.tsx`).
 - 입력창, 필터, 탭, 제목은 경계 밖에 둔다. 안에 두면 조회할 때마다 사라지고 포커스를 잃는다.
+- 모달과 시트는 틀을 먼저 열고 내용만 경계로 감싼다. 경계를 모달 밖에 두면 실패했을 때 아무것도 열리지 않는다(spectator `score-modal.tsx`).
+- 여러 단계 폼은 단계마다 경계를 둔다. 폼 상태는 경계 밖에 두어야 실패해도 입력한 값이 남는다(manager `create-game.tsx`).
 - 조회하지 않는 컴포넌트는 감싸지 않는다. `useSearchParams`나 `clientOnly` 때문에 `Suspense`가 필요하면 `fallback={null}`을 쓴다.
 - `clientOnly`를 쓰면 서버 HTML에 fallback만 남는다. 서버에서 미리 받아 `HydrationBoundary`로 넘긴 화면에는 쓰지 않는다(spectator 홈).
 
@@ -77,8 +79,7 @@
 
 새 코드의 기준으로 삼지 않는다. 고치면 이 목록에서 지운다.
 
-- 영역별 경계 없이 `error.tsx`에 기대는 화면: spectator 대회·팀 상세, manager 모바일의 대회 목록, 경기 생성·수정, 응원톡과 차단 목록, 선수 목록·수정, 팀 수정
-- 실패를 알리지 않는 곳: manager 모바일의 홈, 팀 목록, 팀 생성의 소속, 대회 수정의 참가 팀. spectator의 득점왕 모달
+- 영역별 경계 없이 `error.tsx`에 기대는 곳: spectator 대회 상세의 대회 정보와 팀 목록. 서버에서 조회하며, 없으면 필터와 목록을 그릴 수 없다.
 
 ## 강제 수단
 

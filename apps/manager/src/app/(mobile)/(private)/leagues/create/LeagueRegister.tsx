@@ -2,12 +2,15 @@
 
 import { AddIcon, CloseIcon } from '@hcc/icons';
 import { Button, Input, Typography } from '@hcc/ui';
+import { Suspense } from '@suspensive/react';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { Drawer } from 'vaul';
 
 import { type LeagueFormType, leagueMutations } from '~/api';
+import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { AlertDialog } from '~/components/ui';
 
 import { SelectTeam } from '../_components/select-team';
@@ -152,13 +155,17 @@ const LeagueRegister = ({ onPrev, round, leagueInfoForm, initialTeams = [], onSu
               size="lg"
               placeholder="팀 이름을 검색해주세요"
             />
-            <SelectTeam
-              onClose={() => setIsOpen(false)}
-              value={value}
-              onRegister={handleRegisterTeam}
-              maxSelectCount={maxTeams - registeredTeams.length}
-              sportType={leagueInfoForm.sportType}
-            />
+            <QueryErrorBoundary message="팀 목록을 불러오지 못했어요.">
+              <Suspense clientOnly fallback={<PageSpinner />}>
+                <SelectTeam
+                  onClose={() => setIsOpen(false)}
+                  value={value}
+                  onRegister={handleRegisterTeam}
+                  maxSelectCount={maxTeams - registeredTeams.length}
+                  sportType={leagueInfoForm.sportType}
+                />
+              </Suspense>
+            </QueryErrorBoundary>
           </div>
         </Drawer.Content>
       </Drawer.Portal>

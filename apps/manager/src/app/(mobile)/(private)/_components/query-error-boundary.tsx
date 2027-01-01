@@ -38,7 +38,7 @@ const ErrorMessage = ({ error, message, onRetry }: ErrorMessageProps) => {
   const isNotFound = error instanceof HTTPError && error.response.status === 404;
 
   return (
-    <div className="column items-center gap-3 bg-white p-5" role="alert">
+    <div className="column w-full items-center gap-3 bg-white p-5" role="alert">
       <Typography
         className="text-center text-balance break-keep"
         color={tokens.color.neutral[500]}

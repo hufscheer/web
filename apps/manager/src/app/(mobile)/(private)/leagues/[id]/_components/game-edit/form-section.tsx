@@ -15,6 +15,7 @@ import { twMerge } from 'tailwind-merge';
 
 import { type GameUpdateFormType, gameQueries, leagueQueries, gameMutations } from '~/api';
 import { PageSpinner } from '~/app/(mobile)/(private)/_components/page-spinner';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { InputSelect } from '~/components/ui/input-select';
 import { getRoundOptions } from '~/constants/leagues';
 import { handleFormError } from '~/utils/form-util';
@@ -234,9 +235,11 @@ const FormSectionInner = ({ leagueId, gameId }: Props) => {
 
         <div className="mt-6 flex-1 overflow-hidden">
           {step === 0 && (
-            <Suspense fallback={<Spinner className="self-center" />} clientOnly>
-              <GameEditBasicStep leagueId={leagueId} gameId={gameId} onNext={() => setStep(1)} />
-            </Suspense>
+            <QueryErrorBoundary message="경기 정보를 불러오지 못했어요.">
+              <Suspense fallback={<Spinner className="self-center" />} clientOnly>
+                <GameEditBasicStep leagueId={leagueId} gameId={gameId} onNext={() => setStep(1)} />
+              </Suspense>
+            </QueryErrorBoundary>
           )}
 
           {step === 1 && (
@@ -262,8 +265,10 @@ const FormSectionInner = ({ leagueId, gameId }: Props) => {
 
 export const FormSection = ({ leagueId, gameId }: Props) => {
   return (
-    <Suspense clientOnly fallback={<PageSpinner />}>
-      <FormSectionInner leagueId={leagueId} gameId={gameId} />
-    </Suspense>
+    <QueryErrorBoundary message="경기 정보를 불러오지 못했어요.">
+      <Suspense clientOnly fallback={<PageSpinner />}>
+        <FormSectionInner leagueId={leagueId} gameId={gameId} />
+      </Suspense>
+    </QueryErrorBoundary>
   );
 };

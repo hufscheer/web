@@ -1,9 +1,12 @@
 import { Modal } from '@hcc/ui';
+import { Suspense } from '@suspensive/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 import type { TeamPlayerType, SportType } from '~/api';
 
 import { teamQueries } from '~/api';
+import { TabSpinner } from '~/app/org/[orgId]/_components/game/tab-spinner';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { getSportEmoji, getSportScoreUnit } from '~/utils/sport-route';
 
 type Row = TeamPlayerType & {
@@ -26,27 +29,7 @@ export function ScorersModal({
   sport,
 }: TopScorersModalProps) {
   const sportEmoji = getSportEmoji(sport);
-  const scoreUnit = getSportScoreUnit(sport);
-  const { data: players } = useSuspenseQuery(teamQueries.players({ id: teamId }));
-  const rows: Row[] = (() => {
-    const sorted = [...(players ?? [])].sort((a, b) => b.totalGoalCount - a.totalGoalCount);
 
-    let prevGoals: number | null = null;
-    let rank = 0;
-
-    return sorted.slice(0, 20).map((s, idx) => {
-      if (prevGoals === null || s.totalGoalCount !== prevGoals) {
-        rank = idx + 1;
-        prevGoals = s.totalGoalCount;
-      }
-      return { ...s, rank };
-    });
-  })();
-
-  const formatStudentNumber = (num: string | null | undefined) => {
-    if (!num || num.length < 4) return '-';
-    return num.substring(2, 4);
-  };
   return (
     <Modal open={open} onOpenChange={onOpenChange}>
       <Modal.Content className="relative max-h-[min(640px,calc(100vh-64px))] w-[min(400px,calc(100vw-32px))] overflow-hidden rounded-2xl bg-white px-4 pt-12 pb-4 shadow-xl">
@@ -73,60 +56,11 @@ export function ScorersModal({
           </h2>
         </div>
 
-        {/* Table */}
-        <div className="overflow-hidden rounded-xl border border-neutral-200">
-          <div className="max-h-[360px] overflow-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead className="sticky top-0 z-10 bg-white">
-                <tr className="border-b border-neutral-200">
-                  <th className="px-3 py-2 text-center text-[13px] font-bold text-blue-600">
-                    순위
-                  </th>
-                  <th className="px-3 py-2 text-center text-[13px] text-blue-600">학번</th>
-                  <th className="px-3 py-2 text-center text-[13px] font-bold text-blue-600">
-                    이름
-                  </th>
-                  <th className="px-3 py-2 text-center text-[13px] font-bold text-blue-600">
-                    득점
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {rows.map((r) => {
-                  const isTopThree = r.rank <= 3;
-                  const fontWeightClass = isTopThree ? 'font-semibold bg-gray-100' : 'font-medium';
-
-                  return (
-                    <tr key={r.playerId} className="border-b border-neutral-100">
-                      <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
-                        {r.rank}
-                      </td>
-                      <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
-                        {formatStudentNumber(r.studentNumber)}
-                      </td>
-                      <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
-                        {r.name}
-                      </td>
-                      <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
-                        {r.totalGoalCount}
-                        {scoreUnit}
-                      </td>
-                    </tr>
-                  );
-                })}
-
-                {rows.length === 0 && (
-                  <tr>
-                    <td colSpan={4} className="px-3 py-10 text-center text-neutral-500">
-                      표시할 데이터가 없습니다.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <QueryErrorBoundary message="득점 순위를 불러오지 못했어요.">
+          <Suspense clientOnly fallback={<TabSpinner />}>
+            <ScorersTable teamId={teamId} sport={sport} />
+          </Suspense>
+        </QueryErrorBoundary>
 
         {/* Footer note */}
         <div className="py-3 text-center text-xs text-neutral-500">
@@ -137,6 +71,79 @@ export function ScorersModal({
     </Modal>
   );
 }
+
+const ScorersTable = ({ teamId, sport }: Pick<TopScorersModalProps, 'teamId' | 'sport'>) => {
+  const scoreUnit = getSportScoreUnit(sport);
+  const { data: players } = useSuspenseQuery(teamQueries.players({ id: teamId }));
+  const rows: Row[] = (() => {
+    const sorted = [...(players ?? [])].sort((a, b) => b.totalGoalCount - a.totalGoalCount);
+
+    let prevGoals: number | null = null;
+    let rank = 0;
+
+    return sorted.slice(0, 20).map((s, idx) => {
+      if (prevGoals === null || s.totalGoalCount !== prevGoals) {
+        rank = idx + 1;
+        prevGoals = s.totalGoalCount;
+      }
+      return { ...s, rank };
+    });
+  })();
+
+  const formatStudentNumber = (num: string | null | undefined) => {
+    if (!num || num.length < 4) return '-';
+    return num.substring(2, 4);
+  };
+  return (
+    <div className="overflow-hidden rounded-xl border border-neutral-200">
+      <div className="max-h-[360px] overflow-auto">
+        <table className="w-full border-collapse text-sm">
+          <thead className="sticky top-0 z-10 bg-white">
+            <tr className="border-b border-neutral-200">
+              <th className="px-3 py-2 text-center text-[13px] font-bold text-blue-600">순위</th>
+              <th className="px-3 py-2 text-center text-[13px] text-blue-600">학번</th>
+              <th className="px-3 py-2 text-center text-[13px] font-bold text-blue-600">이름</th>
+              <th className="px-3 py-2 text-center text-[13px] font-bold text-blue-600">득점</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {rows.map((r) => {
+              const isTopThree = r.rank <= 3;
+              const fontWeightClass = isTopThree ? 'font-semibold bg-gray-100' : 'font-medium';
+
+              return (
+                <tr key={r.playerId} className="border-b border-neutral-100">
+                  <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
+                    {r.rank}
+                  </td>
+                  <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
+                    {formatStudentNumber(r.studentNumber)}
+                  </td>
+                  <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
+                    {r.name}
+                  </td>
+                  <td className={`px-3 py-2 text-center text-neutral-900 ${fontWeightClass}`}>
+                    {r.totalGoalCount}
+                    {scoreUnit}
+                  </td>
+                </tr>
+              );
+            })}
+
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={4} className="px-3 py-10 text-center text-neutral-500">
+                  표시할 데이터가 없습니다.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
 
 export const VisuallyHidden = ({ children }: { children: React.ReactNode }) => {
   return (

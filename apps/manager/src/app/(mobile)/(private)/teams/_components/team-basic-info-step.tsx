@@ -1,6 +1,7 @@
 import { CheckCircleIcon, DeleteForeverIcon, FilterHdrIcon, AddIcon } from '@hcc/icons';
-import { Button, Input, LEGACY_Select, Typography } from '@hcc/ui';
-import { useQuery } from '@tanstack/react-query';
+import { Button, Input, LEGACY_Select, LoadingRegion, Skeleton, Typography } from '@hcc/ui';
+import { Suspense } from '@suspensive/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useRef } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { twMerge } from 'tailwind-merge';
@@ -8,6 +9,7 @@ import { twMerge } from 'tailwind-merge';
 import type { TeamFormType } from '~/api';
 
 import { teamQueries } from '~/api';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { ImageUploader } from '~/components/ui';
 import { colorPalette } from '~/constants/teams';
 
@@ -18,7 +20,6 @@ type Props = {
 export const TeamBasicInfoStep = ({ onNext }: Props) => {
   const { register, control, watch } = useFormContext<TeamFormType>();
   const colorInputRef = useRef<HTMLInputElement>(null);
-  const { data: units = [] } = useQuery(teamQueries.units({ sportType: watch('sportType') }));
 
   const isValid = Boolean(watch('name').trim() && watch('unit').trim() && watch('teamColor'));
   const defaultPalette = [...colorPalette];
@@ -72,18 +73,18 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
             placeholder="팀 이름"
           />
 
-          <LEGACY_Select
-            {...register('unit', { required: '소속은 필수 입력값이에요.' })}
-            size="lg"
-            placeholder="소속"
-            required
-          >
-            {units.map((unit) => (
-              <option key={unit.id} value={unit.unitName}>
-                {unit.unitName}
-              </option>
-            ))}
-          </LEGACY_Select>
+          <QueryErrorBoundary message="소속 목록을 불러오지 못했어요.">
+            <Suspense
+              clientOnly
+              fallback={
+                <LoadingRegion>
+                  <Skeleton className="h-[52px] w-full p-0" />
+                </LoadingRegion>
+              }
+            >
+              <UnitSelect />
+            </Suspense>
+          </QueryErrorBoundary>
         </div>
 
         <Typography className="mt-4 mb-2" weight="semibold">
@@ -166,5 +167,25 @@ export const TeamBasicInfoStep = ({ onNext }: Props) => {
         </Button>
       </div>
     </div>
+  );
+};
+
+const UnitSelect = () => {
+  const { register, watch } = useFormContext<TeamFormType>();
+  const { data: units } = useSuspenseQuery(teamQueries.units({ sportType: watch('sportType') }));
+
+  return (
+    <LEGACY_Select
+      {...register('unit', { required: '소속은 필수 입력값이에요.' })}
+      size="lg"
+      placeholder="소속"
+      required
+    >
+      {units.map((unit) => (
+        <option key={unit.id} value={unit.unitName}>
+          {unit.unitName}
+        </option>
+      ))}
+    </LEGACY_Select>
   );
 };

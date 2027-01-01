@@ -14,6 +14,7 @@ import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
 
 import { GameCardSkeleton } from '../card-list-skeleton';
+import { QueryErrorBoundary } from '../query-error-boundary';
 import { TeamCard } from './team-card';
 import { TeamTrophy } from './trophy';
 
@@ -43,9 +44,11 @@ export const TeamInfo = ({ id }: { id: number }) => {
         <TeamCard.Header team={team} />
         <TeamCard.Divider />
         <TeamTrophy trophies={team.trophies} />
-        <Suspense clientOnly fallback={<TeamGamesSkeleton />}>
-          <TeamGames id={id} sportType={team.sportType} />
-        </Suspense>
+        <QueryErrorBoundary message="경기 기록을 불러오지 못했어요.">
+          <Suspense clientOnly fallback={<TeamGamesSkeleton />}>
+            <TeamGames id={id} sportType={team.sportType} />
+          </Suspense>
+        </QueryErrorBoundary>
       </TeamCard>
     </div>
   );

@@ -6,6 +6,7 @@ import { Fragment, type ReactNode, Suspense, useCallback, useDeferredValue, useS
 import type { PlayerType } from '~/api';
 
 import { playerQueries } from '~/api';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { useDebounce, useIntersectionObserver } from '~/hooks';
 
 export type SelectedPlayer = Pick<PlayerType, 'playerId' | 'name' | 'studentNumber'>;
@@ -53,14 +54,16 @@ export const PlayerAppendDialog = ({ children, onPlayerClick, selectedPlayerIds 
           </Typography>
         </div>
 
-        <Suspense fallback={<PlayerListSkeleton />}>
-          <PlayerList
-            name={deferredQuery}
-            isStale={deferredQuery !== searchQuery}
-            onPlayerClick={handlePlayerClick}
-            selectedPlayerIds={selectedPlayerIds}
-          />
-        </Suspense>
+        <QueryErrorBoundary message="선수 목록을 불러오지 못했어요.">
+          <Suspense fallback={<PlayerListSkeleton />}>
+            <PlayerList
+              name={deferredQuery}
+              isStale={deferredQuery !== searchQuery}
+              onPlayerClick={handlePlayerClick}
+              selectedPlayerIds={selectedPlayerIds}
+            />
+          </Suspense>
+        </QueryErrorBoundary>
       </Modal.Content>
     </Modal>
   );

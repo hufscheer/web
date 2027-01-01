@@ -4,6 +4,7 @@ import { Spinner } from '@hcc/ui';
 import { type ReactNode, Suspense, useRef } from 'react';
 import { Drawer } from 'vaul';
 
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { PortalContainerProvider } from '~/components/ui';
 
 type Props = {
@@ -33,15 +34,17 @@ export function TimelineSheetContainer({ open, onOpenChange, title, children }: 
                 </Drawer.Title>
               )}
               <div className="h-full overflow-y-auto">
-                <Suspense
-                  fallback={
-                    <div className="flex items-center justify-center">
-                      <Spinner />
-                    </div>
-                  }
-                >
-                  {children}
-                </Suspense>
+                <QueryErrorBoundary message="입력에 필요한 정보를 불러오지 못했어요.">
+                  <Suspense
+                    fallback={
+                      <div className="flex items-center justify-center">
+                        <Spinner />
+                      </div>
+                    }
+                  >
+                    {children}
+                  </Suspense>
+                </QueryErrorBoundary>
               </div>
             </div>
           </PortalContainerProvider>

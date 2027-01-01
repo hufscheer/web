@@ -11,6 +11,7 @@ import { leagueQueries } from '~/api';
 import { GameCardsSkeleton } from '~/app/org/[orgId]/_components/card-list-skeleton';
 import { RoundFilter } from '~/app/org/[orgId]/_components/leagues/round-filter';
 import { TeamFilter } from '~/app/org/[orgId]/_components/leagues/team-filter';
+import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { SPORT_TYPE } from '~/app/org/[orgId]/basketball/_constants';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
@@ -61,22 +62,24 @@ const Page = async ({ searchParams, params }: Props) => {
         <RoundFilter league={league} round={round} thirdPlaceMatch={thirdPlaceMatch} />
       )}
       {teams && <TeamFilter teams={teams} selectedTeams={selectedTeams} />}
-      <Suspense
-        clientOnly
-        fallback={
-          <LoadingRegion className="p-5">
-            <GameCardsSkeleton />
-          </LoadingRegion>
-        }
-      >
-        <GameList
-          leagueId={id}
-          round={round}
-          thirdPlaceMatch={thirdPlaceMatch}
-          selectedTeams={selectedTeams}
-          sportType={SPORT_TYPE}
-        />
-      </Suspense>
+      <QueryErrorBoundary message="경기 목록을 불러오지 못했어요.">
+        <Suspense
+          clientOnly
+          fallback={
+            <LoadingRegion className="p-5">
+              <GameCardsSkeleton />
+            </LoadingRegion>
+          }
+        >
+          <GameList
+            leagueId={id}
+            round={round}
+            thirdPlaceMatch={thirdPlaceMatch}
+            selectedTeams={selectedTeams}
+            sportType={SPORT_TYPE}
+          />
+        </Suspense>
+      </QueryErrorBoundary>
     </>
   );
 };

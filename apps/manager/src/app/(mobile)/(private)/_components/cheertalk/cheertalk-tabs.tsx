@@ -5,6 +5,8 @@ import { Suspense } from '@suspensive/react';
 import { type ReactNode, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
+
 type TabKey = 'ALL' | 'REPORTED';
 
 type Props = {
@@ -43,16 +45,18 @@ export const CheerTalkTabs = ({ allContent, reportedContent }: Props) => {
       </div>
 
       <div className="flex-1 overflow-y-auto pb-[92px]">
-        <Suspense
-          fallback={
-            <div className="center p-5">
-              <Spinner size="lg" color="neutral" />
-            </div>
-          }
-          clientOnly
-        >
-          {activeTab === 'ALL' ? allContent : reportedContent}
-        </Suspense>
+        <QueryErrorBoundary key={activeTab} message="응원톡을 불러오지 못했어요.">
+          <Suspense
+            fallback={
+              <div className="center p-5">
+                <Spinner size="lg" color="neutral" />
+              </div>
+            }
+            clientOnly
+          >
+            {activeTab === 'ALL' ? allContent : reportedContent}
+          </Suspense>
+        </QueryErrorBoundary>
       </div>
     </div>
   );

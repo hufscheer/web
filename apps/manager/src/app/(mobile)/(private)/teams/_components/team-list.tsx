@@ -2,7 +2,7 @@
 
 import { ChevronForwardIcon, DeleteForeverIcon } from '@hcc/icons';
 import { Typography } from '@hcc/ui';
-import { useQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -19,7 +19,7 @@ type Props = {
 };
 
 export const TeamList = ({ edit, sportType }: Props) => {
-  const { data = [] } = useQuery({
+  const { data } = useSuspenseQuery({
     ...teamQueries.manager,
     select: (teams) => teams.filter((team) => team.sportType === sportType),
   });

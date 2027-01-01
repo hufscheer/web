@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { Fragment, useCallback, useDeferredValue, useState } from 'react';
 
 import { playerQueries } from '~/api';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { routes } from '~/constants/routes';
 import { useDebounce, useIntersectionObserver } from '~/hooks';
 
@@ -38,20 +39,22 @@ export const PlayerList = ({ edit }: Props) => {
         />
       </Typography>
 
-      <Suspense
-        fallback={
-          <div className="center p-5">
-            <Spinner size="lg" color="neutral" />
-          </div>
-        }
-        clientOnly
-      >
-        <PlayerItems
-          searchQuery={deferredQuery}
-          isStale={deferredQuery !== searchQuery}
-          edit={edit}
-        />
-      </Suspense>
+      <QueryErrorBoundary message="선수 목록을 불러오지 못했어요.">
+        <Suspense
+          fallback={
+            <div className="center p-5">
+              <Spinner size="lg" color="neutral" />
+            </div>
+          }
+          clientOnly
+        >
+          <PlayerItems
+            searchQuery={deferredQuery}
+            isStale={deferredQuery !== searchQuery}
+            edit={edit}
+          />
+        </Suspense>
+      </QueryErrorBoundary>
     </Fragment>
   );
 };

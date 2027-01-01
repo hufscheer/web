@@ -12,6 +12,7 @@ import {
   leagueQueries,
   lineupMutations,
 } from '~/api';
+import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { getStarterLimit } from '~/constants/leagues';
 
 import { CandidatesSection, PlayerSearchPopover, StartersSection, TeamTabs } from '../lineup-ui';
@@ -369,13 +370,15 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
 
 export const GameLineupEditSection = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
   return (
-    <Suspense fallback={<Spinner className="self-center" />} clientOnly>
-      <LineupEditContent
-        gameId={gameId}
-        leagueId={leagueId}
-        onNext={onNext}
-        onPrevious={onPrevious}
-      />
-    </Suspense>
+    <QueryErrorBoundary message="라인업을 불러오지 못했어요.">
+      <Suspense fallback={<Spinner className="self-center" />} clientOnly>
+        <LineupEditContent
+          gameId={gameId}
+          leagueId={leagueId}
+          onNext={onNext}
+          onPrevious={onPrevious}
+        />
+      </Suspense>
+    </QueryErrorBoundary>
   );
 };

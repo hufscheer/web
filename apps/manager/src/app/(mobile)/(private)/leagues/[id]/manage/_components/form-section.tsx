@@ -1,7 +1,7 @@
 'use client';
 
 import { toast } from '@hcc/ui';
-import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useSuspenseQueries } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 
 import { type LeagueFormType, leagueQueries, leagueMutations } from '~/api';
@@ -10,16 +10,15 @@ import { LeagueForm } from '~/app/(mobile)/(private)/leagues/[id]/_components/le
 export const LeagueEditContainer = ({ leagueId }: { leagueId: number }) => {
   const router = useRouter();
 
-  const { data: league } = useSuspenseQuery(leagueQueries.detail({ leagueId }));
-  const { data: teams } = useQuery(leagueQueries.teams({ leagueId }));
+  const [{ data: league }, { data: teams }] = useSuspenseQueries({
+    queries: [leagueQueries.detail({ leagueId }), leagueQueries.teams({ leagueId })],
+  });
   const { mutateAsync: saveLeague } = useMutation(leagueMutations.batch());
   const { mutateAsync: updateLeague } = useMutation(leagueMutations.update());
   const { mutateAsync: updateLeagueTeams } = useMutation(leagueMutations.addTeams());
   const { mutateAsync: deleteLeagueTeams } = useMutation(leagueMutations.deleteTeams());
 
   const handleUpdate = async (data: LeagueFormType) => {
-    if (!teams) return;
-
     try {
       const existingTeams = teams;
       const existingTeamIds = new Set(existingTeams.map((t) => t.teamId));
@@ -48,7 +47,7 @@ export const LeagueEditContainer = ({ leagueId }: { leagueId: number }) => {
   return (
     <LeagueForm
       initialData={league}
-      initialTeams={teams?.map((t) => ({
+      initialTeams={teams.map((t) => ({
         teamId: t.teamId,
         teamName: t.teamName,
         affiliationName: '',
