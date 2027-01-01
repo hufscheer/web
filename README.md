@@ -71,4 +71,4 @@ Node.js 20 이상과 pnpm 10이 필요하다.
    pnpm dev:manager   # http://localhost:11114
    ```
 
-검증 명령, 코드 규칙, 브랜치 흐름은 [`CLAUDE.md`](CLAUDE.md)에, 도메인 용어는 [`docs/DOMAIN.md`](docs/DOMAIN.md)에 있다.
+검증 명령, 코드 규칙, 브랜치 흐름은 [`CLAUDE.md`](CLAUDE.md)에, 도메인 용어는 [`.claude/rules/domain.md`](.claude/rules/domain.md)에 있다.

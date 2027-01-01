@@ -113,12 +113,12 @@
                   "useMutation",
                   "useQueryClient"
                 ],
-                "message": "'src/api'에는 queryOptions, mutationOptions만 정의하고 훅은 쓰는 쪽에서 부르세요. docs/API.md 참고."
+                "message": "'src/api'에는 queryOptions, mutationOptions만 정의하고 훅은 쓰는 쪽에서 부르세요. .claude/rules/api.md 참고."
               },
               {
                 "name": "@hcc/api-base",
                 "importNames": ["getQueryClient"],
-                "message": "'src/api'에서 조회를 감싼 함수를 만들지 말고, 서버 컴포넌트에서 'getQueryClient().query(쿼리 정의)'를 직접 부르세요. docs/API.md 참고."
+                "message": "'src/api'에서 조회를 감싼 함수를 만들지 말고, 서버 컴포넌트에서 'getQueryClient().query(쿼리 정의)'를 직접 부르세요. .claude/rules/api-usage.md 참고."
               },
               {
                 "name": "ky",
