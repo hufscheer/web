@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 
 import { Header } from '~/components/layout';
 import { StepProgress } from '~/components/ui';
+import { DEFAULT_SPORT } from '~/constants/sports';
 import { toLeagueEndAt, toLeagueStartAt } from '~/utils/league-date';
 
 import LeagueInfo, { type LeagueInfoForm } from './LeagueInfo';
@@ -19,7 +20,7 @@ const Page = () => {
     endAt: undefined,
     maxRound: undefined,
     thirdPlaceMatchEnabled: false,
-    sportType: 'SOCCER',
+    sportType: DEFAULT_SPORT,
     bracketEnabled: false,
   });
 

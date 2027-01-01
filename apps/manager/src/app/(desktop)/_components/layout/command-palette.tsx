@@ -15,6 +15,7 @@ import { routes } from '~/app/(desktop)/_constants/routes';
 import { matchup } from '~/app/(desktop)/_constants/sports';
 import { useMyLiveGames } from '~/app/(desktop)/_hooks/useMyGames';
 import { useMyLeagues } from '~/app/(desktop)/_hooks/useMyLeagues';
+import { DEFAULT_SPORT, SPORTS } from '~/constants/sports';
 import { cn } from '~/utils/cn';
 
 type Item = {
@@ -116,7 +117,7 @@ export const CommandPalette = () => {
         group: '만들기',
         label: '팀 생성',
         keywords: '추가 new team',
-        href: routes.teamCreate('SOCCER'),
+        href: routes.teamCreate(DEFAULT_SPORT),
         Icon: AddIcon,
       },
       ...leagues.map((league) => ({
@@ -124,7 +125,7 @@ export const CommandPalette = () => {
         group: '내 대회',
         label: league.name,
         hint: league.leagueProgress,
-        keywords: `${league.sportType === 'SOCCER' ? '축구 soccer' : '농구 basketball'} ${league.leagueProgress}`,
+        keywords: `${SPORTS[league.sportType].label} ${SPORTS[league.sportType].slug} ${league.leagueProgress}`,
         href: routes.league(league.leagueId),
         Icon: RewardedAdsIcon,
       })),

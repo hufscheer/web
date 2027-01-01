@@ -2,10 +2,10 @@
 
 import { useQueries } from '@tanstack/react-query';
 
-import type { LeagueStatisticsTeamType } from '~/api';
-import type { Game } from '~/app/(desktop)/_types';
+import type { LeagueStatisticsTeamType, SportType } from '~/api';
 
 import { leagueQueries } from '~/api';
+import { SPORTS } from '~/constants/sports';
 
 const TeamCell = ({
   label,
@@ -40,6 +40,12 @@ const TeamCell = ({
   </div>
 );
 
+/** 서버 goalCount 는 SUM(score) 라 자책골이 없는 농구에는 설명을 붙이지 않는다 */
+const SCORER_NOTE_BY_SPORT = {
+  SOCCER: '자책골 제외',
+  BASKETBALL: null,
+} satisfies Record<SportType, string | null>;
+
 /**
  * 대회의 곁다리 정보라 하나가 실패해도 나머지는 그리고, 모두 비면 구획째 감춘다.
  * 통계는 결승이 끝나야 채워진다.
@@ -49,10 +55,10 @@ export const LeagueStatisticsPanel = ({
   sportType,
 }: {
   leagueId: number;
-  sportType: Game['sportType'];
+  sportType: SportType;
 }) => {
-  // 서버 goalCount 는 SUM(score) 라 농구는 득점(점)이고, 자책골 제외 설명도 맞지 않는다
-  const isBasketball = sportType === 'BASKETBALL';
+  const { scoreUnit } = SPORTS[sportType];
+  const scorerNote = SCORER_NOTE_BY_SPORT[sportType];
   const [statisticsQuery, topScorersQuery, cheerCountQuery] = useQueries({
     queries: [
       leagueQueries.statistics({ leagueId }),
@@ -114,8 +120,8 @@ export const LeagueStatisticsPanel = ({
       <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-greyscale-50)]">
         <header className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--color-greyscale-50)] px-4">
           <h2 className="text-t6 font-semibold text-[var(--color-neutral-900)]">득점 순위</h2>
-          {!isBasketball && (
-            <span className="text-t8 text-[var(--color-neutral-400)]">자책골 제외</span>
+          {scorerNote && (
+            <span className="text-t8 text-[var(--color-neutral-400)]">{scorerNote}</span>
           )}
         </header>
         {topScorers.length === 0 ? (
@@ -139,7 +145,7 @@ export const LeagueStatisticsPanel = ({
               </span>
               <span className="tnum text-t6 shrink-0 font-semibold">
                 {scorer.goalCount}
-                {isBasketball ? '점' : '골'}
+                {scoreUnit}
               </span>
             </div>
           ))

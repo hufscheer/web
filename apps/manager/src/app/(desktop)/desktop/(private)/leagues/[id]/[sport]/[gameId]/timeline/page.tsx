@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { QueryBoundary } from '~/app/(desktop)/_components/query-boundary';
-import { SPORT_BY_PATH } from '~/app/(desktop)/_constants/routes';
+import { parseSport } from '~/utils/sport';
 
 import { GameConsole } from './_components/game-console';
 
@@ -12,8 +12,8 @@ type Props = {
 const Page = async ({ params }: Props) => {
   const { sport, gameId: rawGameId } = await params;
   const gameId = Number(rawGameId);
-  const sportType = SPORT_BY_PATH[sport];
-  if (Number.isNaN(gameId) || !sportType) notFound();
+  const sportType = parseSport(sport);
+  if (Number.isNaN(gameId)) notFound();
 
   return (
     <QueryBoundary>

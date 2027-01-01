@@ -29,7 +29,7 @@ import {
 } from '~/app/(desktop)/_constants/sports';
 import { toTeamPlayerRows } from '~/app/(desktop)/_utils/convert';
 import { TEAM_COLORS } from '~/app/(desktop)/_utils/team-color';
-import { getStarterLimit } from '~/constants/leagues';
+import { SPORTS } from '~/constants/sports';
 import { parseHTTPError } from '~/utils/http-error';
 
 import { LineupPanel, type LineupEntry } from './lineup-panel';
@@ -80,7 +80,7 @@ export const CreateGameForm = ({
   const [pending, setPending] = useState(false);
 
   const isThirdPlace = league.thirdPlaceMatchEnabled && round === 2 && thirdPlace;
-  const starterLimit = getStarterLimit(league.sportType);
+  const starterLimit = SPORTS[league.sportType].starterLimit;
 
   const fetchRoster = async (
     teamId: number,

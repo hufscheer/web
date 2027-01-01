@@ -4,21 +4,15 @@ import { AddIcon } from '@hcc/icons';
 import { Button, Spinner, Typography } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import Link from 'next/link';
-import { notFound, useParams, useSearchParams } from 'next/navigation';
-
-import type { SportType } from '~/api';
+import { useSearchParams } from 'next/navigation';
 
 import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
 import { Header } from '~/components/layout';
 import { routes } from '~/constants/routes';
+import { useSport } from '~/hooks/useSport';
 
 import { SportTabs } from '../_components/sport-tabs';
 import { TeamList } from '../_components/team-list';
-
-const SPORT_MAP: Record<string, SportType> = {
-  soccer: 'SOCCER',
-  basketball: 'BASKETBALL',
-};
 
 const TeamEditMenu = ({ edit }: { edit: boolean }) => {
   return (
@@ -31,12 +25,10 @@ const TeamEditMenu = ({ edit }: { edit: boolean }) => {
 };
 
 const Page = () => {
-  const { sport } = useParams<{ sport: string }>();
   const searchParams = useSearchParams();
   const edit = searchParams.get('edit') === 'true';
 
-  const sportType = SPORT_MAP[sport];
-  if (!sportType) notFound();
+  const sportType = useSport();
 
   return (
     <>
@@ -59,7 +51,7 @@ const Page = () => {
 
         <div className="fixed bottom-5 ml-5 w-full max-w-[calc(min(var(--app-max-width),100%)-40px)] gap-0.5">
           <Button
-            render={<Link href={`/${routes.teams_create(sport)}`} />}
+            render={<Link href={`/${routes.teams_create(sportType)}`} />}
             variant="subtle"
             color="black"
             size="lg"

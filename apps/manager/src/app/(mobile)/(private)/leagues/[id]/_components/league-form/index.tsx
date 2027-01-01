@@ -10,6 +10,7 @@ import LeagueInfo, {
 import LeagueRegister from '~/app/(mobile)/(private)/leagues/create/LeagueRegister';
 import { SwitchCase } from '~/components/feature';
 import { StepProgress } from '~/components/ui';
+import { DEFAULT_SPORT } from '~/constants/sports';
 import { toLeagueEndAt, toLeagueStartAt } from '~/utils/league-date';
 
 type RegisteredTeam = {
@@ -33,7 +34,7 @@ export const LeagueForm = ({ initialData, initialTeams, onSubmit }: Props) => {
     endAt: initialData?.endAt ? new Date(initialData.endAt) : undefined,
     maxRound: initialData?.maxRound,
     thirdPlaceMatchEnabled: initialData?.thirdPlaceMatchEnabled ?? false,
-    sportType: initialData?.sportType ?? 'SOCCER',
+    sportType: initialData?.sportType ?? DEFAULT_SPORT,
     bracketEnabled: initialData?.bracketEnabled ?? false,
   });
   const handleFormChange = (patch: Partial<LeagueInfoForm>) => {
@@ -54,7 +55,7 @@ export const LeagueForm = ({ initialData, initialTeams, onSubmit }: Props) => {
       endAt: toLeagueEndAt(formData.endAt),
       thirdPlaceMatchEnabled: formData.thirdPlaceMatchEnabled,
       teamIds,
-      sportType: formData.sportType ?? 'SOCCER',
+      sportType: formData.sportType ?? DEFAULT_SPORT,
       bracketEnabled: formData.bracketEnabled,
     };
 
@@ -94,7 +95,7 @@ export const LeagueForm = ({ initialData, initialTeams, onSubmit }: Props) => {
                   startAt: formData.startAt?.toISOString() ?? '',
                   endAt: formData.endAt?.toISOString() ?? '',
                   thirdPlaceMatchEnabled: formData.thirdPlaceMatchEnabled,
-                  sportType: formData?.sportType ?? 'SOCCER',
+                  sportType: formData?.sportType ?? DEFAULT_SPORT,
                   bracketEnabled: formData.bracketEnabled,
                 }}
                 initialTeams={initialTeams}

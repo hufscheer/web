@@ -80,10 +80,7 @@ export const LiveConsole = ({
   const baseLineups = optimisticLineups ?? serverLineups;
 
   // 서버 라인업 응답에는 파울 수가 없어 저장할 때마다 0 으로 돌아간다. 기록에서 센다
-  const lineups = useMemo(() => {
-    if (game.sportType !== 'BASKETBALL') return baseLineups;
-    return withFoulCounts(baseLineups, records);
-  }, [baseLineups, records, game.sportType]);
+  const lineups = useMemo(() => withFoulCounts(baseLineups, records), [baseLineups, records]);
 
   // 서버가 자책골 기록의 gameTeamId 를 득점이 올라가는 팀(상대 팀)으로 내려 준다. 그대로 더한다
   const score = useMemo(() => {

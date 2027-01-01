@@ -22,7 +22,7 @@ export const useBasicInfoData = (leagueId: number) => {
 
   const roundOptions = useMemo(
     () =>
-      getRoundOptions(league.sportType, isThirdPlaceMatchEnabled)
+      getRoundOptions(isThirdPlaceMatchEnabled)
         .filter((item) => league.maxRound >= item.round)
         .map((item) => ({ value: item.value.toString(), label: item.label })),
     [isThirdPlaceMatchEnabled, league.maxRound, league.sportType],

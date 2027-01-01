@@ -7,7 +7,7 @@ import { twMerge } from 'tailwind-merge';
 
 import type { SportType } from '~/api';
 
-import { findGroupBySub, getPositionGroups } from './positions';
+import { findGroupBySub, POSITION_GROUPS_BY_SPORT } from './positions';
 
 type Props = {
   sportType: SportType;
@@ -17,7 +17,7 @@ type Props = {
 };
 
 export const PositionSheet = ({ sportType, value, disabled, onSelect }: Props) => {
-  const groups = getPositionGroups(sportType);
+  const groups = POSITION_GROUPS_BY_SPORT[sportType];
   const [open, setOpen] = useState(false);
   const [activeGroup, setActiveGroup] = useState(
     () => findGroupBySub(sportType, value)?.code ?? groups[0].code,

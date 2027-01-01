@@ -68,7 +68,7 @@ export const Scoreboard = ({ game, homeScore, awayScore, quarterLabel, quarterSc
           {game.gameName}
         </h1>
         <span className="text-t7 hidden items-center gap-1.5 border-l border-[var(--color-greyscale-50)] pl-2.5 text-[var(--color-neutral-400)] lg:flex">
-          <SportIcon sportType={game.sportType} size={12} />
+          <SportIcon sport={game.sportType} size={12} />
           {roundLabelOf(game)}
         </span>
 

@@ -6,9 +6,9 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 
 import { leagueQueries } from '~/api';
+import { SportIcon } from '~/components/ui/sport-icon';
 import { getRoundLabel } from '~/constants/leagues';
 import { routes } from '~/constants/routes';
-import { SportIcon } from '~/constants/sports';
 
 type Props = {
   id: number;
@@ -26,7 +26,7 @@ export const LeagueOverview = ({ id }: Props) => {
           lineHeight="none"
           className="flex items-center gap-1"
         >
-          <SportIcon sportType={data.sportType} size={20} />
+          <SportIcon sport={data.sportType} size={20} />
           {data.name}
         </Typography>
         <Typography color={tokens.color.neutral[500]} weight="medium" lineHeight="none">
@@ -53,7 +53,7 @@ export const LeagueOverview = ({ id }: Props) => {
           lineHeight="none"
         >
           <strong>라운드</strong>
-          {getRoundLabel(data.maxRound, data.sportType)}
+          {getRoundLabel(data.maxRound)}
         </Typography>
         <Typography
           className="center-y gap-2"

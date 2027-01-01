@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form';
 import type { TeamNum } from '~/app/(mobile)/(private)/leagues/[id]/create-game/constants';
 
 import { type GameFormType, leagueQueries, type LeagueTeamsPlayerType } from '~/api';
-import { getStarterLimit } from '~/constants/leagues';
+import { SPORTS } from '~/constants/sports';
 
 export type TeamInfo = { teamName: string; leagueTeamId: number } | undefined;
 export type TeamPlayer = LeagueTeamsPlayerType;
@@ -39,7 +39,7 @@ export const useLineupsData = (leagueId: number) => {
 
   return {
     teamBuckets,
-    starterLimit: getStarterLimit(league.sportType),
+    starterLimit: SPORTS[league.sportType].starterLimit,
     sportType: league.sportType,
   };
 };

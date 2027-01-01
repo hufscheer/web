@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  BasketballIcon,
   CloseIcon,
   GroupIcon,
   HCCBigLogo,
@@ -9,7 +8,6 @@ import {
   PersonIcon,
   RewardedAdsIcon,
   SmsIcon,
-  SportsAndOutdoorsIcon,
 } from '@hcc/icons';
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
@@ -18,6 +16,7 @@ import { useSyncExternalStore } from 'react';
 
 import { memberQueries } from '~/api';
 import { openCommandPalette } from '~/app/(desktop)/_components/layout/command-palette';
+import { SportIcon } from '~/app/(desktop)/_components/sport-tag';
 import { BASE, routes } from '~/app/(desktop)/_constants/routes';
 import { useMyLiveGames } from '~/app/(desktop)/_hooks/useMyGames';
 import { cn } from '~/utils/cn';
@@ -178,14 +177,7 @@ export const Sidebar = () => {
                 className="flex flex-col gap-0.5 rounded-[var(--radius-control)] px-2 py-1.5 hover:bg-[var(--color-neutral-100)]/70"
               >
                 <span className="text-t8 flex items-center gap-1.5 text-[var(--color-neutral-400)]">
-                  {g.sportType === 'SOCCER' ? (
-                    <SportsAndOutdoorsIcon
-                      size={11}
-                      style={{ color: 'var(--color-sport-soccer)' }}
-                    />
-                  ) : (
-                    <BasketballIcon size={11} style={{ color: 'var(--color-sport-basketball)' }} />
-                  )}
+                  <SportIcon sport={g.sportType} size={11} colored />
                   <span className="truncate">{g.leagueName}</span>
                 </span>
                 <span className="flex items-baseline gap-1.5">

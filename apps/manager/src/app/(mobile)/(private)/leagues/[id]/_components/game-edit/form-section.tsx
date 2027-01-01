@@ -52,7 +52,7 @@ const GameEditBasicStep = ({ leagueId, gameId, onNext }: BasicStepProps) => {
 
   const isValid = Boolean(name?.trim() && round && startTime);
 
-  const roundOptions_ = getRoundOptions(league.sportType, isThirdPlaceMatchEnabled)
+  const roundOptions_ = getRoundOptions(isThirdPlaceMatchEnabled)
     .filter((item) => league.maxRound >= item.round)
     .map((item) => ({ value: item.value.toString(), label: item.label }));
 

@@ -1,9 +1,3 @@
-import type { SportType } from '~/api';
-
-import { getSportConfig } from './sports';
-
-export const getQuarterOptions = (sportType: SportType) => getSportConfig(sportType).quarters;
-
 export const roundOptions = [
   { value: '100', label: '예선', round: 100 },
   { value: '16', label: '16강', round: 16 },
@@ -12,13 +6,8 @@ export const roundOptions = [
   { value: '2', label: '결승', round: 2 },
 ] as const;
 
-export const getRoundOptions = (sportType: SportType, includeThirdPlaceMatch = false) => {
-  const config = getSportConfig(sportType);
-  const options = roundOptions.map((item) => ({
-    value: item.value,
-    label: config.roundLabels[item.round] ?? item.label,
-    round: item.round,
-  }));
+export const getRoundOptions = (includeThirdPlaceMatch = false) => {
+  const options = roundOptions.map(({ value, label, round }) => ({ value, label, round }));
 
   if (!includeThirdPlaceMatch) return options;
 
@@ -30,12 +19,8 @@ export const getRoundOptions = (sportType: SportType, includeThirdPlaceMatch = f
     : [...options.slice(0, finalIndex), thirdPlaceMatchOption, ...options.slice(finalIndex)];
 };
 
-export const getRoundLabel = (round: number, sportType: SportType) => {
-  const config = getSportConfig(sportType);
-  return config.roundLabels[round] ?? `${round}강`;
-};
-
-export const getStarterLimit = (sportType: SportType) => getSportConfig(sportType).starterLimit;
+export const getRoundLabel = (round: number) =>
+  roundOptions.find((option) => option.round === round)?.label ?? `${round}강`;
 
 export const stateOptions = {
   PLAYING: '진행 중',

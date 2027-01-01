@@ -1,16 +1,11 @@
 'use client';
 
-import {
-  BasketballIcon,
-  DeleteOutlineIcon,
-  FoulMonoIcon,
-  SportsAndOutdoorsIcon,
-  TradeMonoIcon,
-} from '@hcc/icons';
+import { DeleteOutlineIcon, FoulMonoIcon, SportsAndOutdoorsIcon, TradeMonoIcon } from '@hcc/icons';
 import { Fragment } from 'react';
 
-import type { Game, TimelineRecord } from '~/app/(desktop)/_types';
+import type { Game, SportType, TimelineRecord } from '~/app/(desktop)/_types';
 
+import { SportIcon } from '~/components/ui/sport-icon';
 import { cn } from '~/utils/cn';
 
 type Props = {
@@ -19,49 +14,49 @@ type Props = {
   onDelete: (record: TimelineRecord) => void;
 };
 
-const RecordIcon = ({ record, basketball }: { record: TimelineRecord; basketball: boolean }) => {
+const RecordIcon = ({ record, sport }: { record: TimelineRecord; sport: SportType }) => {
   switch (record.type) {
     case 'SCORE':
-      return basketball ? (
-        <BasketballIcon size={18} className="shrink-0 text-[var(--color-neutral-900)]" />
-      ) : (
-        <SportsAndOutdoorsIcon size={18} className="shrink-0 text-[var(--color-neutral-900)]" />
+      return (
+        <SportIcon sport={sport} size={18} className="shrink-0 text-[var(--color-neutral-900)]" />
       );
     case 'OWN_GOAL':
       return (
         <SportsAndOutdoorsIcon size={18} className="shrink-0 text-[var(--color-danger-600)]" />
       );
     case 'PK':
-      return (
-        <SportsAndOutdoorsIcon
-          size={18}
-          className={cn(
-            'shrink-0',
-            record.pkSuccess ? 'text-[var(--color-rec-score)]' : 'text-[var(--color-neutral-400)]',
-          )}
-        />
-      );
+      return <PkIcon isSuccess={record.pkSuccess} />;
     case 'SOCCER_REPLACEMENT':
     case 'BASKETBALL_REPLACEMENT':
       return <TradeMonoIcon size={18} className="shrink-0 text-[var(--color-rec-swap)]" />;
     case 'WARNING_CARD':
-      return (
-        <span
-          aria-hidden
-          className={cn(
-            'h-5 w-3.5 shrink-0 rounded-sm',
-            record.cardType === 'RED'
-              ? 'bg-[var(--color-danger-600)]'
-              : 'bg-[var(--color-rec-yellow-card)]',
-          )}
-        />
-      );
+      return <WarningCardIcon type={record.cardType} />;
     case 'FOUL':
       return <FoulMonoIcon size={18} className="shrink-0 text-[var(--color-rec-foul)]" />;
     default:
       return null;
   }
 };
+
+const PkIcon = ({ isSuccess }: { isSuccess: TimelineRecord['pkSuccess'] }) => (
+  <SportsAndOutdoorsIcon
+    size={18}
+    className={cn(
+      'shrink-0',
+      isSuccess ? 'text-[var(--color-rec-score)]' : 'text-[var(--color-neutral-400)]',
+    )}
+  />
+);
+
+const WarningCardIcon = ({ type }: { type: TimelineRecord['cardType'] }) => (
+  <span
+    aria-hidden
+    className={cn(
+      'h-5 w-3.5 shrink-0 rounded-sm',
+      type === 'RED' ? 'bg-[var(--color-danger-600)]' : 'bg-[var(--color-rec-yellow-card)]',
+    )}
+  />
+);
 
 const DeleteButton = ({
   record,
@@ -108,7 +103,6 @@ const DeleteButton = ({
 
 export const TimelineList = ({ game, records, onDelete }: Props) => {
   const [home, away] = game.gameTeams;
-  const basketball = game.sportType === 'BASKETBALL';
 
   return (
     <section className="flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-greyscale-50)] bg-[var(--color-canvas)]">
@@ -166,7 +160,7 @@ export const TimelineList = ({ game, records, onDelete }: Props) => {
                     <span className="tnum text-t7 grid size-11 shrink-0 place-items-center rounded-full border border-[var(--color-greyscale-50)] font-medium text-[var(--color-neutral-700)]">
                       {record.type === 'PK' ? 'P.S' : `${record.recordedAt}'`}
                     </span>
-                    <RecordIcon record={record} basketball={basketball} />
+                    <RecordIcon record={record} sport={game.sportType} />
                     <div className="mx-1 flex min-w-0 flex-col gap-0.5">
                       <span className="text-t6 truncate font-bold">{record.title}</span>
                       {record.subtitle && (

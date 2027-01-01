@@ -9,6 +9,7 @@ import { twMerge } from 'tailwind-merge';
 import type { TeamFormType } from '~/api';
 
 import { SwitchCase } from '~/components/feature';
+import { DEFAULT_SPORT } from '~/constants/sports';
 import { handleFormError } from '~/utils/form-util';
 
 import { StepProgress } from './step-progress';
@@ -35,7 +36,7 @@ export const TeamForm = ({ className, onSubmit, initialData, isEditMode, ...prop
       logoImageUrl: initialData?.logoImageUrl ?? '',
       unit: initialData?.unit ?? '',
       teamColor: initialData?.teamColor ?? '',
-      sportType: initialData?.sportType ?? 'SOCCER',
+      sportType: initialData?.sportType ?? DEFAULT_SPORT,
       teamPlayers: initialData?.teamPlayers ?? [],
     },
   });

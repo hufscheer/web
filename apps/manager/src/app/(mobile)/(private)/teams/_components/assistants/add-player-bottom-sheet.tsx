@@ -12,6 +12,7 @@ import type { SportType, ParseFailedLine, ParseNLPreview, ParsedPlayer, PlayerDa
 
 import { nlMutations } from '~/api';
 import hccLogo from '~/app/icon.png';
+import { routes } from '~/constants/routes';
 import { useImageUpload } from '~/hooks';
 import { parseHTTPError } from '~/utils/http-error';
 
@@ -323,8 +324,7 @@ export const AddPlayerBottomSheet = ({
           setIsClosing(false);
           setDisplayMessages([]);
           onOpenChange(false);
-          const sportPath = sportType === 'BASKETBALL' ? 'basketball' : 'soccer';
-          router.push(`/teams/${sportPath}`);
+          router.push(`/${routes.teams_sport(sportType)}`);
         }, 500);
       },
       onError: (error) => {

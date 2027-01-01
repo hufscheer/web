@@ -1,6 +1,6 @@
 import type { SportType } from '~/api';
 
-const sportPath = (sportType: SportType) => sportType.toLowerCase();
+import { SPORTS } from './sports';
 
 export const routes = {
   home: '',
@@ -16,12 +16,13 @@ export const routes = {
   players_create: 'players/create',
 
   teams: 'teams',
-  teams_create: (sport: string) => `teams/${sport}/create`,
+  teams_sport: (sport: SportType) => `teams/${SPORTS[sport].slug}`,
+  teams_create: (sport: SportType) => `teams/${SPORTS[sport].slug}/create`,
 
   game: (leagueId: number, id: number, sportType: SportType) =>
-    `leagues/${leagueId}/${sportPath(sportType)}/${id}`,
+    `leagues/${leagueId}/${SPORTS[sportType].slug}/${id}`,
   game_timeline: (leagueId: number, gameId: number, sportType: SportType) =>
-    `leagues/${leagueId}/${sportPath(sportType)}/${gameId}/timeline`,
+    `leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/timeline`,
   game_create: (leagueId: number) => `leagues/${leagueId}/create-game`,
 
   cheertalks: 'cheertalks',
@@ -31,7 +32,7 @@ export const routes = {
   league_cheertalk_block: (id: number) => `leagues/${id}/cheertalks/blocked`,
 
   game_cheertalks: (leagueId: number, gameId: number, sportType: SportType) =>
-    `leagues/${leagueId}/${sportPath(sportType)}/${gameId}/cheertalks`,
+    `leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/cheertalks`,
   game_cheertalk_block: (leagueId: number, gameId: number, sportType: SportType) =>
-    `leagues/${leagueId}/${sportPath(sportType)}/${gameId}/cheertalks/blocked`,
+    `leagues/${leagueId}/${SPORTS[sportType].slug}/${gameId}/cheertalks/blocked`,
 } as const;

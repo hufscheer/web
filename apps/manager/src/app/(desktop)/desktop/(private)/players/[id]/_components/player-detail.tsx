@@ -5,7 +5,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { playerQueries } from '~/api';
 import { PageHeader } from '~/app/(desktop)/_components/layout/page-header';
 import { PlayerForm } from '~/app/(desktop)/desktop/(private)/players/_components/player-form';
-import { getSportConfig } from '~/constants/sports';
+import { SPORTS } from '~/constants/sports';
 
 import { PlayerDeleteButton } from './player-delete-button';
 
@@ -49,7 +49,7 @@ export const PlayerDetail = ({ playerId }: { playerId: number }) => {
                   teams.map((team) => (
                     <span key={team.id} className="text-t6 flex items-center gap-2">
                       <span className="text-t7 text-[var(--color-neutral-400)]">
-                        {getSportConfig(team.sportType).label}
+                        {SPORTS[team.sportType].label}
                       </span>
                       {team.name}
                     </span>

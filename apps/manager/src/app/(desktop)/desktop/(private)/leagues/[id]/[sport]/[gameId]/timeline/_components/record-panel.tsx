@@ -281,6 +281,7 @@ export const RecordPanel = ({
           recordedAt: minute,
           gameTeamId: team.gameTeamId,
           ...recordCopy({
+            sportType: game.sportType,
             type: isBasketball ? 'BASKETBALL_REPLACEMENT' : 'SOCCER_REPLACEMENT',
             player: out.playerName,
             incoming: incoming.playerName,
@@ -319,7 +320,12 @@ export const RecordPanel = ({
           recordedAt: 0,
           gameTeamId: team.gameTeamId,
           pkSuccess,
-          ...recordCopy({ type: 'PK', player: kicker.playerName, pkSuccess }),
+          ...recordCopy({
+            sportType: game.sportType,
+            type: 'PK',
+            player: kicker.playerName,
+            pkSuccess,
+          }),
           deletable: true,
           undeletableReason: null,
           undeletableReasonCode: null,
@@ -353,7 +359,7 @@ export const RecordPanel = ({
             lineupPlayerId: target.lineupPlayerId,
             recordedAt: minute,
             gameTeamId: team.gameTeamId,
-            ...recordCopy({ type: 'FOUL', player: target.playerName }),
+            ...recordCopy({ sportType: game.sportType, type: 'FOUL', player: target.playerName }),
             deletable: true,
             undeletableReason: null,
             undeletableReasonCode: null,
@@ -380,6 +386,7 @@ export const RecordPanel = ({
           gameTeamId: team.gameTeamId,
           cardType: cardType === '경고' ? 'YELLOW' : 'RED',
           ...recordCopy({
+            sportType: game.sportType,
             type: 'WARNING_CARD',
             player: target.playerName,
             cardType: cardType === '경고' ? 'YELLOW' : 'RED',
@@ -779,6 +786,7 @@ export const RecordPanel = ({
                             recordedAt: 0,
                             gameTeamId: 0,
                             ...recordCopy({
+                              sportType: game.sportType,
                               type: 'GAME_PROGRESS',
                               progressTitle: action.displayName,
                             }),

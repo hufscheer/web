@@ -13,7 +13,7 @@ import {
   lineupMutations,
 } from '~/api';
 import { QueryErrorBoundary } from '~/app/(mobile)/(private)/_components/query-error-boundary';
-import { getStarterLimit } from '~/constants/leagues';
+import { SPORTS } from '~/constants/sports';
 
 import { CandidatesSection, PlayerSearchPopover, StartersSection, TeamTabs } from '../lineup-ui';
 
@@ -139,7 +139,7 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
     const currentSelection = teamNumber === 1 ? team1Selection : team2Selection;
 
     if (newState === 'STARTER') {
-      const starterLimit = getStarterLimit(league.sportType);
+      const starterLimit = SPORTS[league.sportType].starterLimit;
       const currentStarters = currentSelection.filter((p) => p.state === 'STARTER');
       const isAlreadyStarter =
         currentSelection.find((p) => p.teamPlayerId === teamPlayerId)?.state === 'STARTER';
@@ -273,7 +273,7 @@ const LineupEditContent = ({ gameId, leagueId, onNext, onPrevious }: Props) => {
   const activeSelection = activeTab === 1 ? team1Selection : team2Selection;
   const activeTeamName = activeTab === 1 ? team1Name : team2Name;
 
-  const starterLimit = getStarterLimit(league.sportType);
+  const starterLimit = SPORTS[league.sportType].starterLimit;
   const activeView = {
     starters: activeSelection.filter((p) => p.state === 'STARTER'),
     candidates: activeSelection.filter((p) => p.state === 'CANDIDATE'),

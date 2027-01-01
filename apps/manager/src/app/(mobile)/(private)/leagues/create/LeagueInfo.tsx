@@ -10,8 +10,9 @@ import type { SportType } from '~/api';
 import { InputDate } from '~/components/ui/input-date';
 import { InputSelect } from '~/components/ui/input-select';
 import { InputToggle } from '~/components/ui/input-toggle';
+import { SportIcon } from '~/components/ui/sport-icon';
 import { getRoundOptions } from '~/constants/leagues';
-import { SportIcon } from '~/constants/sports';
+import { SPORT_TYPES, SPORTS } from '~/constants/sports';
 
 export type LeagueInfoForm = {
   name: string;
@@ -22,11 +23,6 @@ export type LeagueInfoForm = {
   sportType: SportType;
   bracketEnabled: boolean;
 };
-
-const SPORT_OPTIONS: { value: SportType; label: string }[] = [
-  { value: 'SOCCER', label: '축구' },
-  { value: 'BASKETBALL', label: '농구' },
-];
 
 /* -------------------------------------------------------------------------------------------------
  * LeagueInfo (Root)
@@ -58,19 +54,19 @@ type SportSelectProps = {
 const LeagueInfoSportSelect = ({ value, onChange, disabled }: SportSelectProps) => {
   return (
     <div className="flex gap-2">
-      {SPORT_OPTIONS.map((option) => (
+      {SPORT_TYPES.map((sport) => (
         <Button
-          key={option.value}
+          key={sport}
           type="button"
           size="lg"
-          variant={value === option.value ? 'solid' : 'subtle'}
-          color={value === option.value ? 'primary' : 'black'}
+          variant={value === sport ? 'solid' : 'subtle'}
+          color={value === sport ? 'primary' : 'black'}
           className="flex-1"
-          onClick={() => onChange(option.value)}
-          disabled={disabled && value !== option.value}
+          onClick={() => onChange(sport)}
+          disabled={disabled && value !== sport}
         >
-          <SportIcon sportType={option.value} size={20} />
-          {option.label}
+          <SportIcon sport={sport} size={20} />
+          {SPORTS[sport].label}
         </Button>
       ))}
     </div>
@@ -112,7 +108,7 @@ const LeagueInfoFields = ({ form, onChange }: FieldsProps) => {
       />
 
       <InputSelect
-        options={getRoundOptions(form.sportType)}
+        options={getRoundOptions()}
         label="라운드"
         value={form.maxRound ? String(form.maxRound) : undefined}
         onValueChange={(v) => onChange({ maxRound: Number(v) })}

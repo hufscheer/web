@@ -6,7 +6,7 @@ import { twMerge } from 'tailwind-merge';
 
 import type { SportType } from '~/api';
 
-import { getPositionGroups } from '~/app/(mobile)/(private)/leagues/[id]/_components/lineup-ui/positions';
+import { POSITION_GROUPS_BY_SPORT } from '~/app/(mobile)/(private)/leagues/[id]/_components/lineup-ui/positions';
 
 type Props = {
   sportType: SportType;
@@ -20,7 +20,7 @@ type Props = {
  * Native-feeling keyboard nav + compact vertical list.
  */
 export const PositionSelect = ({ sportType, value, disabled, onSelect }: Props) => {
-  const groups = getPositionGroups(sportType);
+  const groups = POSITION_GROUPS_BY_SPORT[sportType];
 
   return (
     <SelectPrimitives.Root value={value} onValueChange={onSelect} disabled={disabled}>

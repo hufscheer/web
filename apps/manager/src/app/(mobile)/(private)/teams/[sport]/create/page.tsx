@@ -1,22 +1,12 @@
 'use client';
 
-import { notFound, useParams } from 'next/navigation';
-
-import type { SportType } from '~/api';
-
 import { Header } from '~/components/layout';
+import { useSport } from '~/hooks/useSport';
 
 import { FormSection } from './form-section';
 
-const SPORT_MAP: Record<string, SportType> = {
-  soccer: 'SOCCER',
-  basketball: 'BASKETBALL',
-};
-
 const Page = () => {
-  const { sport } = useParams<{ sport: string }>();
-  const sportType = SPORT_MAP[sport];
-  if (!sportType) notFound();
+  const sportType = useSport();
 
   return (
     <>

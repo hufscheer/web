@@ -15,12 +15,13 @@ import { Button } from '~/app/(desktop)/_components/ui/button';
 import { Chip, FilterBar, FilterGroup, SearchInput } from '~/app/(desktop)/_components/ui/table';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { toPlayer } from '~/app/(desktop)/_utils/convert';
+import { SPORT_TYPES, SPORTS } from '~/constants/sports';
 import { useDebounce } from '~/hooks';
+import { isSportType } from '~/utils/sport';
 
 const FILTERS: { value: 'ALL' | SportType | 'NONE'; label: string }[] = [
   { value: 'ALL', label: '전체' },
-  { value: 'SOCCER', label: '축구' },
-  { value: 'BASKETBALL', label: '농구' },
+  ...SPORT_TYPES.map((value) => ({ value, label: SPORTS[value].label })),
   { value: 'NONE', label: '소속 없음' },
 ];
 
@@ -91,8 +92,8 @@ export default function PlayersClient() {
                 count={countOf(value)}
                 onClick={() => setSport(value)}
               >
-                {value === 'SOCCER' || value === 'BASKETBALL' ? (
-                  <SportIcon sportType={value} size={12} colored={sport !== value} />
+                {isSportType(value) ? (
+                  <SportIcon sport={value} size={12} colored={sport !== value} />
                 ) : null}
                 {label}
               </Chip>
@@ -156,7 +157,7 @@ export default function PlayersClient() {
                         key={team.teamId}
                         className="text-t6 flex shrink-0 items-center gap-1.5 text-[var(--color-neutral-700)]"
                       >
-                        <SportIcon sportType={team.sportType} size={12} colored />
+                        <SportIcon sport={team.sportType} size={12} colored />
                         {team.teamName}
                       </span>
                     ))

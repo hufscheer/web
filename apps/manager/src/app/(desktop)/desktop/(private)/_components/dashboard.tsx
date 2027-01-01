@@ -215,7 +215,7 @@ export const Dashboard = () => {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-t7 flex min-w-0 items-center gap-1.5 text-[var(--color-neutral-500)]">
-                        <SportIcon sportType={game.sportType} size={12} colored />
+                        <SportIcon sport={game.sportType} size={12} colored />
                         <span className="truncate">
                           {game.leagueName} · {roundLabelOf(game)}
                         </span>
@@ -287,7 +287,7 @@ export const Dashboard = () => {
                   </span>
                   <span aria-hidden className="h-5 w-px shrink-0 bg-[var(--color-greyscale-50)]" />
                   <span className="text-t6 min-w-0 flex-1 truncate">{matchup(game)}</span>
-                  <SportIcon sportType={game.sportType} size={12} colored />
+                  <SportIcon sport={game.sportType} size={12} colored />
                 </Link>
               ))}
             </Panel>
@@ -354,7 +354,7 @@ export const Dashboard = () => {
                   href={routes.league(league.leagueId)}
                   className={rowClass}
                 >
-                  <SportIcon sportType={league.sportType} size={13} colored />
+                  <SportIcon sport={league.sportType} size={13} colored />
                   <span className="text-t6 min-w-0 flex-1 truncate font-medium">{league.name}</span>
                   <span className="tnum text-t7 shrink-0 text-[var(--color-neutral-400)]">
                     {league.leagueTeamCount}팀

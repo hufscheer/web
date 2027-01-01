@@ -1,29 +1,24 @@
-import { BasketballIcon, SportsAndOutdoorsIcon } from '@hcc/icons';
-
 import type { SportType } from '~/api';
 
 import { SPORT_COLOR, SPORT_COLOR_SOFT } from '~/app/(desktop)/_constants/sports';
-import { getSportConfig } from '~/constants/sports';
+import { SportIcon as BaseSportIcon } from '~/components/ui/sport-icon';
+import { SPORTS } from '~/constants/sports';
 
 export const SportIcon = ({
-  sportType,
+  sport,
   size = 14,
   className,
   colored,
 }: {
-  sportType: SportType;
+  sport: SportType;
   size?: number;
   className?: string;
   colored?: boolean;
 }) => {
-  const style = colored ? { color: SPORT_COLOR[sportType] } : undefined;
+  const style = colored ? { color: SPORT_COLOR[sport] } : undefined;
   const cls = className ?? `shrink-0 ${colored ? '' : 'text-[var(--color-neutral-400)]'}`;
 
-  return sportType === 'SOCCER' ? (
-    <SportsAndOutdoorsIcon size={size} className={cls} style={style} />
-  ) : (
-    <BasketballIcon size={size} className={cls} style={style} />
-  );
+  return <BaseSportIcon sport={sport} size={size} className={cls} style={style} />;
 };
 
 export const SportTag = ({ sportType, soft }: { sportType: SportType; soft?: boolean }) => (
@@ -38,7 +33,7 @@ export const SportTag = ({ sportType, soft }: { sportType: SportType; soft?: boo
       ...(soft ? { backgroundColor: SPORT_COLOR_SOFT[sportType] } : {}),
     }}
   >
-    <SportIcon sportType={sportType} size={13} colored />
-    {getSportConfig(sportType).label}
+    <SportIcon sport={sportType} size={13} colored />
+    {SPORTS[sportType].label}
   </span>
 );

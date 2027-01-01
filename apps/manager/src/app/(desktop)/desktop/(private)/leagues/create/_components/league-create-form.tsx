@@ -22,11 +22,9 @@ import { routes } from '~/app/(desktop)/_constants/routes';
 import { roundLabel } from '~/app/(desktop)/_constants/sports';
 import { toTeam } from '~/app/(desktop)/_utils/convert';
 import { roundOptions } from '~/constants/leagues';
-import { getSportConfig } from '~/constants/sports';
+import { DEFAULT_SPORT, SPORT_TYPES, SPORTS } from '~/constants/sports';
 import { cn } from '~/utils/cn';
 import { parseHTTPError } from '~/utils/http-error';
-
-const SPORTS: SportType[] = ['SOCCER', 'BASKETBALL'];
 
 export const LeagueCreateForm = () => {
   const router = useRouter();
@@ -36,7 +34,7 @@ export const LeagueCreateForm = () => {
   const { mutate: createLeague, isPending: pending } = useMutation(leagueMutations.create());
 
   const [name, setName] = useState('');
-  const [sportType, setSportType] = useState<SportType>('SOCCER');
+  const [sportType, setSportType] = useState<SportType>(DEFAULT_SPORT);
   const [startAt, setStartAt] = useState('');
   const [endAt, setEndAt] = useState('');
   const [maxRound, setMaxRound] = useState(100);
@@ -108,7 +106,7 @@ export const LeagueCreateForm = () => {
         <FormCard title="기본 정보" className="w-[560px] shrink-0">
           <Field label="종목">
             <div className="flex gap-1.5">
-              {SPORTS.map((sport) => (
+              {SPORT_TYPES.map((sport) => (
                 <button
                   key={sport}
                   type="button"
@@ -121,7 +119,7 @@ export const LeagueCreateForm = () => {
                       : 'border-[var(--color-greyscale-50)] bg-[var(--color-canvas)] text-[var(--color-neutral-600)] hover:bg-[var(--color-greyscale-25)]',
                   )}
                 >
-                  {sport === 'SOCCER' ? '⚽ 축구' : '🏀 농구'}
+                  {SPORTS[sport].emoji} {SPORTS[sport].label}
                 </button>
               ))}
             </div>
@@ -200,7 +198,7 @@ export const LeagueCreateForm = () => {
           )}
           {candidates.length === 0 ? (
             <p className="text-t6 px-6 py-12 text-center text-[var(--color-neutral-400)]">
-              {getSportConfig(sportType).label} 팀이 없어요.
+              {SPORTS[sportType].label} 팀이 없어요.
             </p>
           ) : visibleTeams.length === 0 ? (
             <p className="text-t6 px-6 py-12 text-center text-[var(--color-neutral-400)]">

@@ -15,13 +15,9 @@ import { SearchInput } from '~/app/(desktop)/_components/ui/table';
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { SPORT_COLOR, SPORT_COLOR_SOFT } from '~/app/(desktop)/_constants/sports';
 import { toTeam, toTeamPlayerRows } from '~/app/(desktop)/_utils/convert';
+import { SPORT_TYPES, SPORTS } from '~/constants/sports';
 
-const SPORT_TABS: { value: SportType; label: string }[] = [
-  { value: 'SOCCER', label: '축구' },
-  { value: 'BASKETBALL', label: '농구' },
-];
-
-export default function TeamsClient({ initialSport = 'SOCCER' }: { initialSport?: SportType }) {
+export default function TeamsClient({ initialSport }: { initialSport: SportType }) {
   const { data } = useSuspenseQuery(teamQueries.manager);
   const teams = useMemo(() => data.map(toTeam), [data]);
   const [sport, setSport] = useState<SportType>(initialSport);
@@ -70,32 +66,32 @@ export default function TeamsClient({ initialSport = 'SOCCER' }: { initialSport?
 
       <div className="shrink-0 border-b border-[var(--color-greyscale-50)] px-4">
         <div className="flex gap-1">
-          {SPORT_TABS.map((tab) => {
-            const on = sport === tab.value;
-            const count = teams.filter((t) => t.sportType === tab.value).length;
+          {SPORT_TYPES.map((value) => {
+            const on = sport === value;
+            const count = teams.filter((t) => t.sportType === value).length;
 
             return (
               <button
-                key={tab.value}
+                key={value}
                 type="button"
                 aria-current={on ? 'page' : undefined}
-                onClick={() => handleSportChange(tab.value)}
+                onClick={() => handleSportChange(value)}
                 className={[
                   '-mb-px flex items-center gap-2 border-b-2 px-3.5 py-3 text-t5 transition-colors',
                   on
                     ? 'font-bold text-[var(--color-neutral-900)]'
                     : 'border-transparent font-medium text-[var(--color-neutral-400)] hover:text-[var(--color-neutral-700)]',
                 ].join(' ')}
-                style={on ? { borderBottomColor: SPORT_COLOR[tab.value] } : undefined}
+                style={on ? { borderBottomColor: SPORT_COLOR[value] } : undefined}
               >
-                <SportIcon sportType={tab.value} size={17} colored={on} />
-                {tab.label}
+                <SportIcon sport={value} size={17} colored={on} />
+                {SPORTS[value].label}
                 <span
                   className={[
                     'tnum rounded-[var(--radius-chip)] px-1.5 py-0.5 text-t8 font-semibold',
                     on ? 'text-[var(--color-neutral-700)]' : 'text-[var(--color-neutral-400)]',
                   ].join(' ')}
-                  style={on ? { backgroundColor: SPORT_COLOR_SOFT[tab.value] } : undefined}
+                  style={on ? { backgroundColor: SPORT_COLOR_SOFT[value] } : undefined}
                 >
                   {count}
                 </span>

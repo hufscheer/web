@@ -16,7 +16,7 @@ import {
   LineupPanel,
   type LineupEntry,
 } from '~/app/(desktop)/desktop/(private)/leagues/[id]/create-game/_components/lineup-panel';
-import { getStarterLimit } from '~/constants/leagues';
+import { SPORTS } from '~/constants/sports';
 import { parseHTTPError, UserFacingError } from '~/utils/http-error';
 
 import { isEmptyPlan, planTeam, type TeamPlan } from './lineup-plan';
@@ -173,7 +173,7 @@ export const LineupEditor = ({ game, lineups, playing }: Props) => {
   const { mutateAsync: revokeCaptain } = useMutation(lineupMutations.revokeCaptain());
   const { mutateAsync: updatePosition } = useMutation(lineupMutations.updatePosition());
 
-  const starterLimit = getStarterLimit(game.sportType);
+  const starterLimit = SPORTS[game.sportType].starterLimit;
 
   const [rosters, setRosters] = useState<Rosters>([null, null]);
   const [failed, setFailed] = useState<[boolean, boolean]>([false, false]);

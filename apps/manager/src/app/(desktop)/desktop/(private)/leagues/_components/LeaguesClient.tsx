@@ -28,14 +28,14 @@ import {
 import { routes } from '~/app/(desktop)/_constants/routes';
 import { isLeagueBefore, isLeagueRunning, roundLabel } from '~/app/(desktop)/_constants/sports';
 import { period } from '~/app/(desktop)/_utils/date';
+import { SPORT_TYPES, SPORTS } from '~/constants/sports';
 
 type SportFilter = 'ALL' | SportType;
 type StatusFilter = 'ALL' | '진행 중' | '시작 전' | '종료';
 
 const SPORT_OPTIONS: { value: SportFilter; label: string }[] = [
   { value: 'ALL', label: '전체' },
-  { value: 'SOCCER', label: '축구' },
-  { value: 'BASKETBALL', label: '농구' },
+  ...SPORT_TYPES.map((value) => ({ value, label: SPORTS[value].label })),
 ];
 
 const STATUS_OPTIONS: StatusFilter[] = ['ALL', '진행 중', '시작 전', '종료'];
@@ -89,9 +89,7 @@ export default function LeaguesClient({ leagues }: { leagues: ManagerLeague[] })
               count={sportCount(value)}
               onClick={() => setSport(value)}
             >
-              {value !== 'ALL' && (
-                <SportIcon sportType={value} size={12} colored={sport !== value} />
-              )}
+              {value !== 'ALL' && <SportIcon sport={value} size={12} colored={sport !== value} />}
               {label}
             </Chip>
           ))}

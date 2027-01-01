@@ -26,6 +26,8 @@ import type {
   TimelineType,
 } from '~/app/(desktop)/_types';
 
+import { DEFAULT_SPORT } from '~/constants/sports';
+
 import { teamColorOf } from './team-color';
 
 const toGameTeam = (team: GameTeamType | undefined, index: number): GameTeam => ({
@@ -74,7 +76,7 @@ export const toGames = (
       leagueId: group.leagueId,
       leagueName: group.leagueName,
       gameName: game.gameName,
-      sportType: sportOf(group.leagueId) ?? 'SOCCER',
+      sportType: sportOf(group.leagueId) ?? DEFAULT_SPORT,
       state: game.state,
       round: game.round,
       thirdPlaceMatch: game.thirdPlaceMatch,
@@ -149,7 +151,7 @@ const PROGRESS_LABEL: Record<string, string> = {
 
 type CopyInput = {
   type: TimelineType;
-  sportType?: SportType;
+  sportType: SportType;
   /** 기록 대상 선수. 교체는 나간 선수 */
   player?: string | null;
   assist?: string | null;
@@ -163,18 +165,26 @@ type CopyInput = {
   progressTitle?: string;
 };
 
+const getSoccerScoreText = ({ assist }: CopyInput) => (assist ? `${assist} 도움` : '득점');
+
+const getBasketballScoreText = ({ score, assist }: CopyInput) => {
+  if (score === 1) return '자유투';
+
+  const shot = `${score ?? 2}점슛`;
+  return assist ? `${shot} ${assist} 도움` : shot;
+};
+
+const SCORE_TEXT_BY_SPORT = {
+  SOCCER: getSoccerScoreText,
+  BASKETBALL: getBasketballScoreText,
+} satisfies Record<SportType, (input: CopyInput) => string>;
+
 /** 서버 기록과 저장 중 임시 기록이 같은 문구를 쓰도록 한곳에서 만든다. title 은 굵은 줄, subtitle 은 종류 줄 */
 export const recordCopy = (input: CopyInput): { title: string; subtitle: string } => {
   const who = input.player ?? '';
   switch (input.type) {
-    case 'SCORE': {
-      const assist = input.assist ? `${input.assist} 도움` : '';
-      if (input.sportType === 'BASKETBALL') {
-        const base = input.score === 1 ? '자유투' : `${input.score ?? 2}점슛`;
-        return { title: who, subtitle: input.score === 1 || !assist ? base : `${base} ${assist}` };
-      }
-      return { title: who, subtitle: assist || '득점' };
-    }
+    case 'SCORE':
+      return { title: who, subtitle: SCORE_TEXT_BY_SPORT[input.sportType](input) };
     case 'OWN_GOAL':
       return { title: who, subtitle: '자책골' };
     case 'WARNING_CARD':
@@ -207,7 +217,7 @@ const ownGoalScore = (record: AnyRecord) =>
 
 export const toTimeline = (
   timeline: TimelineResponseType | undefined,
-  sportType?: SportType,
+  sportType: SportType,
 ): TimelineRecord[] =>
   (timeline?.timelines ?? []).flatMap((group) =>
     (group.records ?? []).map((record) => {

@@ -9,9 +9,9 @@ import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
 import { leagueQueries } from '~/api';
+import { SportIcon } from '~/components/ui/sport-icon';
 import { getRoundLabel } from '~/constants/leagues';
 import { routes } from '~/constants/routes';
-import { SportIcon } from '~/constants/sports';
 
 export const LeagueOverview = () => {
   const { data } = useSuspenseQuery(leagueQueries.league);
@@ -29,7 +29,7 @@ export const LeagueOverview = () => {
                 >
                   {league.leagueProgress}
                 </Badge>
-                <SportIcon sportType={league.sportType} />
+                <SportIcon sport={league.sportType} />
                 <Typography weight="semibold">{league.name}</Typography>
               </div>
               <div className="center">
@@ -54,7 +54,7 @@ export const LeagueOverview = () => {
                 weight="medium"
                 lineHeight="none"
               >
-                <strong>라운드</strong> {getRoundLabel(league.maxRound, league.sportType)}
+                <strong>라운드</strong> {getRoundLabel(league.maxRound)}
               </Typography>
               <Typography
                 color="var(--color-neutral-500)"
