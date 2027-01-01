@@ -3,19 +3,18 @@
 import { LoadingRegion, Skeleton } from '@hcc/ui';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
-import type { SportType } from '~/api';
-
 import { gameQueries } from '~/api';
 import { ScoreBoard } from '~/app/org/[orgId]/_components/game/banner/score-board';
 import { GAME_SPORT_UI } from '~/app/org/[orgId]/_components/game/game-sport-ui';
+import { useSport } from '~/hooks/useSport';
 import { cn } from '~/utils/cn';
 
 type Props = {
   gameId: number;
-  sport: SportType;
 };
 
-export const Banner = ({ gameId, sport }: Props) => {
+export const Banner = ({ gameId }: Props) => {
+  const sport = useSport();
   const { BannerDetail } = GAME_SPORT_UI[sport];
   const { data } = useSuspenseQuery(gameQueries.detail({ gameId }));
   const [homeTeam, awayTeam] = data.gameTeams;
@@ -39,7 +38,8 @@ export const Banner = ({ gameId, sport }: Props) => {
 
 /* ----- skeleton ----- */
 
-export const BannerSkeleton = ({ sport }: Pick<Props, 'sport'>) => {
+export const BannerSkeleton = () => {
+  const sport = useSport();
   return (
     <LoadingRegion className="animate-none" label="경기 정보 불러오는 중">
       <Skeleton

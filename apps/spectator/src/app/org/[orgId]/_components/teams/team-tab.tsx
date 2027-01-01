@@ -3,7 +3,7 @@
 import { usePrefetchQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
-import type { SportType, TeamUnitType } from '~/api';
+import type { TeamUnitType } from '~/api';
 
 import { teamQueries } from '~/api';
 import { MatchHistory } from '~/app/org/[orgId]/_components/teams/match-history';
@@ -11,6 +11,7 @@ import { ScorersModal } from '~/app/org/[orgId]/_components/teams/score-modal';
 import { TeamCard } from '~/app/org/[orgId]/_components/teams/team-card';
 import { TeamFilter, useTeamUnits } from '~/app/org/[orgId]/_components/teams/team-filter';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 
 import { EmptyTeam } from './empty-team';
 import { ScoreList } from './score-list';
@@ -20,7 +21,8 @@ type ModalPayload = {
   teamId: number;
 } | null;
 
-export const TeamTab = ({ sport }: { sport: SportType }) => {
+export const TeamTab = () => {
+  const sport = useSport();
   const { selected } = useTeamUnits();
   const { organizationId } = useOrganizationId();
   const [modal, setModal] = useState<ModalPayload>(null);
@@ -41,14 +43,14 @@ export const TeamTab = ({ sport }: { sport: SportType }) => {
   return (
     <>
       <div className="column flex-1">
-        <TeamFilter sport={sport} />
+        <TeamFilter />
 
         <div
           className={
             filteredData.length === 0 ? 'flex flex-1 flex-col px-5' : 'mb-5 column gap-3 px-5'
           }
         >
-          {filteredData.length === 0 && <EmptyTeam sport={sport} />}
+          {filteredData.length === 0 && <EmptyTeam />}
           {filteredData.map((team) => (
             <TeamCard key={team.teamDetail.teamId}>
               <TeamCard.Header team={team.teamDetail} />
@@ -66,15 +68,11 @@ export const TeamTab = ({ sport }: { sport: SportType }) => {
                   }
                 >
                   <TeamCard.Section title="득점왕" icon="🙋‍♂️">
-                    <ScoreList scorers={team.teamDetail.topScorers} sport={sport} />
+                    <ScoreList scorers={team.teamDetail.topScorers} />
                   </TeamCard.Section>
                 </button>
                 <TeamCard.Section title="최근 경기" icon="💥">
-                  <MatchHistory
-                    games={team.recentGames}
-                    teamName={team.teamDetail.name}
-                    sport={sport}
-                  />
+                  <MatchHistory games={team.recentGames} teamName={team.teamDetail.name} />
                 </TeamCard.Section>
               </TeamCard.Content>
             </TeamCard>
@@ -90,7 +88,6 @@ export const TeamTab = ({ sport }: { sport: SportType }) => {
           }}
           teamId={modal.teamId}
           teamName={modal.teamName}
-          sport={sport}
         />
       )}
     </>

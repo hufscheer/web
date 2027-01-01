@@ -8,16 +8,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
-import type { GameListType, SportType } from '~/api';
+import type { GameListType } from '~/api';
 
 import { leagueQueries } from '~/api';
 import { EmptyLeague } from '~/app/org/[orgId]/_components/empty-league';
 import { GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 import { useTracker } from '~/hooks/useTracker';
 
-export const RecentTab = ({ sport }: { sport: SportType }) => {
+export const RecentTab = () => {
+  const sport = useSport();
   const { organizationId } = useOrganizationId();
   const { data: recentGames } = useSuspenseQuery(
     leagueQueries.recentGames({
@@ -31,7 +33,7 @@ export const RecentTab = ({ sport }: { sport: SportType }) => {
       league.sportType === sport && ['BEFORE_START', 'IN_PROGRESS'].includes(league.leagueProgress),
   );
 
-  if (displayedLeagues.length === 0) return <EmptyLeague sport={sport} />;
+  if (displayedLeagues.length === 0) return <EmptyLeague />;
 
   return (
     <div className="column w-full gap-3">
@@ -42,7 +44,6 @@ export const RecentTab = ({ sport }: { sport: SportType }) => {
           leagueName={league.leagueName}
           games={league.games}
           organizationId={organizationId}
-          sport={sport}
         />
       ))}
     </div>
@@ -54,16 +55,9 @@ interface LeagueGameListProps {
   leagueName: string;
   games: GameListType[];
   organizationId: number;
-  sport: SportType;
 }
 
-const LeagueGameList = ({
-  leagueId,
-  leagueName,
-  games,
-  organizationId,
-  sport,
-}: LeagueGameListProps) => {
+const LeagueGameList = ({ leagueId, leagueName, games, organizationId }: LeagueGameListProps) => {
   const hasPlayingGames = !games.every(({ state }) => state === 'FINISHED');
   const buttonLabel = hasPlayingGames ? '응원하러 가기' : '지난 경기 보러가기';
 
@@ -89,7 +83,6 @@ const LeagueGameList = ({
         games={sortedGames}
         organizationId={organizationId}
         buttonLabel={buttonLabel}
-        sport={sport}
       />
     </div>
   );
@@ -102,18 +95,11 @@ interface GameListProps {
   hasPlayingGames: boolean;
   organizationId: number;
   buttonLabel: string;
-  sport: SportType;
 }
 
-const GameList = ({
-  leagueId,
-  leagueName,
-  games,
-  hasPlayingGames,
-  buttonLabel,
-  sport,
-}: GameListProps) => {
+const GameList = ({ leagueId, leagueName, games, hasPlayingGames, buttonLabel }: GameListProps) => {
   const sendEvent = useTracker({ category: 'Link_Game' });
+  const sport = useSport();
   const router = useRouter();
   const { organizationId } = useOrganizationId();
 

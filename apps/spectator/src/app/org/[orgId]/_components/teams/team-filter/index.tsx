@@ -3,15 +3,15 @@ import Conveyer from '@egjs/conveyer';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 
-import type { SportType } from '~/api';
-
 import { teamQueries } from '~/api';
 import { FilterBadge } from '~/components/ui';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 
 import { useTeamUnits } from './useTeamUnits';
 
-export const TeamFilter = ({ sport }: { sport: SportType }) => {
+export const TeamFilter = () => {
+  const sport = useSport();
   const containerRef = useRef<HTMLDivElement>(null);
   const conveyerRef = useRef<Conveyer | null>(null);
 

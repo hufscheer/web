@@ -1,17 +1,19 @@
 import { tokens, Typography } from '@hcc/ui';
 import { twMerge } from 'tailwind-merge';
 
-import type { SportType, TimelineRecordType } from '~/api';
+import type { TimelineRecordType } from '~/api';
+
+import { useSport } from '~/hooks/useSport';
 
 import { getRecordIcon, getRecordSubtitle, getRecordTitle } from './_utils';
 
 type Props = {
   record: TimelineRecordType;
   homeTeamId: number;
-  sport: SportType;
 };
 
-export const EventRecord = ({ record, homeTeamId, sport }: Props) => {
+export const EventRecord = ({ record, homeTeamId }: Props) => {
+  const sport = useSport();
   const isAway = record.gameTeamId !== homeTeamId;
 
   return (

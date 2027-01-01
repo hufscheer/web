@@ -6,18 +6,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense } from 'react';
 
-import type { SportType } from '~/api';
-
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 import { useTracker } from '~/hooks/useTracker';
 import { cn } from '~/utils/cn';
 
-interface Props extends React.ComponentProps<'nav'> {
-  sport: SportType;
-}
-
-const NavItems = ({ sport }: { sport: SportType }) => {
+const NavItems = () => {
+  const sport = useSport();
   const sendEvent = useTracker({ category: 'NavigationBar' });
   const pathname = usePathname();
   const { organizationId } = useOrganizationId();
@@ -58,11 +54,10 @@ const NavItems = ({ sport }: { sport: SportType }) => {
 };
 
 export const NavigationBar = ({
-  sport,
   'aria-label': ariaLabel = 'Main',
   className,
   ...props
-}: Props) => {
+}: React.ComponentProps<'nav'>) => {
   return (
     <nav
       aria-label={ariaLabel}
@@ -73,7 +68,7 @@ export const NavigationBar = ({
       {...props}
     >
       <Suspense fallback={null}>
-        <NavItems sport={sport} />
+        <NavItems />
       </Suspense>
     </nav>
   );

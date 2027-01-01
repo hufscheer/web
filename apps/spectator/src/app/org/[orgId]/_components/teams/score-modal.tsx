@@ -2,12 +2,13 @@ import { Modal } from '@hcc/ui';
 import { Suspense } from '@suspensive/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
-import type { TeamPlayerType, SportType } from '~/api';
+import type { TeamPlayerType } from '~/api';
 
 import { teamQueries } from '~/api';
 import { TabSpinner } from '~/app/org/[orgId]/_components/game/tab-spinner';
 import { QueryErrorBoundary } from '~/app/org/[orgId]/_components/query-error-boundary';
 import { SPORTS } from '~/constants/sports';
+import { useSport } from '~/hooks/useSport';
 
 type Row = TeamPlayerType & {
   rank: number;
@@ -18,16 +19,10 @@ export type TopScorersModalProps = {
   onOpenChange: (open: boolean) => void;
   teamId: number;
   teamName: string;
-  sport: SportType;
 };
 
-export function ScorersModal({
-  open,
-  onOpenChange,
-  teamName,
-  teamId,
-  sport,
-}: TopScorersModalProps) {
+export function ScorersModal({ open, onOpenChange, teamName, teamId }: TopScorersModalProps) {
+  const sport = useSport();
   const { emoji } = SPORTS[sport];
 
   return (
@@ -58,7 +53,7 @@ export function ScorersModal({
 
         <QueryErrorBoundary message="득점 순위를 불러오지 못했어요.">
           <Suspense clientOnly fallback={<TabSpinner />}>
-            <ScorersTable teamId={teamId} sport={sport} />
+            <ScorersTable teamId={teamId} />
           </Suspense>
         </QueryErrorBoundary>
 
@@ -72,7 +67,8 @@ export function ScorersModal({
   );
 }
 
-const ScorersTable = ({ teamId, sport }: Pick<TopScorersModalProps, 'teamId' | 'sport'>) => {
+const ScorersTable = ({ teamId }: Pick<TopScorersModalProps, 'teamId'>) => {
+  const sport = useSport();
   const { scoreUnit } = SPORTS[sport];
   const { data: players } = useSuspenseQuery(teamQueries.players({ id: teamId }));
   const rows: Row[] = (() => {

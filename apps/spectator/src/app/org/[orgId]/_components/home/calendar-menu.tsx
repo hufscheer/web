@@ -4,12 +4,12 @@ import { CalendarMonthIcon } from '@hcc/icons';
 import { Typography } from '@hcc/ui';
 import Link from 'next/link';
 
-import type { SportType } from '~/api';
-
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 
-export const CalendarMenu = ({ sport }: { sport: SportType }) => {
+export const CalendarMenu = () => {
+  const sport = useSport();
   const { organizationId } = useOrganizationId();
   return (
     <Typography weight="semibold" asChild>

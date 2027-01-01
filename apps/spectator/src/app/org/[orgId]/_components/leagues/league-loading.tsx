@@ -2,17 +2,17 @@
 
 import { LoadingRegion, Skeleton } from '@hcc/ui';
 
-import type { SportType } from '~/api';
-
 import {
   FilterSkeleton,
   GameCardsSkeleton,
 } from '~/app/org/[orgId]/_components/card-list-skeleton';
 import { Header } from '~/components/layout';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 
 /** 서버가 라운드와 팀을 조회하는 동안 보인다 */
-export const LeagueLoading = ({ sport }: { sport: SportType }) => {
+export const LeagueLoading = () => {
+  const sport = useSport();
   const { organizationId } = useOrganizationId();
 
   return (

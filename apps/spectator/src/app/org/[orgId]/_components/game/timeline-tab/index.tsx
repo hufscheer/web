@@ -4,8 +4,6 @@ import { tokens, Typography } from '@hcc/ui';
 import { useSuspenseQueries } from '@tanstack/react-query';
 import { Fragment } from 'react';
 
-import type { SportType } from '~/api';
-
 import { gameQueries } from '~/api';
 import { TextRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/text-record';
 import { WinnerRecord } from '~/app/org/[orgId]/_components/game/timeline-tab/winner-record';
@@ -15,10 +13,9 @@ import { EventRecord } from './event-record';
 
 type Props = {
   gameId: number;
-  sport: SportType;
 };
 
-export const TimelineTab = ({ gameId, sport }: Props) => {
+export const TimelineTab = ({ gameId }: Props) => {
   const [{ data: game }, { data }] = useSuspenseQueries({
     queries: [gameQueries.detail({ gameId }), gameQueries.timeline({ gameId })],
   });
@@ -67,14 +64,7 @@ export const TimelineTab = ({ gameId, sport }: Props) => {
                 );
               }
 
-              return (
-                <EventRecord
-                  key={record.recordId}
-                  record={record}
-                  homeTeamId={homeTeamId}
-                  sport={sport}
-                />
-              );
+              return <EventRecord key={record.recordId} record={record} homeTeamId={homeTeamId} />;
             })}
           </Fragment>
         </div>

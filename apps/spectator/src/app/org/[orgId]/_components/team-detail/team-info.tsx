@@ -46,7 +46,7 @@ export const TeamInfo = ({ id }: { id: number }) => {
         <TeamTrophy trophies={team.trophies} />
         <QueryErrorBoundary message="경기 기록을 불러오지 못했어요.">
           <Suspense clientOnly fallback={<TeamGamesSkeleton />}>
-            <TeamGames id={id} sportType={team.sportType} />
+            <TeamGames id={id} sport={team.sportType} />
           </Suspense>
         </QueryErrorBoundary>
       </TeamCard>
@@ -54,7 +54,7 @@ export const TeamInfo = ({ id }: { id: number }) => {
   );
 };
 
-const TeamGames = ({ id, sportType }: { id: number; sportType: SportType }) => {
+const TeamGames = ({ id, sport }: { id: number; sport: SportType }) => {
   const router = useRouter();
   const { organizationId } = useOrganizationId();
   const { data: games } = useSuspenseQuery(teamQueries.games({ id }));
@@ -74,7 +74,7 @@ const TeamGames = ({ id, sportType }: { id: number; sportType: SportType }) => {
         const pathname = routes.game({
           orgId: organizationId,
           id: gameId,
-          sport: sportType,
+          sport,
         });
 
         return (

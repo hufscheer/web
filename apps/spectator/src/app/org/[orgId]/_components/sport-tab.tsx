@@ -7,13 +7,11 @@ import { Suspense } from 'react';
 import type { SportType } from '~/api';
 
 import { SPORT_TYPES, SPORTS } from '~/constants/sports';
+import { useSport } from '~/hooks/useSport';
 import { replaceSportInPathname } from '~/utils/sport';
 
-interface Props {
-  sport: SportType;
-}
-
-const SportTabInner = ({ sport }: Props) => {
+const SportTabInner = () => {
+  const sport = useSport();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -42,8 +40,8 @@ const SportTabInner = ({ sport }: Props) => {
   );
 };
 
-export const SportTab = ({ sport }: Props) => (
+export const SportTab = () => (
   <Suspense fallback={null}>
-    <SportTabInner sport={sport} />
+    <SportTabInner />
   </Suspense>
 );

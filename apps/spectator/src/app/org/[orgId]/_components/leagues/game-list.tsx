@@ -5,25 +5,21 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 
-import type { SportType } from '~/api';
-
 import { type GameListType, type GameStateType, gameQueries } from '~/api';
 import { GameCard } from '~/components/ui';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 
 type Props = {
   leagueId: number;
   round: number;
   thirdPlaceMatch: boolean;
   selectedTeams: number[];
-  sportType: SportType;
 };
 
-const GameListContent = ({
-  sportType,
-  games,
-}: Pick<Props, 'sportType'> & { games: GameListType[] }) => {
+const GameListContent = ({ games }: { games: GameListType[] }) => {
+  const sport = useSport();
   const router = useRouter();
   const { organizationId } = useOrganizationId();
   const sortedGames = [...games].sort(
@@ -32,7 +28,7 @@ const GameListContent = ({
 
   return sortedGames.map((game, index) => {
     if (game.gameTeams.length < 2) return null;
-    const pathname = routes.game({ orgId: organizationId, id: game.id, sport: sportType });
+    const pathname = routes.game({ orgId: organizationId, id: game.id, sport });
 
     return (
       <Fragment key={game.id}>
@@ -86,7 +82,7 @@ export const GameList = (props: Props) => {
   return (
     <div className="column gap-3 p-5">
       {states.map((state, index) => (
-        <GameListContent key={state} {...props} games={gamesByState[index]} />
+        <GameListContent key={state} games={gamesByState[index]} />
       ))}
     </div>
   );

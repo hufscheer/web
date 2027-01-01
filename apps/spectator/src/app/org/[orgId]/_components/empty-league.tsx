@@ -4,13 +4,13 @@ import { SmsIcon } from '@hcc/icons';
 import { Button } from '@hcc/ui';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import type { SportType } from '~/api';
-
 import { EmptyState } from '~/components/ui';
 import { SPORTS } from '~/constants/sports';
+import { useSport } from '~/hooks/useSport';
 import { getNextSport, replaceSportInPathname } from '~/utils/sport';
 
-export const EmptyLeague = ({ sport }: { sport: SportType }) => {
+export const EmptyLeague = () => {
+  const sport = useSport();
   const nextSport = getNextSport(sport);
   const pathname = usePathname();
   const router = useRouter();

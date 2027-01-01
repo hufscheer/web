@@ -1,17 +1,18 @@
 import { tokens, Typography } from '@hcc/ui';
 
-import type { TopScorerType, SportType } from '~/api';
+import type { TopScorerType } from '~/api';
 
 import { SPORT_UI } from '~/app/org/[orgId]/_components/sport-ui';
 import { SPORTS } from '~/constants/sports';
+import { useSport } from '~/hooks/useSport';
 
 interface ScoreListProps {
   scorers: TopScorerType[];
-  sport: SportType;
   limit?: number;
 }
 
-export const ScoreList = ({ scorers, sport, limit = 3 }: ScoreListProps) => {
+export const ScoreList = ({ scorers, limit = 3 }: ScoreListProps) => {
+  const sport = useSport();
   if (!scorers) return null;
 
   const { scoreUnit } = SPORTS[sport];

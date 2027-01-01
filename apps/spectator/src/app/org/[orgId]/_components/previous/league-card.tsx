@@ -8,17 +8,12 @@ import Link from 'next/link';
 import { type ComponentProps, createContext, useContext } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import type { SportType } from '~/api';
-
 import { type LeagueType, leagueQueries } from '~/api';
 import { routes } from '~/constants/routes';
 import { useOrganizationId } from '~/hooks/useOrganizationId';
+import { useSport } from '~/hooks/useSport';
 
-interface LeagueCardContextType extends LeagueType {
-  sportType: SportType;
-}
-
-export const LeagueCardContext = createContext<LeagueCardContextType>({} as LeagueCardContextType);
+export const LeagueCardContext = createContext<LeagueType>({} as LeagueType);
 
 const useLeagueCardContext = () => {
   const context = useContext(LeagueCardContext);
@@ -36,12 +31,11 @@ const useLeagueCardContext = () => {
 
 interface LeagueCardRootProps extends ComponentProps<'div'> {
   league: LeagueType;
-  sportType: SportType;
 }
 
-export const Root = ({ league, sportType, className, children, ...props }: LeagueCardRootProps) => {
+export const Root = ({ league, className, children, ...props }: LeagueCardRootProps) => {
   return (
-    <LeagueCardContext.Provider value={{ ...league, sportType }}>
+    <LeagueCardContext.Provider value={league}>
       <div
         className={twMerge('column gap-3 rounded-lg border border-gray-100 p-4', className)}
         {...props}
@@ -59,11 +53,12 @@ export const Root = ({ league, sportType, className, children, ...props }: Leagu
 interface LeagueCardHeaderProps extends ComponentProps<'a'> {}
 
 export const Header = ({ className, ...props }: LeagueCardHeaderProps) => {
-  const { leagueId, name, sportType } = useLeagueCardContext();
+  const { leagueId, name } = useLeagueCardContext();
+  const sport = useSport();
   const { organizationId } = useOrganizationId();
   return (
     <Link
-      href={routes.league({ orgId: organizationId, id: leagueId, sport: sportType })}
+      href={routes.league({ orgId: organizationId, id: leagueId, sport })}
       className={twMerge('row-between gap-3', className)}
       {...props}
     >
